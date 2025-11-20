@@ -81,3 +81,6 @@
 - [x] Update homepage messaging from "mining and oil & gas" to "WA projects" (all project types)
 - [x] Fix old brand name "Fenra" to "Anaxa" on Demo page
 - [x] Add navigation header to AI Crawler Info page so users can return to home
+
+## Product Page Messaging Update
+- [x] Update Product page hero text from "mining and oil & gas" to "WA projects" for broader appeal

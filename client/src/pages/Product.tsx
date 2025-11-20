@@ -63,7 +63,7 @@ const workflow = [
   {
     step: 1,
     title: 'Signal Detection',
-    description: 'ANAXA monitors 1000+ sources including ASX, DMIRS, tender boards, and LinkedIn. When a WA mining or oil & gas project hits a trigger event (FID approval, DMIRS approval, procurement job posting), it is captured within minutes.',
+    description: 'ANAXA monitors 1000+ sources including ASX, DMIRS, tender boards, and LinkedIn. When a WA project hits a trigger event (FID approval, DMIRS approval, procurement job posting), it is captured within minutes.',
     icon: Radar,
   },
   {
@@ -184,7 +184,7 @@ export default function Product() {
                 Stop Researching. Start Selling.
               </h1>
               <p className="text-xl text-muted-foreground mb-8">
-                ANAXA delivers AI-powered lead intelligence for WA mining and oil & gas sales teams. 
+                ANAXA delivers AI-powered lead intelligence for WA project-driven sales teams across mining, construction, energy, and infrastructure. 
                 Get hot opportunities with contacts, context, and ready-to-send outreach—every Monday morning.
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
@@ -211,7 +211,7 @@ export default function Product() {
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 ANAXA combines market monitoring, AI scoring, contact intelligence, and outreach automation 
-                into one platform built specifically for WA mining and oil & gas sales.
+                into one platform built specifically for WA project-driven sales across all sectors.
               </p>
             </div>
 
@@ -302,7 +302,7 @@ export default function Product() {
                 ANAXA vs Manual Research vs Lead Databases
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                See how ANAXA compares to traditional approaches for finding WA mining and oil & gas opportunities.
+                See how ANAXA compares to traditional approaches for finding WA project opportunities.
               </p>
             </div>
 
