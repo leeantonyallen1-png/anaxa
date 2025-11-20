@@ -1,5 +1,6 @@
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import SEO from '@/components/SEO';
 import LeadCard from '@/components/LeadCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -39,6 +40,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO />
       <Header />
 
       <main className="flex-1">
