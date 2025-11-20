@@ -59,7 +59,7 @@ export default function Home() {
                     <span className="text-primary">before your competitors do.</span>
                   </h1>
                   <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
-                    Fresh Australian mining, construction and energy projects, with contractors and key contacts mapped for your sales team. Verified project intelligence, refreshed daily. AI does the heavy lifting—you just work the right leads.
+                    Fresh WA projects across mining, construction, energy, and infrastructure—with contractors and key contacts mapped for your sales team. Verified project intelligence, refreshed daily. AI does the heavy lifting—you just work the right leads.
                   </p>
                 </div>
 
@@ -365,7 +365,7 @@ export default function Home() {
                     <Database className="h-12 w-12 text-primary mb-4" />
                     <CardTitle>Connect</CardTitle>
                     <CardDescription className="text-base">
-                      ANAXA monitors 15+ data sources including ICN Gateway, AusTender, ASX announcements, Reuters, and trade publications for WA mining and oil & gas projects
+                      ANAXA monitors 15+ data sources including ICN Gateway, AusTender, ASX announcements, Reuters, and trade publications for WA projects across all sectors
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -487,7 +487,7 @@ export default function Home() {
                 See ANAXA in Action
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                This week's hot opportunities in WA mining and oil & gas
+                This week's hot opportunities across WA projects
               </p>
             </div>
 
@@ -778,7 +778,7 @@ export default function Home() {
             </div>
 
             <p className="text-center text-sm text-muted-foreground mt-8">
-              All plans include access to WA mining and oil & gas intelligence. No credit card required for trial.
+              All plans include access to WA project intelligence across all sectors. No credit card required for trial.
             </p>
           </div>
         </section>

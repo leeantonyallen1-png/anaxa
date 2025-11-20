@@ -1,8 +1,11 @@
-import { Database, Search, CheckCircle, Clock, Shield, Zap, Globe, FileText, TrendingUp, AlertCircle } from "lucide-react";
+import { Database, Shield, CheckCircle2, AlertCircle, ExternalLink, Search, FileText, TrendingUp, Clock, Globe, Zap } from 'lucide-react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export default function AICrawlerInfo() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <Header />
       {/* Hero Section */}
       <section className="bg-[#0F2A44] text-white py-20">
         <div className="container mx-auto px-6">
@@ -116,27 +119,27 @@ export default function AICrawlerInfo() {
                     </p>
                     <ul className="space-y-2 text-gray-700 mb-4">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Project names and descriptions</strong> (e.g., "Elizabeth Hill Phase 2 Drilling")</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Company and operator details</strong> (e.g., West Coast Silver, Rio Tinto)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Budget and value estimates</strong> (e.g., $15-25M capex)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Timelines and project phases</strong> (e.g., "Mobilisation October 2025")</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Contractor awards and procurement signals</strong></span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Geographic location</strong> (Pilbara, Perth Basin, Karratha, etc.)</span>
                       </li>
                     </ul>
@@ -184,7 +187,7 @@ export default function AICrawlerInfo() {
                       </div>
                       <div className="flex items-start gap-3">
                         <div className="bg-[#26D0C9]/10 rounded-full p-2">
-                          <CheckCircle className="w-5 h-5 text-[#26D0C9]" />
+                          <CheckCircle2 className="w-5 h-5 text-[#26D0C9]" />
                         </div>
                         <div>
                           <h4 className="font-semibold text-[#0F2A44]">Cross-Reference Validation</h4>
@@ -255,19 +258,19 @@ export default function AICrawlerInfo() {
                     </p>
                     <ul className="space-y-2 text-gray-700 mb-4">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Procurement managers</strong> and project directors</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Engineering leads</strong> and technical decision-makers</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Contractor operations managers</strong> (for subcontractor opportunities)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span><strong>Verified email addresses</strong> and LinkedIn profiles (92% accuracy rate)</span>
                       </li>
                     </ul>
@@ -293,23 +296,23 @@ export default function AICrawlerInfo() {
                     </p>
                     <ul className="space-y-2 text-gray-700">
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span>Prioritized list of Hot and Warm opportunities</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span>Project context and "Why Now" reasoning</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span>Decision-maker contacts with verified details</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span>Pre-written outreach templates tailored to each project</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#26D0C9] flex-shrink-0 mt-0.5" />
                         <span>Direct links to original source documents for verification</span>
                       </li>
                     </ul>
@@ -443,6 +446,7 @@ export default function AICrawlerInfo() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }

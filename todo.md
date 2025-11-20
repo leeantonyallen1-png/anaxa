@@ -76,3 +76,8 @@
 - [x] Test complete authentication flow
 - [x] Add "Login" button to header navigation
 - [x] Redirect unauthenticated users from protected routes
+
+## Requested Changes
+- [x] Update homepage messaging from "mining and oil & gas" to "WA projects" (all project types)
+- [x] Fix old brand name "Fenra" to "Anaxa" on Demo page
+- [x] Add navigation header to AI Crawler Info page so users can return to home
