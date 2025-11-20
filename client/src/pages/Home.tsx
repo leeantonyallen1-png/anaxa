@@ -856,6 +856,80 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Who We Are */}
+        <section className="py-24 bg-muted/30">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                  Who We Are
+                </h2>
+                <p className="text-lg text-muted-foreground">
+                  Built by sales professionals who understand the challenge
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div className="space-y-4">
+                  <p className="text-lg">
+                    ANAXA was founded by a team of business development managers who spent years manually tracking mining, construction, and energy projects across Western Australia. We know what it's like to spend Monday mornings sifting through ASX announcements, ICN updates, and tender sites—only to miss the one project that needed you.
+                  </p>
+                  <p className="text-muted-foreground">
+                    We built ANAXA because we needed it ourselves. Our AI doesn't replace your expertise—it amplifies it. We handle the research, verification, and intelligence gathering so you can focus on what you do best: building relationships and closing deals.
+                  </p>
+                  <p className="text-muted-foreground">
+                    Today, we serve sales teams across WA's project-driven industries, helping them win deals before their competitors even know the opportunity exists.
+                  </p>
+                </div>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Our Mission</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <Target className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
+                      <div>
+                        <h3 className="font-semibold mb-1">Outcome-Focused</h3>
+                        <p className="text-sm text-muted-foreground">
+                          We measure success by the deals you win, not the data we provide
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Check className="h-6 w-6 text-accent mt-1 flex-shrink-0" />
+                      <div>
+                        <h3 className="font-semibold mb-1">Verified Intelligence</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Every lead is backed by a real source—no hallucinations, no guesswork
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Clock className="h-6 w-6 text-secondary mt-1 flex-shrink-0" />
+                      <div>
+                        <h3 className="font-semibold mb-1">Time is Your Asset</h3>
+                        <p className="text-sm text-muted-foreground">
+                          We give you back 10+ hours per week to spend on high-value activities
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="mt-12 text-center">
+                <Link href="/about">
+                  <Button variant="outline" size="lg">
+                    Learn More About Our Story
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Final CTA */}
         <section className="py-24 bg-primary text-white">
           <div className="container text-center">
