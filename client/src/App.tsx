@@ -3,13 +3,38 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import CoverOverlay from "./components/CoverOverlay";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import About from "./pages/About";
+import Pricing from "./pages/Pricing";
+import Demo from "./pages/Demo";
+import Resources from "./pages/Resources";
+import Product from "./pages/Product";
+import InteractiveDemo from "./pages/InteractiveDemo";
+import FAQ from "./pages/FAQ";
+import AICrawlerInfo from "./pages/AICrawlerInfo";
+import HotOpportunitiesWAMining from "./pages/articles/HotOpportunitiesWAMining";
+import ROICaseStudy from "./pages/articles/ROICaseStudy";
+import LeadGenMistakes from "./pages/articles/LeadGenMistakes";
+import ProcurementCycles from "./pages/articles/ProcurementCycles";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/product"} component={Product} />
+      <Route path={"/pricing"} component={Pricing} />
+      <Route path={"/demo"} component={Demo} />
+      <Route path={"/interactive-demo"} component={InteractiveDemo} />
+      <Route path={"/faq"} component={FAQ} />
+      <Route path={"/resources"} component={Resources} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/ai-crawler-info"} component={AICrawlerInfo} />
+      <Route path={"/articles/hot-opportunities-wa-mining"} component={HotOpportunitiesWAMining} />
+      <Route path={"/articles/roi-case-study"} component={ROICaseStudy} />
+      <Route path={"/articles/lead-gen-mistakes"} component={LeadGenMistakes} />
+      <Route path={"/articles/procurement-cycles"} component={ProcurementCycles} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -30,6 +55,7 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <CoverOverlay />
           <Toaster />
           <Router />
         </TooltipProvider>

@@ -1,0 +1,43 @@
+# Anaxa Website TODO
+
+## Project Setup
+- [x] Set up branding assets (logos, favicons)
+- [x] Configure theme and colors
+- [x] Create shared constants
+
+## Core Components
+- [x] Header navigation component
+- [x] Footer component
+- [x] Cover overlay (splash screen)
+- [x] Lead card component
+- [x] Error boundary
+
+## Pages
+- [x] Home page with hero section
+- [x] Product page
+- [x] Pricing page with ROI calculator
+- [x] Demo page
+- [x] Interactive demo page
+- [x] Resources page
+- [x] About page
+- [x] FAQ page
+- [x] AI Crawler Info page
+
+## Article Pages
+- [x] Hot Opportunities WA Mining article
+- [x] ROI Case Study article
+- [x] Lead Gen Mistakes article
+- [x] Procurement Cycles article
+
+## Features
+- [x] Sample leads data
+- [x] ROI calculator functionality
+- [x] Responsive design
+- [x] Navigation routing
+- [x] CTA buttons and links
+## Testing
+- [x] Verify all pages load correctly
+- [x] Test navigation links
+- [x] Check responsive design
+- [x] Verify logo and branding display
+- [x] Test ROI calculator
