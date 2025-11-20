@@ -43,10 +43,15 @@ export default function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex md:items-center md:gap-x-4">
+          <Link href="/login">
+            <Button variant="ghost">Login</Button>
+          </Link>
           <Link href="/demo">
             <Button variant="outline">Book Demo</Button>
           </Link>
-          <Button>Start Free Trial</Button>
+          <Link href="/signup">
+            <Button>Start Free Trial</Button>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -83,14 +88,21 @@ export default function Header() {
               </Link>
             ))}
             <div className="flex flex-col gap-2 pt-4">
+              <Link href="/login">
+                <Button variant="ghost" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                  Login
+                </Button>
+              </Link>
               <Link href="/demo">
                 <Button variant="outline" className="w-full" onClick={() => setMobileMenuOpen(false)}>
                   Book Demo
                 </Button>
               </Link>
-              <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
-                Start Free Trial
-              </Button>
+              <Link href="/signup">
+                <Button className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                  Start Free Trial
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

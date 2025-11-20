@@ -3,9 +3,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import CoverOverlay from "./components/CoverOverlay";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { AuthProvider } from "@/hooks/useAuth";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
 import About from "./pages/About";
 import Pricing from "./pages/Pricing";
 import Demo from "./pages/Demo";
@@ -18,12 +21,15 @@ import HotOpportunitiesWAMining from "./pages/articles/HotOpportunitiesWAMining"
 import ROICaseStudy from "./pages/articles/ROICaseStudy";
 import LeadGenMistakes from "./pages/articles/LeadGenMistakes";
 import ProcurementCycles from "./pages/articles/ProcurementCycles";
+import CoverOverlay from "./components/CoverOverlay";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/login" component={Login} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path={"/product"} component={Product} />
       <Route path={"/pricing"} component={Pricing} />
       <Route path={"/demo"} component={Demo} />
@@ -55,11 +61,13 @@ function App() {
         defaultTheme="light"
         // switchable
       >
-        <TooltipProvider>
-          <CoverOverlay />
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <AuthProvider>
+          <TooltipProvider>
+            <Toaster />
+            <CoverOverlay />
+            <Router />
+          </TooltipProvider>
+        </AuthProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
