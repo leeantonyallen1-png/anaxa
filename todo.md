@@ -215,3 +215,6 @@
 - [x] Verify dist/index.js (server), dist/public/ (client), dist/public/prerendered/ (SEO) all exist
 - [ ] Publish and verify /api/server-proof returns JSON (not SPA HTML)
 - [ ] Verify Googlebot gets prerendered HTML with PRERENDER_MARKER
+- [x] Add validation to prerender-build.mjs to fail build if no files generated
+- [x] Add ssg-proof.txt generation to prerender script
+- [x] Test that build succeeds when prerender works (12 files generated)
