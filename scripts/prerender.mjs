@@ -15,12 +15,17 @@ const PAGES_TO_PRERENDER = [
   '/product',
   '/pricing',
   '/demo',
+  '/interactive-demo',
   '/resources',
   '/about',
   '/faq',
   '/ai-crawler-info',
   '/privacy-policy',
   '/terms-of-service',
+  '/articles/hot-opportunities-wa-mining',
+  '/articles/roi-case-study',
+  '/articles/lead-gen-mistakes',
+  '/articles/procurement-cycles',
 ];
 
 async function prerender() {

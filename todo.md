@@ -111,3 +111,13 @@
 - [x] Verify AI agents can read the content
 - [x] Ensure no visual or functional changes for human users
 - [x] Test authentication pages still work correctly
+
+## Prerender Expansion
+- [x] Add /interactive-demo route to prerender script
+- [x] Add article routes to prerender script (/articles/hot-opportunities-wa-mining, etc.)
+- [x] Add Gemini AI crawler detection (gemini, bard)
+- [x] Add Mistral AI crawler detection
+- [x] Add Meta AI crawler detection (meta-externalagent)
+- [x] Add Applebot crawler detection
+- [x] Regenerate all prerendered HTML files
+- [x] Test new routes and crawler detection

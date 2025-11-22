@@ -4,25 +4,30 @@ import path from "path";
 
 // User agents that should receive prerendered HTML
 const CRAWLER_USER_AGENTS = [
+  // Search engines
   'googlebot',
   'bingbot',
   'slurp',
   'duckduckbot',
   'baiduspider',
   'yandexbot',
+  'applebot',
+  // Social platforms
   'facebookexternalhit',
   'twitterbot',
-  'rogerbot',
   'linkedinbot',
+  'pinterest',
+  'slackbot',
+  'whatsapp',
+  'vkShare',
   'embedly',
   'quora link preview',
   'showyoubot',
   'outbrain',
-  'pinterest',
-  'slackbot',
-  'vkShare',
+  // SEO tools
+  'rogerbot',
   'W3C_Validator',
-  'whatsapp',
+  // AI agents
   'claude',
   'gpt',
   'chatgpt',
@@ -30,6 +35,10 @@ const CRAWLER_USER_AGENTS = [
   'openai',
   'perplexity',
   'cohere',
+  'gemini',
+  'bard',
+  'mistral',
+  'meta-externalagent',
 ];
 
 function isCrawler(userAgent: string): boolean {
@@ -52,12 +61,17 @@ export function prerenderMiddleware(req: Request, res: Response, next: NextFunct
     '/product': 'product.html',
     '/pricing': 'pricing.html',
     '/demo': 'demo.html',
+    '/interactive-demo': 'interactive-demo.html',
     '/resources': 'resources.html',
     '/about': 'about.html',
     '/faq': 'faq.html',
     '/ai-crawler-info': 'ai-crawler-info.html',
     '/privacy-policy': 'privacy-policy.html',
     '/terms-of-service': 'terms-of-service.html',
+    '/articles/hot-opportunities-wa-mining': 'articles/hot-opportunities-wa-mining.html',
+    '/articles/roi-case-study': 'articles/roi-case-study.html',
+    '/articles/lead-gen-mistakes': 'articles/lead-gen-mistakes.html',
+    '/articles/procurement-cycles': 'articles/procurement-cycles.html',
   };
 
   const prerenderFile = routeMap[req.path];
