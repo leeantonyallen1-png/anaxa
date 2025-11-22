@@ -161,3 +161,11 @@
 - [x] Verify file sizes are 557-658KB (not 361KB SPA shell)
 - [ ] Publish checkpoint and test production with curl for SSG markers
 - [ ] Confirm Googlebot receives HTML with markers and full content
+
+## Fix SSG Output Directory (dist/ not dist/public/)
+- [x] Update vite.config.ts to output to dist/ (remove dist/public/)
+- [x] Update SSG script to write to dist/ (not dist/public/)
+- [x] Verify build script has SSG inline (not postbuild)
+- [x] Test build locally - confirm dist/index.html exists with SSG marker
+- [x] Verify dist/index.html is 658KB with full content ("Know which projects" text)
+- [ ] Publish and test production with curl for SSG markers

@@ -32,7 +32,7 @@ async function generateStaticSite() {
   const page = await browser.newPage();
   
   const baseUrl = 'http://localhost:3000';
-  const distDir = path.join(__dirname, '../dist/public');
+  const distDir = path.join(__dirname, '../dist');
   
   console.log(`[SSG] Starting Static Site Generation`);
   console.log(`[SSG] Timestamp: ${timestamp}`);
