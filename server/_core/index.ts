@@ -2,6 +2,8 @@ import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
 import net from "net";
+import fs from "fs";
+import path from "path";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
@@ -31,6 +33,17 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  
+  // Log prerendered files status at startup
+  const prerenderDir = path.join(process.cwd(), 'dist', 'public', 'prerendered');
+  console.log(`[STARTUP] NODE_ENV: ${process.env.NODE_ENV}`);
+  console.log(`[STARTUP] process.cwd(): ${process.cwd()}`);
+  console.log(`[STARTUP] Prerender directory: ${prerenderDir}`);
+  console.log(`[STARTUP] Prerender dir exists: ${fs.existsSync(prerenderDir)}`);
+  if (fs.existsSync(prerenderDir)) {
+    const files = fs.readdirSync(prerenderDir);
+    console.log(`[STARTUP] Prerendered files count: ${files.filter(f => f.endsWith('.html')).length}`);
+  }
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
@@ -44,6 +57,17 @@ async function startServer() {
       createContext,
     })
   );
+  
+  // Health check endpoint to verify server is running
+  app.get("/__health", (req, res) => {
+    res.json({
+      server: true,
+      env: process.env.NODE_ENV || "development",
+      prerender: true,
+      timestamp: new Date().toISOString()
+    });
+  });
+  
   // Serve prerendered HTML to crawlers and AI agents
   app.use(prerenderMiddleware);
 

@@ -128,3 +128,11 @@
 - [x] Update build script to include prerendering step
 - [x] Test production deployment serves prerendered HTML to Googlebot
 - [x] Verify crawler detection logs in production
+
+## Production Prerendering Diagnostics
+- [x] Add /__health endpoint to verify Node server is running in production
+- [x] Add X-SSR-Prerender header when middleware serves prerendered HTML
+- [x] Add startup logging to show prerendered files path and existence
+- [x] Test health endpoint locally with production build
+- [x] Verify prerendered files exist in deployed artifact
+- [x] Test Googlebot response shows actual HTML content

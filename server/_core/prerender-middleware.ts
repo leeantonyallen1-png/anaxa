@@ -90,11 +90,16 @@ export function prerenderMiddleware(req: Request, res: Response, next: NextFunct
 
   // Check if prerendered file exists
   if (!fs.existsSync(prerenderPath)) {
-    console.log(`Prerendered file not found: ${prerenderPath}`);
+    console.log(`[PRERENDER] File not found: ${prerenderPath}`);
+    console.log(`[PRERENDER] process.cwd(): ${process.cwd()}`);
+    console.log(`[PRERENDER] NODE_ENV: ${process.env.NODE_ENV}`);
     return next();
   }
 
-  // Serve the prerendered HTML
-  console.log(`Serving prerendered HTML to ${userAgent.substring(0, 50)}... for ${req.path}`);
+  // Serve the prerendered HTML with diagnostic headers
+  console.log(`[PRERENDER] ✓ Serving to ${userAgent.substring(0, 40)}... for ${req.path}`);
+  res.setHeader('X-SSR-Prerender', 'true');
+  res.setHeader('X-Prerender-File', prerenderFile);
+  res.setHeader('X-Server-Mode', process.env.NODE_ENV || 'development');
   res.sendFile(prerenderPath);
 }
