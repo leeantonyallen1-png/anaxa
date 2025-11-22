@@ -103,3 +103,11 @@
 
 ## Pricing Page Messaging Update
 - [x] Update Pricing page footer text to use "WA project intelligence" instead of "mining and oil & gas"
+
+## Server-Side Rendering (SSR) Implementation
+- [x] Research current tech stack SSR capabilities (React + Vite + Express)
+- [x] Configure SSR for marketing pages (Home, Product, Pricing, About, etc.)
+- [x] Test that HTML content is pre-rendered and visible in page source
+- [x] Verify AI agents can read the content
+- [x] Ensure no visual or functional changes for human users
+- [x] Test authentication pages still work correctly
