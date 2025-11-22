@@ -178,3 +178,12 @@
 - [ ] Publish checkpoint and verify ssg-proof.txt is accessible in production
 - [x] Determine correct served directory (dist/public/) and align Vite+SSG output
 - [ ] Verify SSG markers appear in production after fix
+
+## Fix Server Static File Serving (SPA Catch-All Issue)
+- [x] Review server/_core/vite.ts static file serving logic
+- [x] Ensure express.static serves files BEFORE catch-all route
+- [x] Fix SSG to run against production server (not dev server)
+- [x] Test locally that /ssg-proof.txt returns text file (not index.html)
+- [x] Test locally that / returns SSG HTML with markers (496KB, no dev artifacts)
+- [ ] Publish and verify ssg-proof.txt is accessible in production
+- [ ] Verify production serves SSG HTML with markers (not SPA shell)
