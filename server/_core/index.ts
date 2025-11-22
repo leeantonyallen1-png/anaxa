@@ -68,6 +68,15 @@ async function startServer() {
     });
   });
   
+  // Test endpoint to verify API routing works (not swallowed by SPA catch-all)
+  app.get("/api/server-proof", (req, res) => {
+    res.json({
+      message: "Server API is working",
+      timestamp: new Date().toISOString(),
+      env: process.env.NODE_ENV || "development"
+    });
+  });
+  
   // Serve prerendered HTML to crawlers and AI agents
   app.use(prerenderMiddleware);
 

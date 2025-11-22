@@ -78,10 +78,22 @@ export function serveStatic(app: Express) {
     next();
   });
   
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, { index: false }));
 
   // Final fallback to root index.html for SPA routing
-  app.use("*", (_req, res) => {
+  // Skip API routes and files with extensions
+  app.get("*", (req, res, next) => {
+    // Don't intercept API routes
+    if (req.path.startsWith("/api")) {
+      return next();
+    }
+    
+    // Don't intercept files with extensions (e.g., .txt, .xml, .json)
+    if (path.extname(req.path)) {
+      return next();
+    }
+    
+    // Serve SPA shell for client-side routes
     res.sendFile(path.resolve(distPath, "index.html"));
   });
 }

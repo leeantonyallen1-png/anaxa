@@ -218,3 +218,8 @@
 - [x] Add validation to prerender-build.mjs to fail build if no files generated
 - [x] Add ssg-proof.txt generation to prerender script
 - [x] Test that build succeeds when prerender works (12 files generated)
+- [x] Fix server routing to mount API router before static files
+- [x] Update catch-all to skip /api/* paths
+- [x] Update catch-all to skip paths with file extensions
+- [x] Test that /api/server-proof returns JSON (not SPA HTML)
+- [x] Test that /ssg-proof.txt returns text file (not SPA HTML)
