@@ -121,3 +121,10 @@
 - [x] Add Applebot crawler detection
 - [x] Regenerate all prerendered HTML files
 - [x] Test new routes and crawler detection
+
+## Production Prerendering Fix
+- [x] Ensure prerendered files are copied to production dist directory
+- [x] Verify prerender middleware runs in production mode (not dev-only)
+- [x] Update build script to include prerendering step
+- [x] Test production deployment serves prerendered HTML to Googlebot
+- [x] Verify crawler detection logs in production
