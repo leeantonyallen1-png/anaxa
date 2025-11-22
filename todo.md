@@ -236,3 +236,11 @@
 - [x] Update build to not fail if prerender can't run
 - [ ] Verify deployment succeeds without prerender
 - [x] Test that prerender middleware falls back to SPA shell when no files
+
+## Fix SEO with Committed Prerendered Files
+- [x] Run build locally to generate client and server
+- [x] Run prerender script locally to generate HTML files (15 pages, 393-495KB each)
+- [x] Update .gitignore to NOT ignore dist/public/prerendered/
+- [x] Add prerendered HTML files to git (15 files staged)
+- [ ] Publish and verify crawlers receive prerendered HTML
+- [ ] Test with curl -A "Googlebot" to confirm PRERENDER_MARKER present
