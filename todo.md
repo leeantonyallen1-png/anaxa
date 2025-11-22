@@ -196,3 +196,12 @@
 - [x] Test locally that /product returns SSG HTML (472KB with marker)
 - [ ] Publish and verify /ssg-proof.txt is accessible in production
 - [ ] Verify production / contains SSG_MARKER and is ~500KB
+
+## Investigate Manus Deployment Architecture
+- [x] Check if Manus runs Node server or serves static files only (runs Node server)
+- [x] Look for deployment configuration files (.manus, deploy.yaml, etc.)
+- [x] Check package.json start script and how Manus uses it (node dist/index.js)
+- [x] Determine if web-db-user template deploys as serverless or container (Node server)
+- [x] Find out what directory Manus serves in production (dist/ excluded from git, built on deploy)
+- [x] Investigate if there's a platform-level SPA rewrite (no platform rewrite, server handles routing)
+- [x] Determine correct approach: use prerender middleware with dist/public/prerendered/
