@@ -54,7 +54,7 @@ const faqCategories = [
       },
       {
         q: "Do you cover opportunities outside WA mining and oil & gas?",
-        a: "Currently, ANAXA is laser-focused on Western Australia's mining and oil & gas sectors—that's our expertise and where our data is strongest. If you need coverage in other industries or regions, contact us at hello@anaxa.com.au. We're exploring expansion based on customer demand."
+        a: "Currently, ANAXA is laser-focused on Western Australia's mining and oil & gas sectors—that's our expertise and where our data is strongest. If you need coverage in other industries or regions, contact us at info@anaxa.au. We're exploring expansion based on customer demand."
       }
     ]
   },
@@ -121,11 +121,11 @@ const faqCategories = [
       },
       {
         q: "What's the difference between Team and Enterprise plans?",
-        a: "Team plan ($799/month) supports up to 5 sales reps with unlimited leads, CRM integration, and team analytics. Enterprise plan (custom pricing) is for 6+ sales reps and includes everything in Team plus white-label options, dedicated account manager, custom data sources, API access, and SLA guarantees. Contact sales@anaxa.com.au for Enterprise pricing."
+        a: "Team plan ($799/month) supports up to 5 sales reps with unlimited leads, CRM integration, and team analytics. Enterprise plan (custom pricing) is for 6+ sales reps and includes everything in Team plus white-label options, dedicated account manager, custom data sources, API access, and SLA guarantees. Contact info@anaxa.au for Enterprise pricing."
       },
       {
         q: "Do you offer discounts for annual subscriptions?",
-        a: "Yes! Pay annually and save 15% on Professional and Team plans. That's $805/year (vs $948) for Professional, and $8,160/year (vs $9,588) for Team. Annual plans also get priority support and early access to new features. Contact us at hello@anaxa.com.au to set up annual billing."
+        a: "Yes! Pay annually and save 15% on Professional and Team plans. That's $805/year (vs $948) for Professional, and $8,160/year (vs $9,588) for Team. Annual plans also get priority support and early access to new features. Contact us at info@anaxa.au to set up annual billing."
       }
     ]
   },
@@ -146,7 +146,7 @@ const faqCategories = [
       },
       {
         q: "What if I need help or have questions?",
-        a: "Email us at support@anaxa.com.au—we respond within 4 hours on weekdays (1 hour for Team/Enterprise plans). You can also book a free 15-minute onboarding call if you want a walkthrough. We're two Perth locals who built this tool—we're here to help you succeed, not hide behind a ticketing system."
+        a: "Email us at info@anaxa.au—we respond within 4 hours on weekdays (1 hour for Team/Enterprise plans). You can also book a free 15-minute onboarding call if you want a walkthrough. We're two Perth locals who built this tool—we're here to help you succeed, not hide behind a ticketing system."
       }
     ]
   }
@@ -223,7 +223,7 @@ export default function FAQ() {
                   </p>
                   <div className="flex items-center justify-center gap-4 flex-wrap">
                     <Button size="lg" asChild>
-                      <a href="mailto:support@anaxa.com.au">
+                      <a href="mailto:info@anaxa.au">
                         Email Support
                       </a>
                     </Button>
@@ -234,7 +234,7 @@ export default function FAQ() {
                     </Button>
                   </div>
                   <p className="text-sm text-muted-foreground mt-4">
-                    support@anaxa.com.au • Response time: 4 hours (weekdays)
+                    info@anaxa.au • Response time: 4 hours (weekdays)
                   </p>
                 </CardContent>
               </Card>

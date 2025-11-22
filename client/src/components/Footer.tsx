@@ -32,7 +32,12 @@ export default function Footer() {
               <img src={APP_LOGO} alt="ANAXA" className="h-12 w-auto" />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground">
-              AI-powered lead intelligence for WA mining and oil & gas sales teams.
+              AI-powered lead intelligence for WA project-driven sales teams.
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              <a href="mailto:info@anaxa.au" className="hover:text-foreground transition-colors">
+                info@anaxa.au
+              </a>
             </p>
           </div>
 

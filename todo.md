@@ -87,3 +87,9 @@
 
 ## ROI Calculator Fix
 - [x] Fix salary input field to prevent leading zeros when typing
+
+## Contact Information Updates
+- [x] Update footer email to info@anaxa.au
+- [x] Update all mailto: links to info@anaxa.au
+- [x] Update domain references to anaxa.au where appropriate
+- [x] Verify all contact information is consistent across the site
