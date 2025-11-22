@@ -32,7 +32,7 @@ async function generateStaticSite() {
   const page = await browser.newPage();
   
   const baseUrl = 'http://localhost:3000';
-  const distDir = path.join(__dirname, '../dist');
+  const distDir = path.join(__dirname, '../dist/public');
   
   console.log(`[SSG] Starting Static Site Generation`);
   console.log(`[SSG] Timestamp: ${timestamp}`);
@@ -100,6 +100,12 @@ async function generateStaticSite() {
   }
   
   await browser.close();
+  
+  // Write SSG proof file
+  const proofPath = path.join(distDir, 'ssg-proof.txt');
+  const proofContent = `SSG_PROOF ${timestamp}\nGenerated ${results.filter(r => !r.error).length} routes\nTotal time: ${Date.now() - startTime}ms`;
+  fs.writeFileSync(proofPath, proofContent, 'utf-8');
+  console.log(`[SSG] ✓ Wrote proof file: ssg-proof.txt`);
   
   const totalTime = Date.now() - startTime;
   

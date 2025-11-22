@@ -169,3 +169,12 @@
 - [x] Test build locally - confirm dist/index.html exists with SSG marker
 - [x] Verify dist/index.html is 658KB with full content ("Know which projects" text)
 - [ ] Publish and test production with curl for SSG markers
+
+## Investigate Manus Deployment Configuration
+- [x] Check project directory structure after build (dist/ vs dist/public/)
+- [x] Look for Manus deployment config files or settings
+- [x] Add ssg-proof.txt file to verify what gets deployed
+- [x] Rebuild and check both dist/ and dist/public/ contents
+- [ ] Publish checkpoint and verify ssg-proof.txt is accessible in production
+- [x] Determine correct served directory (dist/public/) and align Vite+SSG output
+- [ ] Verify SSG markers appear in production after fix
