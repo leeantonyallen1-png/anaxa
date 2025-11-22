@@ -187,3 +187,12 @@
 - [x] Test locally that / returns SSG HTML with markers (496KB, no dev artifacts)
 - [ ] Publish and verify ssg-proof.txt is accessible in production
 - [ ] Verify production serves SSG HTML with markers (not SPA shell)
+
+## Fix Server Catch-All Routing
+- [x] Modify server/_core/vite.ts to check file existence before serving index.html
+- [x] Ensure static files (.txt, .html, .xml, etc.) are served correctly
+- [x] Test locally that /ssg-proof.txt returns text file
+- [x] Test locally that / returns SSG HTML (507KB with marker, not SPA shell)
+- [x] Test locally that /product returns SSG HTML (472KB with marker)
+- [ ] Publish and verify /ssg-proof.txt is accessible in production
+- [ ] Verify production / contains SSG_MARKER and is ~500KB

@@ -58,9 +58,29 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // Custom static file serving with directory index handling
+  app.use((req, res, next) => {
+    const requestedPath = req.path;
+    let filePath = path.join(distPath, requestedPath);
+    
+    // Check if the requested path is a file that exists
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+      return res.sendFile(filePath);
+    }
+    
+    // Check if it's a directory with index.html (without requiring trailing slash)
+    const indexPath = path.join(filePath, 'index.html');
+    if (fs.existsSync(indexPath) && fs.statSync(indexPath).isFile()) {
+      return res.sendFile(indexPath);
+    }
+    
+    // Let express.static handle other static files
+    next();
+  });
+  
   app.use(express.static(distPath));
 
-  // fall through to index.html if the file doesn't exist
+  // Final fallback to root index.html for SPA routing
   app.use("*", (_req, res) => {
     res.sendFile(path.resolve(distPath, "index.html"));
   });
