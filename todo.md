@@ -205,3 +205,13 @@
 - [x] Find out what directory Manus serves in production (dist/ excluded from git, built on deploy)
 - [x] Investigate if there's a platform-level SPA rewrite (no platform rewrite, server handles routing)
 - [x] Determine correct approach: use prerender middleware with dist/public/prerendered/
+
+## Fix Build Scripts for Manus Deployment
+- [x] Split build into build:client, build:server, prerender steps
+- [x] Update main build script to run all three steps in order
+- [x] Add postbuild hook to ensure prerender runs
+- [x] Fix server build path (server/_core/index.ts not server/index.ts)
+- [x] Test build locally to verify all artifacts are generated
+- [x] Verify dist/index.js (server), dist/public/ (client), dist/public/prerendered/ (SEO) all exist
+- [ ] Publish and verify /api/server-proof returns JSON (not SPA HTML)
+- [ ] Verify Googlebot gets prerendered HTML with PRERENDER_MARKER
