@@ -223,3 +223,11 @@
 - [x] Update catch-all to skip paths with file extensions
 - [x] Test that /api/server-proof returns JSON (not SPA HTML)
 - [x] Test that /ssg-proof.txt returns text file (not SPA HTML)
+
+## Fix Deployment Build Failure
+- [x] Investigate why Docker build is failing (Playwright browsers not installed)
+- [x] Check if prerender script can run in Docker environment (needs browser install)
+- [x] Add postinstall script to install Playwright browsers automatically
+- [x] Remove postbuild hook to avoid running prerender twice
+- [x] Test build locally - all steps work correctly
+- [ ] Publish and verify deployment succeeds
