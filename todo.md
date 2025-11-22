@@ -100,3 +100,6 @@
 - [x] Update App.tsx routing to include legal pages
 - [x] Update footer links to point to actual legal pages
 - [x] Verify legal pages are accessible and properly formatted
+
+## Pricing Page Messaging Update
+- [x] Update Pricing page footer text to use "WA project intelligence" instead of "mining and oil & gas"

@@ -188,7 +188,7 @@ export default function Pricing() {
             </div>
 
             <p className="text-center text-sm text-muted-foreground mt-8">
-              All plans include access to WA mining and oil & gas intelligence. No credit card required for trial.
+              All plans include access to WA project intelligence
             </p>
           </div>
         </section>
