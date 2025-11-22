@@ -231,3 +231,8 @@
 - [x] Remove postbuild hook to avoid running prerender twice
 - [x] Test build locally - all steps work correctly
 - [ ] Publish and verify deployment succeeds
+- [x] Remove postinstall script (doesn't work in Alpine Linux)
+- [x] Remove prerender from build script (browser not available in Docker)
+- [x] Update build to not fail if prerender can't run
+- [ ] Verify deployment succeeds without prerender
+- [x] Test that prerender middleware falls back to SPA shell when no files
