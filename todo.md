@@ -145,3 +145,11 @@
 - [x] Test SSG output locally - verify HTML files exist at correct paths
 - [x] Verify crawlers can access full HTML without server middleware
 - [x] Remove prerender middleware (not needed for static deployment)
+
+## SSG Build Process Fix
+- [x] Verify build script order - SSG must run AFTER vite build completes
+- [x] Confirm Vite output directory is dist/public/ (server template structure)
+- [x] Ensure SSG script writes to dist/public/index.html to match Vite output
+- [x] Test that dist/public/index.html contains full HTML after build
+- [x] Verify all 15 route HTML files exist in dist/public/ paths
+- [x] Check that HTML files are different sizes (homepage is 658KB with full content)

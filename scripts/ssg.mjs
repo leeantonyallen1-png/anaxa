@@ -29,7 +29,7 @@ async function generateStaticSite() {
   const page = await browser.newPage();
   
   const baseUrl = 'http://localhost:3000';
-  const distDir = path.join(__dirname, '../dist');
+  const distDir = path.join(__dirname, '../dist/public');
   
   console.log('Starting Static Site Generation...\n');
   
