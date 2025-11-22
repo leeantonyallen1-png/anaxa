@@ -136,3 +136,12 @@
 - [x] Test health endpoint locally with production build
 - [x] Verify prerendered files exist in deployed artifact
 - [x] Test Googlebot response shows actual HTML content
+
+## Static Site Generation (SSG) for Production
+- [x] Modify prerender script to write HTML to dist/ paths (not dist/public/prerendered/)
+- [x] Generate dist/index.html for root route
+- [x] Generate dist/product/index.html, dist/pricing/index.html, etc. for subpages
+- [x] Generate dist/articles/*/index.html for article pages
+- [x] Test SSG output locally - verify HTML files exist at correct paths
+- [x] Verify crawlers can access full HTML without server middleware
+- [x] Remove prerender middleware (not needed for static deployment)
