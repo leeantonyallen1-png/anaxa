@@ -3,10 +3,7 @@
 .pnpm-store/
 
 # Build outputs
-dist/*
-!dist/public/
-dist/public/*
-!dist/public/prerendered/
+dist/
 build/
 *.dist
 

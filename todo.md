@@ -244,3 +244,16 @@
 - [x] Add prerendered HTML files to git (15 files staged)
 - [ ] Publish and verify crawlers receive prerendered HTML
 - [ ] Test with curl -A "Googlebot" to confirm PRERENDER_MARKER present
+
+## Proper Prerender Implementation (Source-Tracked Files)
+- [x] Create client/public/prerendered/ directory for source files
+- [x] Generate prerendered HTML into client/public/prerendered/ (15 files, 393-507KB)
+- [x] Update prerender-build.mjs to output to client/public/prerendered/
+- [x] Create scripts/copy-prerender.mjs to copy files after vite build
+- [x] Create scripts/write-proof.mjs to write ssg-proof.txt
+- [x] Update build script: build:client → build:server → copy-prerender → write-proof
+- [x] Add build assertions to fail if files missing (in write-proof.mjs)
+- [x] Test build locally - verify dist/public/prerendered/ exists after build
+- [ ] Publish and test production with curl
+- [ ] Verify ssg-proof.txt returns plain text
+- [ ] Verify Googlebot gets PRERENDER_MARKER and ~500KB response

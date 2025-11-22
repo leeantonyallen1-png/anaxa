@@ -74,7 +74,7 @@ async function prerender() {
     const page = await browser.newPage();
     
     const baseUrl = 'http://localhost:3005';
-    const outputDir = path.join(__dirname, '../dist/public/prerendered');
+    const outputDir = path.join(__dirname, '../client/public/prerendered');
     
     // Create output directory
     if (!fs.existsSync(outputDir)) {
@@ -169,21 +169,8 @@ async function prerender() {
     serverProcess.kill();
   }
   
-  // Validate that prerender actually generated files
-  const outDir = path.join(__dirname, '../dist/public/prerendered');
-  
-  if (!fs.existsSync(outDir) || fs.readdirSync(outDir).length === 0) {
-    console.error('[PRERENDER] No prerendered files generated; failing build.');
-    process.exit(1);
-  }
-  
-  // Write proof file to verify prerender ran successfully
-  fs.writeFileSync(
-    path.join(__dirname, '../dist/public/ssg-proof.txt'),
-    `SSG_PROOF ${new Date().toISOString()}`
-  );
-  
-  console.log(`[PRERENDER] OK: ${fs.readdirSync(outDir).length} files generated`);
+  console.log(`[PRERENDER] Files written to client/public/prerendered/`);
+  console.log(`[PRERENDER] Run build to copy these files to dist/public/prerendered/`);
 }
 
 prerender().catch((error) => {
