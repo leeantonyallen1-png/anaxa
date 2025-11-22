@@ -93,3 +93,10 @@
 - [x] Update all mailto: links to info@anaxa.au
 - [x] Update domain references to anaxa.au where appropriate
 - [x] Verify all contact information is consistent across the site
+
+## Legal Pages
+- [x] Create Privacy Policy page (Australian Privacy Act compliant)
+- [x] Create Terms of Service page
+- [x] Update App.tsx routing to include legal pages
+- [x] Update footer links to point to actual legal pages
+- [x] Verify legal pages are accessible and properly formatted
