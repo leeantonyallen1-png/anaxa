@@ -84,3 +84,6 @@
 
 ## Product Page Messaging Update
 - [x] Update Product page hero text from "mining and oil & gas" to "WA projects" for broader appeal
+
+## ROI Calculator Fix
+- [x] Fix salary input field to prevent leading zeros when typing

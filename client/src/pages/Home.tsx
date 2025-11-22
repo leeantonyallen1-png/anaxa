@@ -542,10 +542,13 @@ export default function Home() {
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Average Rep Salary ($)</label>
                     <Input
-                      type="number"
+                      type="text"
+                      inputMode="numeric"
                       value={roiInputs.salary}
-                      onChange={(e) => setRoiInputs({ ...roiInputs, salary: parseInt(e.target.value) || 0 })}
-                      min="0"
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/[^0-9]/g, '');
+                        setRoiInputs({ ...roiInputs, salary: parseInt(value) || 0 });
+                      }}
                     />
                   </div>
                   <div className="space-y-2">
