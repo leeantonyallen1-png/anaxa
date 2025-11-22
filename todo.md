@@ -153,3 +153,11 @@
 - [x] Test that dist/public/index.html contains full HTML after build
 - [x] Verify all 15 route HTML files exist in dist/public/ paths
 - [x] Check that HTML files are different sizes (homepage is 658KB with full content)
+
+## SSG Deployment Verification
+- [x] Add detailed logging to SSG script (timestamps, file sizes, output paths)
+- [x] Insert SSG marker comments in generated HTML (<!-- SSG_MARKER: timestamp -->)
+- [x] Test build locally and verify markers appear in dist/public/index.html
+- [x] Verify file sizes are 557-658KB (not 361KB SPA shell)
+- [ ] Publish checkpoint and test production with curl for SSG markers
+- [ ] Confirm Googlebot receives HTML with markers and full content

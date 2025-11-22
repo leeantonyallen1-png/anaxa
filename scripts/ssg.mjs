@@ -25,17 +25,26 @@ const routes = [
 ];
 
 async function generateStaticSite() {
+  const startTime = Date.now();
+  const timestamp = new Date().toISOString();
+  
   const browser = await chromium.launch();
   const page = await browser.newPage();
   
   const baseUrl = 'http://localhost:3000';
   const distDir = path.join(__dirname, '../dist/public');
   
-  console.log('Starting Static Site Generation...\n');
+  console.log(`[SSG] Starting Static Site Generation`);
+  console.log(`[SSG] Timestamp: ${timestamp}`);
+  console.log(`[SSG] Output directory: ${distDir}`);
+  console.log(`[SSG] Routes to generate: ${routes.length}\n`);
+  
+  const results = [];
   
   for (const route of routes) {
     try {
-      console.log(`Generating ${route.path}...`);
+      const routeStartTime = Date.now();
+      console.log(`[SSG] Generating ${route.path}...`);
       
       // Navigate to the route
       await page.goto(`${baseUrl}${route.path}`, {
@@ -47,7 +56,11 @@ async function generateStaticSite() {
       await page.waitForTimeout(2000);
       
       // Get the full HTML
-      const html = await page.content();
+      let html = await page.content();
+      
+      // Insert SSG marker at the beginning of <head>
+      const ssgMarker = `<!-- SSG_MARKER: ${timestamp} -->`;
+      html = html.replace('<head>', `<head>\n  ${ssgMarker}`);
       
       // Create output directory
       const outputPath = path.join(distDir, route.output);
@@ -60,14 +73,59 @@ async function generateStaticSite() {
       // Write HTML file
       fs.writeFileSync(outputPath, html, 'utf-8');
       
-      console.log(`✓ Generated ${route.output}`);
+      // Get file size
+      const stats = fs.statSync(outputPath);
+      const fileSizeKB = (stats.size / 1024).toFixed(2);
+      const routeTime = Date.now() - routeStartTime;
+      
+      console.log(`[SSG] ✓ Wrote ${route.output}`);
+      console.log(`[SSG]   Size: ${fileSizeKB} KB`);
+      console.log(`[SSG]   Time: ${routeTime}ms\n`);
+      
+      results.push({
+        route: route.path,
+        output: route.output,
+        sizeKB: fileSizeKB,
+        timeMs: routeTime
+      });
+      
     } catch (error) {
-      console.error(`✗ Failed to generate ${route.path}:`, error.message);
+      console.error(`[SSG] ✗ Failed to generate ${route.path}:`, error.message);
+      results.push({
+        route: route.path,
+        output: route.output,
+        error: error.message
+      });
     }
   }
   
   await browser.close();
-  console.log('\nStatic Site Generation complete!');
+  
+  const totalTime = Date.now() - startTime;
+  
+  console.log(`\n[SSG] ========================================`);
+  console.log(`[SSG] Static Site Generation Complete`);
+  console.log(`[SSG] ========================================`);
+  console.log(`[SSG] Total routes: ${routes.length}`);
+  console.log(`[SSG] Successful: ${results.filter(r => !r.error).length}`);
+  console.log(`[SSG] Failed: ${results.filter(r => r.error).length}`);
+  console.log(`[SSG] Total time: ${totalTime}ms`);
+  console.log(`[SSG] Output directory: ${distDir}`);
+  console.log(`[SSG] Timestamp: ${timestamp}`);
+  console.log(`[SSG] ========================================\n`);
+  
+  // Print file listing
+  console.log(`[SSG] Generated files:`);
+  results.filter(r => !r.error).forEach(r => {
+    console.log(`[SSG]   ${r.output} - ${r.sizeKB} KB`);
+  });
+  
+  if (results.filter(r => r.error).length > 0) {
+    console.log(`\n[SSG] Failed files:`);
+    results.filter(r => r.error).forEach(r => {
+      console.log(`[SSG]   ${r.route} - ${r.error}`);
+    });
+  }
 }
 
 generateStaticSite().catch(console.error);
