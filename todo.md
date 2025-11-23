@@ -269,3 +269,11 @@
 - [x] Add loud logging: [PRERENDER] serving <file> to <ua>
 - [x] Test locally with production build and verify Googlebot receives PRERENDER_MARKER
 - [ ] Publish and verify production deployment with curl tests
+
+## Debug Production Deployment Issue
+- [x] Verify prerendered files exist in production (DONE - files exist at /prerendered/index.html)
+- [x] Check if middleware code is deployed (DONE - /api/server-proof works)
+- [x] Found root cause: custom file-serving middleware in vite.ts was bypassing prerender middleware
+- [x] Fixed by removing custom middleware that served files before prerender could run
+- [x] Local tests confirm: Googlebot gets 507KB with PRERENDER_MARKER, users get 368KB SPA
+- [ ] Publish fix and verify production deployment with curl tests

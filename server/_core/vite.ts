@@ -58,26 +58,8 @@ export function serveStatic(app: Express) {
     );
   }
 
-  // Custom static file serving with directory index handling
-  app.use((req, res, next) => {
-    const requestedPath = req.path;
-    let filePath = path.join(distPath, requestedPath);
-    
-    // Check if the requested path is a file that exists
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-      return res.sendFile(filePath);
-    }
-    
-    // Check if it's a directory with index.html (without requiring trailing slash)
-    const indexPath = path.join(filePath, 'index.html');
-    if (fs.existsSync(indexPath) && fs.statSync(indexPath).isFile()) {
-      return res.sendFile(indexPath);
-    }
-    
-    // Let express.static handle other static files
-    next();
-  });
-  
+  // Serve static files (JS, CSS, images, etc.)
+  // Note: index.html serving is handled by prerender middleware or SPA fallback
   app.use(express.static(distPath, { index: false }));
 
   // Final fallback to root index.html for SPA routing
