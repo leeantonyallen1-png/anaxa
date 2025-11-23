@@ -257,3 +257,15 @@
 - [ ] Publish and test production with curl
 - [ ] Verify ssg-proof.txt returns plain text
 - [ ] Verify Googlebot gets PRERENDER_MARKER and ~500KB response
+
+## Fix Prerender End-to-End (Production Not Serving Prerendered HTML)
+- [x] Update prerender-build.mjs to generate all 15 routes with validation
+- [x] Add hard assertion to verify PRERENDER_MARKER exists in each generated file
+- [x] Fix copy-prerender.mjs to copy to dist/public/prerendered/ with assertions
+- [x] Add build check that dist/public/prerendered/index.html exists and contains PRERENDER_MARKER
+- [x] Fix server middleware order - prerender MUST run BEFORE SPA fallback
+- [x] Implement broad UA detection with permissive regex (googlebot, bingbot, etc.)
+- [x] Add correct path-to-file mapping (normalize paths to match generated files)
+- [x] Add loud logging: [PRERENDER] serving <file> to <ua>
+- [x] Test locally with production build and verify Googlebot receives PRERENDER_MARKER
+- [ ] Publish and verify production deployment with curl tests

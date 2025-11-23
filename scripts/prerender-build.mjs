@@ -9,20 +9,20 @@ const __dirname = path.dirname(__filename);
 
 const PAGES_TO_PRERENDER = [
   { path: '/', output: 'index.html' },
-  { path: '/product', output: 'product.html' },
-  { path: '/pricing', output: 'pricing.html' },
-  { path: '/demo', output: 'demo.html' },
-  { path: '/interactive-demo', output: 'interactive-demo.html' },
-  { path: '/resources', output: 'resources.html' },
-  { path: '/about', output: 'about.html' },
-  { path: '/faq', output: 'faq.html' },
-  { path: '/ai-crawler-info', output: 'ai-crawler-info.html' },
-  { path: '/privacy-policy', output: 'privacy-policy.html' },
-  { path: '/terms-of-service', output: 'terms-of-service.html' },
-  { path: '/articles/hot-opportunities-wa-mining', output: 'articles/hot-opportunities-wa-mining.html' },
-  { path: '/articles/roi-case-study', output: 'articles/roi-case-study.html' },
-  { path: '/articles/lead-gen-mistakes', output: 'articles/lead-gen-mistakes.html' },
-  { path: '/articles/procurement-cycles', output: 'articles/procurement-cycles.html' },
+  { path: '/product', output: 'product/index.html' },
+  { path: '/pricing', output: 'pricing/index.html' },
+  { path: '/demo', output: 'demo/index.html' },
+  { path: '/interactive-demo', output: 'interactive-demo/index.html' },
+  { path: '/resources', output: 'resources/index.html' },
+  { path: '/about', output: 'about/index.html' },
+  { path: '/faq', output: 'faq/index.html' },
+  { path: '/ai-crawler-info', output: 'ai-crawler-info/index.html' },
+  { path: '/privacy-policy', output: 'privacy-policy/index.html' },
+  { path: '/terms-of-service', output: 'terms-of-service/index.html' },
+  { path: '/articles/hot-opportunities-wa-mining', output: 'articles/hot-opportunities-wa-mining/index.html' },
+  { path: '/articles/roi-case-study', output: 'articles/roi-case-study/index.html' },
+  { path: '/articles/lead-gen-mistakes', output: 'articles/lead-gen-mistakes/index.html' },
+  { path: '/articles/procurement-cycles', output: 'articles/procurement-cycles/index.html' },
 ];
 
 async function waitForServer(url, maxAttempts = 30) {
@@ -162,6 +162,35 @@ async function prerender() {
     results.filter(r => !r.error).forEach(r => {
       console.log(`[Prerender]   ${r.output} - ${r.sizeKB} KB`);
     });
+    
+    // Validate all expected files exist and contain PRERENDER_MARKER
+    console.log(`\n[Prerender] Validating generated files...`);
+    let validationFailed = false;
+    
+    for (const page_info of PAGES_TO_PRERENDER) {
+      const outputPath = path.join(outputDir, page_info.output);
+      
+      if (!fs.existsSync(outputPath)) {
+        console.error(`[Prerender] ✗ VALIDATION FAILED: ${page_info.output} does not exist`);
+        validationFailed = true;
+        continue;
+      }
+      
+      const content = fs.readFileSync(outputPath, 'utf-8');
+      if (!content.includes('PRERENDER_MARKER')) {
+        console.error(`[Prerender] ✗ VALIDATION FAILED: ${page_info.output} does not contain PRERENDER_MARKER`);
+        validationFailed = true;
+        continue;
+      }
+      
+      console.log(`[Prerender] ✓ Validated ${page_info.output}`);
+    }
+    
+    if (validationFailed) {
+      throw new Error('Prerender validation failed - some files missing or invalid');
+    }
+    
+    console.log(`[Prerender] ✓ All ${PAGES_TO_PRERENDER.length} files validated successfully`);
     
   } finally {
     // Kill the server

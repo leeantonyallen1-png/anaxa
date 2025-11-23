@@ -2,49 +2,25 @@ import { type Request, type Response, type NextFunction } from "express";
 import fs from "fs";
 import path from "path";
 
-// User agents that should receive prerendered HTML
-const CRAWLER_USER_AGENTS = [
-  // Search engines
-  'googlebot',
-  'bingbot',
-  'slurp',
-  'duckduckbot',
-  'baiduspider',
-  'yandexbot',
-  'applebot',
-  // Social platforms
-  'facebookexternalhit',
-  'twitterbot',
-  'linkedinbot',
-  'pinterest',
-  'slackbot',
-  'whatsapp',
-  'vkShare',
-  'embedly',
-  'quora link preview',
-  'showyoubot',
-  'outbrain',
-  // SEO tools
-  'rogerbot',
-  'W3C_Validator',
-  // AI agents
-  'claude',
-  'gpt',
-  'chatgpt',
-  'anthropic',
-  'openai',
-  'perplexity',
-  'cohere',
-  'gemini',
-  'bard',
-  'mistral',
-  'meta-externalagent',
-];
+// Broad bot detection - permissive regex to catch all crawlers and AI agents
+const BOT_RE = /(googlebot|bingbot|yandex|duckduckbot|baiduspider|slurp|facebookexternalhit|twitterbot|linkedinbot|discordbot|slackbot|whatsapp|telegrambot|claudebot|gptbot|chatgpt|perplexitybot|anthropic|openai|gemini|bard|mistral|meta-externalagent|applebot)/i;
 
 function isCrawler(userAgent: string): boolean {
-  if (!userAgent) return false;
-  const ua = userAgent.toLowerCase();
-  return CRAWLER_USER_AGENTS.some(crawler => ua.includes(crawler));
+  return BOT_RE.test(userAgent);
+}
+
+// Normalize request path to match prerendered file structure
+function toPrerenderFile(reqPath: string): string {
+  // Remove query string and trailing slashes
+  const clean = reqPath.split("?")[0].replace(/\/+$/, "");
+  
+  // Root path
+  if (clean === "" || clean === "/") {
+    return "index.html";
+  }
+  
+  // Directory-style paths: /product → product/index.html
+  return `${clean.replace(/^\//, "")}/index.html`;
 }
 
 export function prerenderMiddleware(req: Request, res: Response, next: NextFunction) {
@@ -55,31 +31,9 @@ export function prerenderMiddleware(req: Request, res: Response, next: NextFunct
     return next();
   }
 
-  // Map routes to prerendered files
-  const routeMap: Record<string, string> = {
-    '/': 'index.html',
-    '/product': 'product.html',
-    '/pricing': 'pricing.html',
-    '/demo': 'demo.html',
-    '/interactive-demo': 'interactive-demo.html',
-    '/resources': 'resources.html',
-    '/about': 'about.html',
-    '/faq': 'faq.html',
-    '/ai-crawler-info': 'ai-crawler-info.html',
-    '/privacy-policy': 'privacy-policy.html',
-    '/terms-of-service': 'terms-of-service.html',
-    '/articles/hot-opportunities-wa-mining': 'articles/hot-opportunities-wa-mining.html',
-    '/articles/roi-case-study': 'articles/roi-case-study.html',
-    '/articles/lead-gen-mistakes': 'articles/lead-gen-mistakes.html',
-    '/articles/procurement-cycles': 'articles/procurement-cycles.html',
-  };
-
-  const prerenderFile = routeMap[req.path];
+  // Map request path to prerendered file
+  const prerenderFile = toPrerenderFile(req.path);
   
-  if (!prerenderFile) {
-    return next();
-  }
-
   const prerenderPath = path.resolve(
     process.cwd(),
     'dist',
@@ -90,16 +44,17 @@ export function prerenderMiddleware(req: Request, res: Response, next: NextFunct
 
   // Check if prerendered file exists
   if (!fs.existsSync(prerenderPath)) {
-    console.log(`[PRERENDER] File not found: ${prerenderPath}`);
-    console.log(`[PRERENDER] process.cwd(): ${process.cwd()}`);
-    console.log(`[PRERENDER] NODE_ENV: ${process.env.NODE_ENV}`);
+    console.log(`[PRERENDER] MISS ${prerenderFile} (falling back to SPA) - UA: ${userAgent.substring(0, 60)}`);
     return next();
   }
 
-  // Serve the prerendered HTML with diagnostic headers
-  console.log(`[PRERENDER] ✓ Serving to ${userAgent.substring(0, 40)}... for ${req.path}`);
+  // Serve the prerendered HTML with loud logging
+  const fileSize = (fs.statSync(prerenderPath).size / 1024).toFixed(2);
+  console.log(`[PRERENDER] ✓ Serving ${prerenderFile} (${fileSize} KB) to ${userAgent.substring(0, 60)}... for ${req.path}`);
+  
   res.setHeader('X-SSR-Prerender', 'true');
   res.setHeader('X-Prerender-File', prerenderFile);
   res.setHeader('X-Server-Mode', process.env.NODE_ENV || 'development');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.sendFile(prerenderPath);
 }

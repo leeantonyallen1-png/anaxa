@@ -43,3 +43,43 @@ copyRecursive(sourceDir, targetDir);
 
 const fileCount = fs.readdirSync(targetDir).length;
 console.log(`[COPY-PRERENDER] ✓ Copied ${fileCount} items to dist/public/prerendered/`);
+
+// Validate critical files exist and contain PRERENDER_MARKER
+console.log('\n[COPY-PRERENDER] Validating copied files...');
+
+const criticalFiles = [
+  'index.html',
+  'product/index.html',
+  'pricing/index.html',
+  'demo/index.html',
+];
+
+let validationFailed = false;
+
+for (const file of criticalFiles) {
+  const filePath = path.join(targetDir, file);
+  
+  if (!fs.existsSync(filePath)) {
+    console.error(`[COPY-PRERENDER] ✗ VALIDATION FAILED: ${file} does not exist in dist/public/prerendered/`);
+    validationFailed = true;
+    continue;
+  }
+  
+  const content = fs.readFileSync(filePath, 'utf-8');
+  if (!content.includes('PRERENDER_MARKER')) {
+    console.error(`[COPY-PRERENDER] ✗ VALIDATION FAILED: ${file} does not contain PRERENDER_MARKER`);
+    validationFailed = true;
+    continue;
+  }
+  
+  const sizeKB = (fs.statSync(filePath).size / 1024).toFixed(2);
+  console.log(`[COPY-PRERENDER] ✓ Validated ${file} (${sizeKB} KB, contains PRERENDER_MARKER)`);
+}
+
+if (validationFailed) {
+  console.error('[COPY-PRERENDER] ✗ Build validation failed!');
+  process.exit(1);
+}
+
+console.log(`[COPY-PRERENDER] ✓ All critical files validated successfully`);
+console.log('[COPY-PRERENDER] Prerendered files are ready for production deployment');

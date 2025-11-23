@@ -76,14 +76,20 @@ async function startServer() {
       env: process.env.NODE_ENV || "development"
     });
   });
-  
-  // Serve prerendered HTML to crawlers and AI agents
-  app.use(prerenderMiddleware);
 
-  // development mode uses Vite, production mode uses static files
+  // CRITICAL: Middleware order matters!
+  // 1) API routes are already mounted above
+  // 2) Prerender middleware MUST run BEFORE static/SPA catch-all
+  // 3) Static files and SPA fallback come last
+  
   if (process.env.NODE_ENV === "development") {
+    // Development: prerender → vite
+    app.use(prerenderMiddleware);
     await setupVite(app, server);
   } else {
+    // Production: prerender → static files → SPA catch-all
+    // Prerender middleware MUST be before serveStatic()
+    app.use(prerenderMiddleware);
     serveStatic(app);
   }
 
