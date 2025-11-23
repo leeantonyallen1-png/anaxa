@@ -76,6 +76,28 @@ async function startServer() {
       env: process.env.NODE_ENV || "development"
     });
   });
+  
+  // Diagnostic endpoint to verify prerender middleware status
+  app.get("/api/prerender-status", (req, res) => {
+    const userAgent = req.headers['user-agent'] || '';
+    const prerenderDir = path.join(process.cwd(), 'dist', 'public', 'prerendered');
+    const indexExists = fs.existsSync(path.join(prerenderDir, 'index.html'));
+    const productExists = fs.existsSync(path.join(prerenderDir, 'product/index.html'));
+    
+    res.json({
+      message: "Prerender middleware diagnostic",
+      timestamp: new Date().toISOString(),
+      env: process.env.NODE_ENV || "development",
+      userAgent: userAgent,
+      isCrawler: /(googlebot|bingbot|yandex|duckduckbot|baiduspider|slurp|facebookexternalhit|twitterbot|linkedinbot|discordbot|slackbot|whatsapp|telegrambot|claudebot|gptbot|chatgpt|perplexitybot|anthropic|openai|gemini|bard|mistral|meta-externalagent|applebot)/i.test(userAgent),
+      prerenderDir: prerenderDir,
+      prerenderDirExists: fs.existsSync(prerenderDir),
+      indexHtmlExists: indexExists,
+      productIndexExists: productExists,
+      middlewareVersion: "v2-fixed-bypass-issue",
+      deploymentTimestamp: "2025-11-23T00:13:56Z"
+    });
+  });
 
   // CRITICAL: Middleware order matters!
   // 1) API routes are already mounted above

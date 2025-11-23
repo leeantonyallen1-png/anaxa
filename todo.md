@@ -277,3 +277,10 @@
 - [x] Fixed by removing custom middleware that served files before prerender could run
 - [x] Local tests confirm: Googlebot gets 507KB with PRERENDER_MARKER, users get 368KB SPA
 - [ ] Publish fix and verify production deployment with curl tests
+
+## Investigate Cloudflare Caching Issue
+- [ ] Add diagnostic endpoint to verify middleware version in production
+- [ ] Test with cache-busting query parameters
+- [ ] Check if Cloudflare is caching responses despite no-cache headers
+- [ ] Verify prerender middleware is actually running in production
+- [ ] Confirm crawlers receive prerendered HTML after cache clears
