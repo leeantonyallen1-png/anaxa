@@ -9,12 +9,12 @@ export default function Header() {
   const [location] = useLocation();
 
   const navigation = [
-    { name: 'Product', href: '/product' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Demo', href: '/demo' },
-    { name: 'Resources', href: '/resources' },
-    { name: 'About', href: '/about' },
-    { name: 'AI Crawler Info', href: '/ai-crawler-info' },
+    { name: 'Product', href: '/product.html' },
+    { name: 'Pricing', href: '/pricing.html' },
+    { name: 'Demo', href: '/demo.html' },
+    { name: 'Resources', href: '/resources.html' },
+    { name: 'About', href: '/about.html' },
+    { name: 'AI Crawler Info', href: '/ai-crawler-info.html' },
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function Header() {
           <Link href="/login">
             <Button variant="ghost">Login</Button>
           </Link>
-          <Link href="/demo">
+          <Link href="/demo.html">
             <Button variant="outline">Book Demo</Button>
           </Link>
           <Link href="/signup">
@@ -93,7 +93,7 @@ export default function Header() {
                   Login
                 </Button>
               </Link>
-              <Link href="/demo">
+              <Link href="/demo.html">
                 <Button variant="outline" className="w-full" onClick={() => setMobileMenuOpen(false)}>
                   Book Demo
                 </Button>

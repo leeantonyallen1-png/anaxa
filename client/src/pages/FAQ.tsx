@@ -228,7 +228,7 @@ export default function FAQ() {
                       </a>
                     </Button>
                     <Button size="lg" variant="outline" asChild>
-                      <Link href="/demo">
+                      <Link href="/demo.html">
                         Book a Demo Call
                       </Link>
                     </Button>

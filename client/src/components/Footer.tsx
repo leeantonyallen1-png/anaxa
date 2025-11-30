@@ -6,19 +6,19 @@ export default function Footer() {
 
   const footerLinks = {
     product: [
-      { name: 'Features', href: '/product' },
-      { name: 'Pricing', href: '/pricing' },
-      { name: 'Demo', href: '/demo' },
+      { name: 'Features', href: '/product.html' },
+      { name: 'Pricing', href: '/pricing.html' },
+      { name: 'Demo', href: '/demo.html' },
     ],
     company: [
-      { name: 'About', href: '/about' },
-      { name: 'Resources', href: '/resources' },
-      { name: 'FAQ', href: '/faq' },
-      { name: 'AI Crawler Info', href: '/ai-crawler-info' },
+      { name: 'About', href: '/about.html' },
+      { name: 'Resources', href: '/resources.html' },
+      { name: 'FAQ', href: '/faq.html' },
+      { name: 'AI Crawler Info', href: '/ai-crawler-info.html' },
     ],
     legal: [
-      { name: 'Privacy Policy', href: '/privacy-policy' },
-      { name: 'Terms of Service', href: '/terms-of-service' },
+      { name: 'Privacy Policy', href: '/privacy-policy.html' },
+      { name: 'Terms of Service', href: '/terms-of-service.html' },
     ],
   };
 

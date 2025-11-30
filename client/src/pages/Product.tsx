@@ -189,13 +189,13 @@ export default function Product() {
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
                 <Button asChild size="lg">
-                  <Link href="/interactive-demo">
+                  <Link href="/interactive-demo.html">
                     See How It Works
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/pricing">View Pricing</Link>
+                  <Link href="/pricing.html">View Pricing</Link>
                 </Button>
               </div>
             </div>
@@ -285,7 +285,7 @@ export default function Product() {
                 Manual research takes <span className="text-destructive">2 hours</span>.
               </p>
               <Button asChild size="lg">
-                <Link href="/interactive-demo">
+                <Link href="/interactive-demo.html">
                   Try Interactive Demo
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
@@ -411,13 +411,13 @@ export default function Product() {
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
                 <Button asChild size="lg">
-                  <Link href="/pricing">
+                  <Link href="/pricing.html">
                     Start Free Trial
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/demo">Book a Demo</Link>
+                  <Link href="/demo.html">Book a Demo</Link>
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground mt-4">
