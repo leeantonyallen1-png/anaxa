@@ -71,7 +71,6 @@ async function prerender() {
     await waitForServer('http://localhost:3005');
     
     const browser = await chromium.launch();
-    const page = await browser.newPage();
     
     const baseUrl = 'http://localhost:3005';
     const outputDir = path.join(__dirname, '../client/public/prerendered');
@@ -87,6 +86,8 @@ async function prerender() {
     const results = [];
     
     for (const page_info of PAGES_TO_PRERENDER) {
+      // Create a NEW page for each route to ensure full HTML (not SPA navigation)
+      const page = await browser.newPage();
       try {
         const routeStartTime = Date.now();
         console.log(`[Prerender] Generating ${page_info.path}...`);
@@ -141,6 +142,9 @@ async function prerender() {
           output: page_info.output,
           error: error.message
         });
+      } finally {
+        // Close page to prevent memory leaks
+        await page.close();
       }
     }
     

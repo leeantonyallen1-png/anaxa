@@ -297,5 +297,9 @@
 ## Fix Static Routing - Flat File Approach
 - [x] Copy prerendered files as flat HTML to root (product.html, pricing.html)
 - [x] Update server to redirect /product → /product.html
-- [x] Test all routes locally (all working: 400-450KB with PRERENDER_MARKER)
+- [x] Fix prerender script to create new page for each route (ensures unique content)
+- [x] Test all routes locally with unique content verified
+  - Homepage: "Know which projects" ✓
+  - Product: "Stop Researching. Start Selling." ✓
+  - Pricing: "Transparent Pricing. No Surprises." ✓
 - [ ] Deploy and verify production
