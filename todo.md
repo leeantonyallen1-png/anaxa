@@ -294,11 +294,8 @@
 - [ ] Contact Manus support about Cloudflare/platform routing configuration
 - [ ] Investigate if platform has static-first routing that bypasses Node.js for HTML files
 
-## Immediate SEO Solution - Static-First Approach
-- [x] Modify build to serve prerendered HTML as primary static files
-- [x] Replace dist/public/index.html with prerendered version (495KB)
-- [x] Add middleware to serve prerendered files from /prerendered/ folder
-- [x] Ensure SPA functionality still works after hydration
-- [x] Test that crawlers get full HTML content (all routes work)
-- [x] Test that users get interactive SPA experience
-- [ ] Deploy and verify production SEO
+## Fix Static Routing - Flat File Approach
+- [x] Copy prerendered files as flat HTML to root (product.html, pricing.html)
+- [x] Update server to redirect /product → /product.html
+- [x] Test all routes locally (all working: 400-450KB with PRERENDER_MARKER)
+- [ ] Deploy and verify production

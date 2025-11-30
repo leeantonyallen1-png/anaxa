@@ -58,14 +58,24 @@ export function serveStatic(app: Express) {
     );
   }
 
-  // Serve prerendered HTML for routes (with directory index support)
+  // Serve .html files for clean URLs (e.g., /product → product.html)
   app.use((req, res, next) => {
-    const requestedPath = req.path;
+    // Skip if it's already a file with extension or API route
+    if (req.path.includes('.') || req.path.startsWith('/api')) {
+      return next();
+    }
     
-    // Check if there's a prerendered version in the prerendered folder
-    const prerenderPath = path.join(distPath, 'prerendered', requestedPath, 'index.html');
-    if (fs.existsSync(prerenderPath) && fs.statSync(prerenderPath).isFile()) {
-      return res.sendFile(prerenderPath);
+    // Skip root path (handled by index.html)
+    if (req.path === '/') {
+      return next();
+    }
+    
+    // Check if there's a .html file for this path
+    const cleanPath = req.path.replace(/^\//,  '').replace(/\/$/, '');
+    const htmlFilePath = path.join(distPath, `${cleanPath}.html`);
+    
+    if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
+      return res.sendFile(htmlFilePath);
     }
     
     // Fall through to static file serving

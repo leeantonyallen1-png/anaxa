@@ -46,5 +46,38 @@ if (!content.includes('PRERENDER_MARKER')) {
 }
 
 console.log('[REPLACE-PRERENDERED] ✓ Verified PRERENDER_MARKER is present');
+
+// Copy flat HTML files to root for direct access (platform serves these directly)
+const flatFiles = [
+  'product.html',
+  'pricing.html',
+  'demo.html',
+  'interactive-demo.html',
+  'resources.html',
+  'about.html',
+  'faq.html',
+  'ai-crawler-info.html',
+  'privacy-policy.html',
+  'terms-of-service.html',
+];
+
+console.log('\n[REPLACE-PRERENDERED] Copying flat HTML files to root...');
+let copiedCount = 0;
+
+for (const file of flatFiles) {
+  const sourcePath = path.join(prerenderDir, file);
+  const destPath = path.join(distPublic, file);
+  
+  if (fs.existsSync(sourcePath)) {
+    fs.copyFileSync(sourcePath, destPath);
+    const fileSizeKB = (fs.statSync(destPath).size / 1024).toFixed(2);
+    console.log(`[REPLACE-PRERENDERED] ✓ Copied ${file} (${fileSizeKB} KB)`);
+    copiedCount++;
+  } else {
+    console.warn(`[REPLACE-PRERENDERED] ⚠ Warning: ${file} not found in prerendered directory`);
+  }
+}
+
+console.log(`\n[REPLACE-PRERENDERED] ✓ Copied ${copiedCount} flat HTML files to root`);
 console.log('[REPLACE-PRERENDERED] ✓ Static HTML now contains full content for SEO');
 console.log('[REPLACE-PRERENDERED] ✓ React will hydrate on client-side for SPA functionality');
