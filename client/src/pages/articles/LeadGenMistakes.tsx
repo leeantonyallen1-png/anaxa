@@ -14,7 +14,7 @@ export default function LeadGenMistakes() {
         <section className="py-12 bg-gradient-to-br from-primary/5 to-accent/5">
           <div className="container">
             <div className="max-w-4xl mx-auto">
-              <Link href="/resources.html">
+              <Link href="/resources">
                 <Button variant="ghost" className="mb-6">
                   <ArrowLeft className="mr-2 h-4 w-4" />
                   Back to Resources
@@ -313,12 +313,12 @@ export default function LeadGenMistakes() {
                 </p>
                 <div className="flex gap-3">
                   <Button asChild>
-                    <Link href="/interactive-demo.html">
+                    <Link href="/interactive-demo">
                       See How It Works
                     </Link>
                   </Button>
                   <Button variant="outline" asChild>
-                    <Link href="/pricing.html">
+                    <Link href="/pricing">
                       View Pricing
                     </Link>
                   </Button>

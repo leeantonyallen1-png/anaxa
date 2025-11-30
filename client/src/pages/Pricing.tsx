@@ -179,7 +179,7 @@ export default function Pricing() {
                     </li>
                   </ul>
                   <Button asChild variant="outline" className="w-full">
-                    <Link href="/demo.html">
+                    <Link href="/demo">
                       Contact Sales
                     </Link>
                   </Button>

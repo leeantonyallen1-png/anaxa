@@ -205,7 +205,7 @@ export default function Resources() {
                             Want to get fresh leads like these delivered every Monday?
                           </p>
                           <Button variant="outline" size="lg" asChild>
-                            <Link href="/pricing.html">Start Free Trial</Link>
+                            <Link href="/pricing">Start Free Trial</Link>
                           </Button>
                         </div>
                       </CardContent>

@@ -71,7 +71,7 @@ export default function Home() {
                     </Link>
                   </Button>
                   <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
-                    <Link href="/demo.html">
+                    <Link href="/demo">
                       Book a 15-min Walkthrough
                     </Link>
                   </Button>
@@ -772,7 +772,7 @@ export default function Home() {
                     </li>
                   </ul>
                   <Button asChild variant="outline" className="w-full">
-                    <Link href="/demo.html">
+                    <Link href="/demo">
                       Contact Sales
                     </Link>
                   </Button>
@@ -922,7 +922,7 @@ export default function Home() {
               </div>
 
               <div className="mt-12 text-center">
-                <Link href="/about.html">
+                <Link href="/about">
                   <Button variant="outline" size="lg">
                     Learn More About Our Story
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -949,7 +949,7 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/demo.html">
+              <Link href="/demo">
                 <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent text-white border-white hover:bg-white/10">
                   Book a Demo
                 </Button>

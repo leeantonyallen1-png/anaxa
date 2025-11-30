@@ -430,7 +430,7 @@ export default function InteractiveDemo() {
                           </a>
                         </Button>
                         <Button size="lg" variant="outline" asChild>
-                          <a href="/pricing.html">
+                          <a href="/pricing">
                             View Pricing
                           </a>
                         </Button>

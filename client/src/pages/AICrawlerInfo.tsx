@@ -437,7 +437,7 @@ export default function AICrawlerInfo() {
                 Start Free Trial
               </a>
               <a
-                href="/demo.html"
+                href="/demo"
                 className="inline-block bg-white/10 text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/20 transition-colors border border-white/20"
               >
                 Book a Demo

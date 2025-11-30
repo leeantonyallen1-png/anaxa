@@ -303,9 +303,3 @@
   - Product: "Stop Researching. Start Selling." ✓
   - Pricing: "Transparent Pricing. No Surprises." ✓
 - [ ] Deploy and verify production
-
-## Use .html URLs for Static Serving
-- [x] Update all internal links to use .html extensions (Header, Footer, CTAs)
-- [x] Update sitemap.xml to use .html URLs and correct domain (anaxapro.manus.space)
-- [x] Test all routes work with .html (product.html, pricing.html verified)
-- [ ] Deploy and verify SEO working in production
