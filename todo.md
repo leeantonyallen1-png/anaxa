@@ -303,3 +303,12 @@
   - Product: "Stop Researching. Start Selling." ✓
   - Pricing: "Transparent Pricing. No Surprises." ✓
 - [ ] Deploy and verify production
+
+## Proper SSG Implementation
+- [x] Update copy-prerender.mjs to copy files to correct directory structure
+- [x] Copy product/index.html to dist/public/product/index.html (not prerendered subfolder)
+- [x] Test locally that /product serves correct content
+  - Homepage: "Know which projects" ✓
+  - Product: "Stop Researching. Start Selling." ✓
+  - Pricing: "Transparent Pricing. No Surprises." ✓
+- [ ] Deploy and verify production

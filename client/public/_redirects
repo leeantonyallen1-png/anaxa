@@ -1,0 +1,6 @@
+# Manus platform redirects file
+# This tells the platform to proxy HTML routes to the Node.js server
+# instead of serving static files directly
+
+# Proxy all non-asset routes to the Node.js server
+/*    /index.html   200

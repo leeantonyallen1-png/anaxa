@@ -6,11 +6,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const sourceDir = path.join(__dirname, '../client/public/prerendered');
-const targetDir = path.join(__dirname, '../dist/public/prerendered');
+const targetRoot = path.join(__dirname, '../dist/public');
 
-console.log('[COPY-PRERENDER] Copying prerendered files...');
+console.log('[COPY-PRERENDER] Copying prerendered files to proper SSG structure...');
 console.log('[COPY-PRERENDER] Source:', sourceDir);
-console.log('[COPY-PRERENDER] Target:', targetDir);
+console.log('[COPY-PRERENDER] Target:', targetRoot);
 
 if (!fs.existsSync(sourceDir)) {
   console.error('[COPY-PRERENDER] ERROR: Source directory does not exist!');
@@ -18,10 +18,11 @@ if (!fs.existsSync(sourceDir)) {
   process.exit(1);
 }
 
-// Create target directory
-fs.mkdirSync(targetDir, { recursive: true });
-
-// Copy all files recursively
+// Copy all files recursively, maintaining directory structure
+// This places files where the platform expects them:
+// - /product/index.html → dist/public/product/index.html
+// - /pricing/index.html → dist/public/pricing/index.html
+// etc.
 function copyRecursive(src, dest) {
   const stats = fs.statSync(src);
   
@@ -35,14 +36,14 @@ function copyRecursive(src, dest) {
   } else {
     fs.copyFileSync(src, dest);
     const size = (fs.statSync(dest).size / 1024).toFixed(2);
-    console.log(`[COPY-PRERENDER] Copied: ${path.relative(targetDir, dest)} (${size} KB)`);
+    const relativePath = path.relative(targetRoot, dest);
+    console.log(`[COPY-PRERENDER] Copied: ${relativePath} (${size} KB)`);
   }
 }
 
-copyRecursive(sourceDir, targetDir);
+copyRecursive(sourceDir, targetRoot);
 
-const fileCount = fs.readdirSync(targetDir).length;
-console.log(`[COPY-PRERENDER] ✓ Copied ${fileCount} items to dist/public/prerendered/`);
+console.log(`[COPY-PRERENDER] ✓ Copied prerendered files to dist/public/`);
 
 // Validate critical files exist and contain PRERENDER_MARKER
 console.log('\n[COPY-PRERENDER] Validating copied files...');
@@ -57,10 +58,10 @@ const criticalFiles = [
 let validationFailed = false;
 
 for (const file of criticalFiles) {
-  const filePath = path.join(targetDir, file);
+  const filePath = path.join(targetRoot, file);
   
   if (!fs.existsSync(filePath)) {
-    console.error(`[COPY-PRERENDER] ✗ VALIDATION FAILED: ${file} does not exist in dist/public/prerendered/`);
+    console.error(`[COPY-PRERENDER] ✗ VALIDATION FAILED: ${file} does not exist in dist/public/`);
     validationFailed = true;
     continue;
   }
@@ -81,5 +82,6 @@ if (validationFailed) {
   process.exit(1);
 }
 
-console.log(`[COPY-PRERENDER] ✓ All critical files validated successfully`);
+console.log('[COPY-PRERENDER] ✓ All critical files validated successfully');
 console.log('[COPY-PRERENDER] Prerendered files are ready for production deployment');
+console.log('[COPY-PRERENDER] Platform will serve these files directly for SEO');
