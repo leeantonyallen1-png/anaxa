@@ -60,6 +60,9 @@ export function serveStatic(app: Express) {
 
   // Serve .html files for clean URLs (e.g., /product → product.html)
   app.use((req, res, next) => {
+    // Add debug header to prove middleware is running
+    res.setHeader('X-SSR-Middleware', 'running');
+    
     // Skip if it's already a file with extension or API route
     if (req.path.includes('.') || req.path.startsWith('/api')) {
       return next();
@@ -74,10 +77,16 @@ export function serveStatic(app: Express) {
     const cleanPath = req.path.replace(/^\//,  '').replace(/\/$/, '');
     const htmlFilePath = path.join(distPath, `${cleanPath}.html`);
     
+    console.log(`[SSR-MW] Request: ${req.path} → checking for: ${htmlFilePath}`);
+    console.log(`[SSR-MW] File exists: ${fs.existsSync(htmlFilePath)}`);
+    
     if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
+      console.log(`[SSR-MW] ✓ Serving ${cleanPath}.html`);
+      res.setHeader('X-SSR-Served', cleanPath + '.html');
       return res.sendFile(htmlFilePath);
     }
     
+    console.log(`[SSR-MW] ✗ No .html file found, falling through`);
     // Fall through to static file serving
     next();
   });

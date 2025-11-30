@@ -312,3 +312,12 @@
   - Product: "Stop Researching. Start Selling." ✓
   - Pricing: "Transparent Pricing. No Surprises." ✓
 - [ ] Deploy and verify production
+
+## Implement SSR (Server-Side Rendering)
+- [ ] Research React SSR with Express setup
+- [ ] Install react-dom/server for renderToString
+- [ ] Create SSR middleware that renders React components on server
+- [ ] Handle routing on server-side (match wouter routes)
+- [ ] Inject rendered HTML into index.html template
+- [ ] Test locally that /product returns full HTML from server
+- [ ] Deploy and verify production
