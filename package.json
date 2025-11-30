@@ -8,7 +8,7 @@
     "build:client": "vite build",
     "build:server": "esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "prerender": "node scripts/prerender-build.mjs",
-    "build": "pnpm run build:client && pnpm run build:server && node scripts/copy-prerender.mjs && node scripts/write-proof.mjs",
+    "build": "pnpm run build:client && pnpm run build:server && node scripts/copy-prerender.mjs && node scripts/replace-with-prerendered.mjs && node scripts/write-proof.mjs",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "format": "prettier --write .",

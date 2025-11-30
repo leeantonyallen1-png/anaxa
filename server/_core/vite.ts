@@ -58,8 +58,21 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // Serve prerendered HTML for routes (with directory index support)
+  app.use((req, res, next) => {
+    const requestedPath = req.path;
+    
+    // Check if there's a prerendered version in the prerendered folder
+    const prerenderPath = path.join(distPath, 'prerendered', requestedPath, 'index.html');
+    if (fs.existsSync(prerenderPath) && fs.statSync(prerenderPath).isFile()) {
+      return res.sendFile(prerenderPath);
+    }
+    
+    // Fall through to static file serving
+    next();
+  });
+  
   // Serve static files (JS, CSS, images, etc.)
-  // Note: index.html serving is handled by prerender middleware or SPA fallback
   app.use(express.static(distPath, { index: false }));
 
   // Final fallback to root index.html for SPA routing

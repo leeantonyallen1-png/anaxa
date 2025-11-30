@@ -26,10 +26,16 @@ function toPrerenderFile(reqPath: string): string {
 export function prerenderMiddleware(req: Request, res: Response, next: NextFunction) {
   const userAgent = req.headers['user-agent'] || '';
   
+  // Log ALL requests to verify middleware is being called
+  console.log(`[PRERENDER-MW] Request: ${req.method} ${req.path} - UA: ${userAgent.substring(0, 60)}`);
+  
   // Only prerender for crawlers
   if (!isCrawler(userAgent)) {
+    console.log(`[PRERENDER-MW] Not a crawler, passing through`);
     return next();
   }
+  
+  console.log(`[PRERENDER-MW] Crawler detected!`);
 
   // Map request path to prerendered file
   const prerenderFile = toPrerenderFile(req.path);
