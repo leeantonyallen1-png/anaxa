@@ -6,6 +6,29 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 
+// Request log storage for diagnostics
+export const requestLogs: Array<{
+  timestamp: string;
+  path: string;
+  userAgent: string;
+  stage: string;
+}> = [];
+
+function logRequest(path: string, userAgent: string, stage: string) {
+  const log = {
+    timestamp: new Date().toISOString(),
+    path,
+    userAgent: userAgent.substring(0, 100),
+    stage
+  };
+  requestLogs.push(log);
+  // Keep only last 100 requests
+  if (requestLogs.length > 100) {
+    requestLogs.shift();
+  }
+  console.log(`[${stage}] ${path} | UA: ${userAgent.substring(0, 50)}`);
+}
+
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
     middlewareMode: true,
@@ -64,12 +87,12 @@ export function serveStatic(app: Express) {
     res.setHeader('X-SSR-Middleware', 'running');
     
     // Log all requests
-    const ua = req.get('user-agent')?.substring(0, 50) || 'no-ua';
-    console.log(`[MW-Entry] ${req.path} | UA: ${ua}`);
+    const ua = req.get('user-agent') || 'no-ua';
+    logRequest(req.path, ua, 'MW-Entry');
     
     // Skip if it's already a file with extension or API route
     if (req.path.includes('.') || req.path.startsWith('/api')) {
-      console.log(`[MW-Skip] ${req.path} (has extension or is API)`);
+      logRequest(req.path, ua, 'MW-Skip');
       return next();
     }
     
@@ -82,28 +105,29 @@ export function serveStatic(app: Express) {
     const cleanPath = req.path.replace(/^\//,  '').replace(/\/$/, '');
     const htmlFilePath = path.join(distPath, `${cleanPath}.html`);
     
-    console.log(`[SSR-MW] Request: ${req.path} → checking for: ${htmlFilePath}`);
-    console.log(`[SSR-MW] File exists: ${fs.existsSync(htmlFilePath)}`);
+    logRequest(req.path, ua, `SSR-Check: ${htmlFilePath}`);
     
     if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
-      console.log(`[SSR-MW] ✓ Serving ${cleanPath}.html`);
+      logRequest(req.path, ua, `SSR-Serve: ${cleanPath}.html`);
       res.setHeader('X-SSR-Served', cleanPath + '.html');
       return res.sendFile(htmlFilePath);
     }
     
-    console.log(`[SSR-MW] ✗ No .html file found, falling through`);
+    logRequest(req.path, ua, 'SSR-NotFound');
     // Fall through to static file serving
     next();
   });
   
   // Serve static files (JS, CSS, images, etc.)
   app.use((req, res, next) => {
-    console.log(`[Static-Before] ${req.path}`);
+    const ua = req.get('user-agent') || 'no-ua';
+    logRequest(req.path, ua, 'Static-Before');
     next();
   });
   app.use(express.static(distPath, { index: false }));
   app.use((req, res, next) => {
-    console.log(`[Static-After] ${req.path} (not found, falling through)`);
+    const ua = req.get('user-agent') || 'no-ua';
+    logRequest(req.path, ua, 'Static-NotFound');
     next();
   });
 
@@ -121,7 +145,8 @@ export function serveStatic(app: Express) {
     }
     
     // Serve SPA shell for client-side routes
-    console.log(`[SPA-Catchall] Serving index.html for: ${req.path}`);
+    const ua = req.get('user-agent') || 'no-ua';
+    logRequest(req.path, ua, 'SPA-Catchall');
     res.sendFile(path.resolve(distPath, "index.html"));
   });
 }

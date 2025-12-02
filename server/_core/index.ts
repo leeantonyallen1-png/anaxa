@@ -8,7 +8,7 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
-import { serveStatic, setupVite } from "./vite";
+import { serveStatic, setupVite, requestLogs } from "./vite";
 import { prerenderMiddleware } from "./prerender-middleware";
 
 function isPortAvailable(port: number): Promise<boolean> {
@@ -74,6 +74,16 @@ async function startServer() {
       message: "Server API is working",
       timestamp: new Date().toISOString(),
       env: process.env.NODE_ENV || "development"
+    });
+  });
+  
+  // Diagnostic endpoint to view recent request logs
+  app.get("/api/request-logs", (req, res) => {
+    res.json({
+      message: "Recent request logs",
+      timestamp: new Date().toISOString(),
+      totalLogs: requestLogs.length,
+      logs: requestLogs.slice(-50) // Last 50 requests
     });
   });
   

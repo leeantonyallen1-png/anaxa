@@ -327,3 +327,11 @@
 - [ ] Fix "Expected a JavaScript module script but the server responded with a MIME type of text/html"
 - [ ] Test splash screen dismissal works
 - [ ] Verify all pages load correctly on custom domain
+
+## Production Asset Loading Failure - Diagnostic Phase
+- [x] Add diagnostic endpoint to capture production request logs
+- [ ] Check if asset requests are reaching Node.js server in production
+- [ ] Identify root cause (CDN caching, platform routing, or middleware issue)
+- [ ] Implement fix based on diagnosis
+- [ ] Test fix in production deployment
+- [ ] Verify website loads correctly on both domains
