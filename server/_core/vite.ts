@@ -63,8 +63,13 @@ export function serveStatic(app: Express) {
     // Add debug header to prove middleware is running
     res.setHeader('X-SSR-Middleware', 'running');
     
+    // Log all requests
+    const ua = req.get('user-agent')?.substring(0, 50) || 'no-ua';
+    console.log(`[MW-Entry] ${req.path} | UA: ${ua}`);
+    
     // Skip if it's already a file with extension or API route
     if (req.path.includes('.') || req.path.startsWith('/api')) {
+      console.log(`[MW-Skip] ${req.path} (has extension or is API)`);
       return next();
     }
     
@@ -92,7 +97,15 @@ export function serveStatic(app: Express) {
   });
   
   // Serve static files (JS, CSS, images, etc.)
+  app.use((req, res, next) => {
+    console.log(`[Static-Before] ${req.path}`);
+    next();
+  });
   app.use(express.static(distPath, { index: false }));
+  app.use((req, res, next) => {
+    console.log(`[Static-After] ${req.path} (not found, falling through)`);
+    next();
+  });
 
   // Final fallback to root index.html for SPA routing
   // Skip API routes and files with extensions
@@ -108,6 +121,7 @@ export function serveStatic(app: Express) {
     }
     
     // Serve SPA shell for client-side routes
+    console.log(`[SPA-Catchall] Serving index.html for: ${req.path}`);
     res.sendFile(path.resolve(distPath, "index.html"));
   });
 }

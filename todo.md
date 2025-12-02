@@ -321,3 +321,9 @@
 - [ ] Inject rendered HTML into index.html template
 - [ ] Test locally that /product returns full HTML from server
 - [ ] Deploy and verify production
+
+## Fix Custom Domain (www.anaxa.au) - CRITICAL BUG
+- [ ] Diagnose why JavaScript modules fail to load (MIME type error)
+- [ ] Fix "Expected a JavaScript module script but the server responded with a MIME type of text/html"
+- [ ] Test splash screen dismissal works
+- [ ] Verify all pages load correctly on custom domain
