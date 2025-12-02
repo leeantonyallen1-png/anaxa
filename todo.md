@@ -357,3 +357,12 @@
 - [ ] Deploy and check production assets-diagnostic endpoint
 - [ ] Fix assets path based on production environment
 - [ ] Fix CORS issue for www.anaxa.au domain
+
+## Asset Hash Mismatch Issue - RESOLVED
+- [x] Identified: HTML references index-DPw6v2Dx.js but production has index-D-oFjZun.js
+- [x] Root cause: Prerendered HTML overwrote Vite-generated HTML with correct hashes
+- [x] Solution: Copy prerendered files to dist/public/prerendered/ (not dist/public/)
+- [x] Updated copy-prerender.mjs to preserve Vite-generated HTML
+- [x] Test locally: Regular users get Vite HTML, crawlers get prerendered HTML
+- [x] Verified: Asset hashes match between HTML and actual files
+- [ ] Deploy and test in production
