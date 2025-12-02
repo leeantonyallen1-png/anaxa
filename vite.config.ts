@@ -24,6 +24,9 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist", "public"),
     emptyOutDir: true,
+    // Output assets to /api/assets/ to work around platform routing limitation
+    // Platform only routes /api/* to Node.js server, other paths serve static HTML
+    assetsDir: "api/assets",
   },
   server: {
     host: true,

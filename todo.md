@@ -335,3 +335,16 @@
 - [ ] Implement fix based on diagnosis
 - [ ] Test fix in production deployment
 - [ ] Verify website loads correctly on both domains
+
+## ROOT CAUSE IDENTIFIED - Platform Routing Limitation
+- [x] Confirmed: Asset requests (/assets/*.js) are NOT reaching Node.js server
+- [x] Confirmed: Platform serves index.html for ALL non-API routes (including /assets/*)
+- [x] Confirmed: Only /api/* routes reach Node.js server
+- [x] Platform architecture: CDN serves static files WITHOUT routing through Node.js middleware
+
+## Workaround Implemented
+- [x] Option 2: Configure Vite to output assets to /api/assets/ directory
+- [x] Add express.static middleware to serve /api/assets/ from Node.js server
+- [x] Regenerate prerendered HTML files with correct /api/assets/ paths
+- [x] Test locally - assets serve with correct MIME type (application/javascript)
+- [ ] Test in production deployment

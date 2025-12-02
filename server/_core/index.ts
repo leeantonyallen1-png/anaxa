@@ -47,6 +47,20 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // Serve static assets from /api/assets/ (workaround for platform routing)
+  // Platform only routes /api/* to Node.js, other paths serve static HTML
+  const assetsPath = process.env.NODE_ENV === "development"
+    ? path.join(process.cwd(), "dist", "public", "api", "assets")
+    : path.join(import.meta.dirname, "public", "api", "assets");
+  
+  console.log(`[STARTUP] Assets path: ${assetsPath}`);
+  console.log(`[STARTUP] Assets dir exists: ${fs.existsSync(assetsPath)}`);
+  
+  app.use("/api/assets", express.static(assetsPath, {
+    maxAge: "1y", // Assets have content hashes, safe to cache
+    immutable: true
+  }));
+  
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   // tRPC API
