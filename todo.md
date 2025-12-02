@@ -348,3 +348,12 @@
 - [x] Regenerate prerendered HTML files with correct /api/assets/ paths
 - [x] Test locally - assets serve with correct MIME type (application/javascript)
 - [ ] Test in production deployment
+
+## Production Deployment Issue - 404 for /api/assets/
+- [x] Check if /api/assets/ directory exists in deployed artifact
+- [x] Verify assets are being copied to correct location during build
+- [x] Check production server logs for asset serving attempts
+- [x] Add diagnostic endpoint to check assets path in production
+- [ ] Deploy and check production assets-diagnostic endpoint
+- [ ] Fix assets path based on production environment
+- [ ] Fix CORS issue for www.anaxa.au domain

@@ -101,6 +101,35 @@ async function startServer() {
     });
   });
   
+  // Diagnostic endpoint to check assets directory
+  app.get("/api/assets-diagnostic", (req, res) => {
+    const assetsPath = process.env.NODE_ENV === "development"
+      ? path.join(process.cwd(), "dist", "public", "api", "assets")
+      : path.join(import.meta.dirname, "public", "api", "assets");
+    
+    let files: string[] = [];
+    let error = null;
+    try {
+      if (fs.existsSync(assetsPath)) {
+        files = fs.readdirSync(assetsPath);
+      }
+    } catch (e: any) {
+      error = e.message;
+    }
+    
+    res.json({
+      message: "Assets directory diagnostic",
+      timestamp: new Date().toISOString(),
+      env: process.env.NODE_ENV || "development",
+      cwd: process.cwd(),
+      importMetaDirname: import.meta.dirname,
+      assetsPath: assetsPath,
+      assetsPathExists: fs.existsSync(assetsPath),
+      files: files,
+      error: error
+    });
+  });
+  
   // Diagnostic endpoint to verify prerender middleware status
   app.get("/api/prerender-status", (req, res) => {
     const userAgent = req.headers['user-agent'] || '';
