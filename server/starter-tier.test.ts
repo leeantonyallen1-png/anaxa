@@ -31,9 +31,9 @@ function createAuthContext(userId: number): { ctx: TrpcContext } {
   return { ctx };
 }
 
-describe("Starter Tier Lead Tracking", () => {
-  it("tracks lead view and decrements remaining views", async () => {
-    const { ctx } = createAuthContext(2100001); // Starter user from seed
+describe('Starter Tier Contact Reveal Tracking', () => {
+  it('tracks contact reveal and decrements remaining reveals', async () => {
+    const { ctx } = createAuthContext(2130001); // Starter user from seed
     const caller = appRouter.createCaller(ctx);
 
     // Get initial subscription state
@@ -54,8 +54,8 @@ describe("Starter Tier Lead Tracking", () => {
     expect(updatedSub?.leadViewsThisMonth).toBe(initialViews + 1);
   });
 
-  it("enforces 10 leads/month limit for Starter tier", async () => {
-    const { ctx } = createAuthContext(2100001); // Starter user
+  it('enforces 10 contacts/month limit for Starter tier', async () => {
+    const { ctx } = createAuthContext(2130001); // Starter user
     const caller = appRouter.createCaller(ctx);
 
     // Get initial state
@@ -67,7 +67,7 @@ describe("Starter Tier Lead Tracking", () => {
       const result = await caller.subscription.trackLeadView({ projectId: 999 });
       expect(result.success).toBe(false);
       expect(result.limitReached).toBe(true);
-      expect(result.message).toContain("10 leads/month limit");
+      expect(result.message).toContain("10 contacts/month");
       return;
     }
 
@@ -85,15 +85,15 @@ describe("Starter Tier Lead Tracking", () => {
     const limitResult = await caller.subscription.trackLeadView({ projectId: 999 });
     expect(limitResult.success).toBe(false);
     expect(limitResult.limitReached).toBe(true);
-    expect(limitResult.message).toContain("10 leads/month limit");
+    expect(limitResult.message).toContain("10 contacts/month");
 
     // Verify final state
     const finalSub = await caller.subscription.getCurrent();
     expect(finalSub?.leadViewsThisMonth).toBe(10);
   }, 10000);
 
-  it("allows Pro tier users to view 50 leads/month", async () => {
-    const { ctx } = createAuthContext(2100002); // Pro user from seed
+  it('allows Pro tier users to reveal 50 contacts/month', async () => {
+    const { ctx } = createAuthContext(2130002); // Pro user from seed
     const caller = appRouter.createCaller(ctx);
 
     const initialSub = await caller.subscription.getCurrent();
@@ -108,7 +108,7 @@ describe("Starter Tier Lead Tracking", () => {
     expect(result.viewsRemaining).toBeLessThanOrEqual(50);
   });
 
-  it("requires authentication to track lead views", async () => {
+  it('requires authentication to track contact reveals', async () => {
     const ctx: TrpcContext = {
       user: null,
       req: {
@@ -130,7 +130,7 @@ describe("Starter Tier Lead Tracking", () => {
 
 describe("AI Scoring", () => {
   it("returns projects with AI scores", async () => {
-    const { ctx } = createAuthContext(2100001);
+    const { ctx } = createAuthContext(2130001);
     const caller = appRouter.createCaller(ctx);
 
     const result = await caller.projects.list({
@@ -148,7 +148,7 @@ describe("AI Scoring", () => {
   });
 
   it("includes hot and warm projects in results", async () => {
-    const { ctx } = createAuthContext(2100001);
+    const { ctx } = createAuthContext(2130001);
     const caller = appRouter.createCaller(ctx);
 
     const result = await caller.projects.list({
@@ -165,7 +165,7 @@ describe("AI Scoring", () => {
   });
 
   it("includes source URLs for verification", async () => {
-    const { ctx } = createAuthContext(2100001);
+    const { ctx } = createAuthContext(2130001);
     const caller = appRouter.createCaller(ctx);
 
     const result = await caller.projects.list({
@@ -183,7 +183,7 @@ describe("AI Scoring", () => {
 
 describe("Monthly Reset", () => {
   it("resets lead counter after 30 days", async () => {
-    const { ctx } = createAuthContext(2100001);
+    const { ctx } = createAuthContext(2130001);
     const caller = appRouter.createCaller(ctx);
 
     // Get current subscription

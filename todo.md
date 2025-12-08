@@ -477,3 +477,29 @@
   * Procurement Stage (0-25): Open tenders, shortlists, evaluation phases
 - [x] Hot = 70+, Warm = 50-69
 - [x] All 8 comprehensive tests passing
+
+## Updated Lead Visibility Model
+
+### Backend Changes
+- [x] Remove projectLimit restriction from projects.list query
+- [x] Show all projects regardless of tier
+- [x] Keep leadViewsThisMonth tracking for contact reveals only
+- [x] Update counter text: "X of 10 contacts revealed this month"
+- [x] Update error messages to use "contacts" terminology
+
+### Frontend Changes
+- [x] Display all projects in Dashboard (fetch up to 100 projects)
+- [x] Show basic info always visible: title, description, location, value, AI score
+- [x] Gate contact details behind "View Contact Details" button
+- [x] Only count toward limit when revealing contact info
+- [x] Update usage counter text to reflect "contacts revealed" not "leads viewed"
+- [x] Show clear messaging: "Browse unlimited projects • Reveal 10 contacts/month"
+- [x] Update button text: "View Contact Details" instead of "View Full Details"
+- [x] Update toast messages to use "contacts" terminology
+
+### Testing
+- [x] Verify all 8 projects show for Starter users
+- [x] Confirm basic info visible without counting toward limit
+- [x] Test contact reveal counts correctly
+- [x] Verify 10-contact limit enforcement
+- [x] Update vitest tests for new behavior (8 tests passing)

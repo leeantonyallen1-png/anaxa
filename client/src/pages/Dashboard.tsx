@@ -167,12 +167,12 @@ export default function Dashboard() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Leads Viewed This Month</p>
+                <p className="text-sm text-muted-foreground mb-1">Contacts Revealed This Month</p>
                 <p className="text-3xl font-bold">
                   {subscription?.leadViewsThisMonth || 0} / {subscription?.tier === 'starter' ? 10 : 50}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {subscription?.tier === 'starter' ? '10 leads/month on Starter plan' : '50 leads/month on Pro plan'}
+                  {subscription?.tier === 'starter' ? 'Browse unlimited • Reveal 10 contacts/month' : 'Browse unlimited • Reveal 50 contacts/month'}
                 </p>
               </div>
               <div>
@@ -193,7 +193,7 @@ export default function Dashboard() {
             {subscription?.tier === 'starter' && (
               <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-900">
-                  <strong>Starter Plan:</strong> View up to 10 project leads per month with basic AI scoring and email templates. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for 50 leads/month, advanced analytics, and export capabilities.
+                  <strong>Starter Plan:</strong> Browse all projects and reveal up to 10 contacts per month. Includes basic AI scoring and email templates. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for 50 contacts/month, detailed score breakdowns, and advanced analytics.
                 </p>
               </div>
             )}
@@ -205,7 +205,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Available Projects</h2>
             <p className="text-sm text-muted-foreground">
-              Showing {projectsData?.projects.length || 0} projects
+              Showing {projectsData?.projects.length || 0} projects • {subscription?.leadViewsThisMonth || 0}/{subscription?.tier === 'starter' ? 10 : 50} contacts revealed
             </p>
           </div>
 
@@ -251,7 +251,7 @@ export default function Dashboard() {
 
                 const handleViewDetails = async () => {
                   if (!isExpanded && !canViewMore) {
-                    toast.error(`You've reached your ${subscription?.tier === 'starter' ? 10 : 50} leads/month limit. Upgrade to view more.`);
+                    toast.error(`You've reached your ${subscription?.tier === 'starter' ? 10 : 50} contacts/month limit. Upgrade to reveal more contacts.`);
                     return;
                   }
 
@@ -406,7 +406,7 @@ export default function Dashboard() {
                           ) : isExpanded ? (
                             'Hide Details'
                           ) : (
-                            `View Full Details ${!canViewMore ? '(Limit Reached)' : ''}`
+                            `View Contact Details ${!canViewMore ? '(Limit Reached)' : ''}`
                           )}
                         </Button>
                         {isExpanded && (

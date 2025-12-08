@@ -215,7 +215,7 @@ export const appRouter = router({
             success: false,
             viewsRemaining: 0,
             limitReached: true,
-            message: `You've reached your ${monthlyLimit} leads/month limit. Upgrade to view more.`,
+            message: `You've reached your ${monthlyLimit} contacts/month limit. Upgrade to Pro for more access.`,
           };
         }
 
@@ -254,30 +254,14 @@ export const appRouter = router({
           throw new Error('Database not available');
         }
 
-        // Check user subscription to enforce limits
-        let projectLimit = 5; // Default for Starter tier
-        if (ctx.user) {
-          const [subscription] = await db
-            .select()
-            .from(subscriptions)
-            .where(eq(subscriptions.userId, ctx.user.id))
-            .limit(1);
-
-          if (subscription) {
-            projectLimit = subscription.projectLimit;
-          }
-        }
-
-        // Build query with filters
+         // Build query with filters - NO PROJECT LIMIT
+        // All users can browse all projects; only contact reveals are limited
         let query = db.select().from(projects);
 
         // Apply filters if provided
-        // Note: Drizzle doesn't have a clean way to conditionally add where clauses,
-        // so we'll fetch all and filter in memory for now
         const allProjects = await query;
 
         let filteredProjects = allProjects;
-
         if (input.industry) {
           filteredProjects = filteredProjects.filter(p => p.industry === input.industry);
         }
@@ -288,17 +272,13 @@ export const appRouter = router({
           filteredProjects = filteredProjects.filter(p => p.status === input.status);
         }
 
-        // Apply subscription limit
-        const limitedProjects = filteredProjects.slice(0, projectLimit);
-
-        // Apply pagination
-        const paginatedProjects = limitedProjects.slice(input.offset, input.offset + input.limit);
+        // Apply pagination only (no subscription-based project limit)
+        const paginatedProjects = filteredProjects.slice(input.offset, input.offset + input.limit);
 
         return {
           projects: paginatedProjects,
-          total: limitedProjects.length,
-          limit: projectLimit,
-          hasMore: limitedProjects.length > input.offset + input.limit,
+          total: filteredProjects.length,
+          hasMore: filteredProjects.length > input.offset + input.limit,
         };
       }),
 
