@@ -60,9 +60,6 @@ export const projects = mysqlTable("projects", {
   status: mysqlEnum("status", ["planning", "approved", "construction", "operational"]).notNull(),
   estimatedValue: int("estimatedValue"), // In AUD
   contractor: varchar("contractor", { length: 255 }),
-  contactName: varchar("contactName", { length: 255 }),
-  contactEmail: varchar("contactEmail", { length: 320 }),
-  contactPhone: varchar("contactPhone", { length: 50 }),
   aiScore: mysqlEnum("aiScore", ["hot", "warm"]).notNull(), // AI-generated lead score label
   aiScoreValue: int("aiScoreValue").notNull(), // Numerical score 0-100
   scoreBreakdown: text("scoreBreakdown"), // JSON: {signal, timing, budget, procurement}
@@ -92,3 +89,20 @@ export const emailTemplates = mysqlTable("emailTemplates", {
 
 export type EmailTemplate = typeof emailTemplates.$inferSelect;
 export type InsertEmailTemplate = typeof emailTemplates.$inferInsert;
+
+/**
+ * Project contacts - multiple contacts per project
+ */
+export const projectContacts = mysqlTable("projectContacts", {
+  id: int("id").autoincrement().primaryKey(),
+  projectId: int("projectId").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(), // e.g., "Project Manager", "Procurement Lead"
+  email: varchar("email", { length: 320 }).notNull(),
+  linkedinUrl: varchar("linkedinUrl", { length: 500 }), // LinkedIn profile URL
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ProjectContact = typeof projectContacts.$inferSelect;
+export type InsertProjectContact = typeof projectContacts.$inferInsert;

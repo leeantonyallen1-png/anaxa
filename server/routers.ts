@@ -59,9 +59,13 @@ export const appRouter = router({
           throw new Error('Invalid email or password');
         }
 
+        // Create JWT session token
+        const { sdk } = await import('./_core/sdk');
+        const sessionToken = await sdk.createSessionToken(user.openId || `local-${user.id}`, { name: user.name || user.email || '' });
+        
         // Set session cookie
         const cookieOptions = getSessionCookieOptions(ctx.req);
-        ctx.res.cookie(COOKIE_NAME, JSON.stringify({ userId: user.id, email: user.email }), cookieOptions);
+        ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 
         return {
           user: {
@@ -116,9 +120,13 @@ export const appRouter = router({
           throw new Error('Failed to create user');
         }
 
+        // Create JWT session token
+        const { sdk } = await import('./_core/sdk');
+        const sessionToken = await sdk.createSessionToken(newUser.openId || `local-${newUser.id}`, { name: newUser.name || newUser.email || '' });
+        
         // Set session cookie
         const cookieOptions = getSessionCookieOptions(ctx.req);
-        ctx.res.cookie(COOKIE_NAME, JSON.stringify({ userId: newUser.id, email: newUser.email }), cookieOptions);
+        ctx.res.cookie(COOKIE_NAME, sessionToken, cookieOptions);
 
         return {
           user: {
@@ -258,7 +266,7 @@ export const appRouter = router({
           throw new Error('Database not available');
         }
 
-         // Build query with filters - NO PROJECT LIMIT
+          // Build query with filters - NO PROJECT LIMIT
         // All users can browse all projects; only contact reveals are limited
         let query = db.select().from(projects);
 
@@ -279,8 +287,23 @@ export const appRouter = router({
         // Apply pagination only (no subscription-based project limit)
         const paginatedProjects = filteredProjects.slice(input.offset, input.offset + input.limit);
 
+        // Fetch contacts for each project
+        const { projectContacts } = await import('../drizzle/schema');
+        const projectsWithContacts = await Promise.all(
+          paginatedProjects.map(async (project) => {
+            const contacts = await db
+              .select()
+              .from(projectContacts)
+              .where(eq(projectContacts.projectId, project.id));
+            return {
+              ...project,
+              contacts,
+            };
+          })
+        );
+
         return {
-          projects: paginatedProjects,
+          projects: projectsWithContacts,
           total: filteredProjects.length,
           hasMore: filteredProjects.length > input.offset + input.limit,
         };
@@ -400,12 +423,21 @@ export const appRouter = router({
           }).format(value);
         };
 
+        // Get first contact name for personalization
+        const { projectContacts } = await import('../drizzle/schema');
+        const contacts = await db
+          .select()
+          .from(projectContacts)
+          .where(eq(projectContacts.projectId, project.id))
+          .limit(1);
+        const firstContactName = contacts[0]?.name || 'there';
+
         // Replace placeholders in subject and body
         const replacements: Record<string, string> = {
           '{{PROJECT_NAME}}': project.title,
           '{{LOCATION}}': `${project.location}, ${project.state}`,
           '{{CONTRACTOR}}': project.contractor || 'the project team',
-          '{{CONTACT_NAME}}': project.contactName || 'there',
+          '{{CONTACT_NAME}}': firstContactName,
           '{{PROJECT_VALUE}}': formatValue(project.estimatedValue),
           '{{PROJECT_PHASE}}': project.status,
           '{{YOUR_NAME}}': input.userData.yourName,

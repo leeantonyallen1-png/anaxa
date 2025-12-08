@@ -26,13 +26,13 @@ async function seed() {
   const hashedPassword = await bcrypt.hash('password123', 10);
   
   const [starterUserResult] = await connection.execute(
-    'INSERT INTO users (email, password, name, loginMethod, role) VALUES (?, ?, ?, ?, ?)',
-    ['starter@test.com', hashedPassword, 'Starter User', 'email', 'user']
+    'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
+    ['starter@test.com', hashedPassword, 'Starter User', 'email', 'user', 'local-starter']
   );
   
   const [proUserResult] = await connection.execute(
-    'INSERT INTO users (email, password, name, loginMethod, role) VALUES (?, ?, ?, ?, ?)',
-    ['pro@test.com', hashedPassword, 'Pro User', 'email', 'user']
+    'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
+    ['pro@test.com', hashedPassword, 'Pro User', 'email', 'user', 'local-pro']
   );
 
   const starterUserId = starterUserResult.insertId;

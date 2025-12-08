@@ -519,3 +519,37 @@
 - [x] Add realistic contact details and source URLs
 - [x] Ensure good distribution of Hot (70+) and Warm (50-69) leads
 - [x] Major projects: BHP South Flank, Fortescue Eliwana, Metronet, Chevron Wheatstone, etc.
+
+## Test Account Reset
+- [x] Reset leadViewsThisMonth to 0 for all subscriptions (returned 0 rows - no effect)
+- [x] Investigate why subscription table has no rows - found auth issue
+- [x] Fix login to create JWT session cookies instead of JSON cookies
+- [x] Update seed script to set openId for test users
+- [x] Re-seed test user subscriptions with leadViewsThisMonth = 0
+- [ ] Verify buttons show "View Contact Details" not "(Limit Reached)"
+
+## Multiple Contacts Per Project
+
+### Database Schema
+- [x] Create contacts table (id, projectId, name, title, email, linkedinUrl)
+- [x] Remove old contact fields from projects table (contactName, contactEmail, contactPhone)
+- [x] Migrate database schema successfully
+
+### Data Generation
+- [x] Generate 3-5 realistic contacts per project (117 contacts for 29 projects)
+- [x] Use appropriate titles: Project Manager, Procurement Lead, Engineering Manager, etc.
+- [x] Create realistic LinkedIn URLs for each contact
+- [x] Match contact roles to project types (mining, construction, energy)
+
+### Backend Updates
+- [x] Update projects.list to include contacts array
+- [x] Update tRPC types to include contacts (auto-inferred)
+- [x] Ensure contacts are returned when project details are revealed
+
+### Frontend Updates
+- [x] Update Dashboard to display multiple contacts in expanded view
+- [x] Show contact cards with name, title, email, LinkedIn link
+- [x] Remove phone number display
+- [x] Add LinkedIn icon/button for each contact
+- [x] Update EmailTemplateDialog to use first contact email
+- [x] Fix all TypeScript errors

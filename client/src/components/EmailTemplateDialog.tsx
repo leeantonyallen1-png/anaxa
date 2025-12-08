@@ -14,9 +14,10 @@ interface EmailTemplateDialogProps {
   onOpenChange: (open: boolean) => void;
   projectId: number;
   projectTitle: string;
+  project: any; // Full project object with contacts
 }
 
-export function EmailTemplateDialog({ open, onOpenChange, projectId, projectTitle }: EmailTemplateDialogProps) {
+export function EmailTemplateDialog({ open, onOpenChange, projectId, projectTitle, project }: EmailTemplateDialogProps) {
   const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);
   const [userData, setUserData] = useState({
     yourName: '',
@@ -55,7 +56,8 @@ export function EmailTemplateDialog({ open, onOpenChange, projectId, projectTitl
   const handleOpenEmailClient = () => {
     if (!personalizedEmail) return;
 
-    const mailto = `mailto:${personalizedEmail.project.contactEmail || ''}?subject=${encodeURIComponent(
+    const firstContactEmail = project?.contacts?.[0]?.email || '';
+    const mailto = `mailto:${firstContactEmail}?subject=${encodeURIComponent(
       personalizedEmail.subject
     )}&body=${encodeURIComponent(personalizedEmail.body)}`;
     window.location.href = mailto;
@@ -193,7 +195,7 @@ export function EmailTemplateDialog({ open, onOpenChange, projectId, projectTitl
                     <Copy className="w-4 h-4 mr-2" />
                     Copy to Clipboard
                   </Button>
-                  {personalizedEmail.project.contactEmail && (
+                  {project?.contacts && project.contacts.length > 0 && (
                     <Button onClick={handleOpenEmailClient} className="flex-1">
                       <Mail className="w-4 h-4 mr-2" />
                       Open in Email Client

@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE subscriptions SET leadViewsThisMonth = 0",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user HWMKhVWm4R1gayY.61874608d086 --database SLDjn5Ps6YWfxxdVmq8vYh --execute UPDATE subscriptions SET leadViewsThisMonth = 0",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1563
+}

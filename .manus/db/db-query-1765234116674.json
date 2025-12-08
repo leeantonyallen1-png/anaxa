@@ -1,0 +1,22 @@
+{
+  "query": "SELECT u.id, u.email, s.tier, s.leadViewsThisMonth FROM users u LEFT JOIN subscriptions s ON u.id = s.userId WHERE u.email LIKE '%test.com' OR u.email LIKE '%@example.com' LIMIT 10",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user HWMKhVWm4R1gayY.61874608d086 --database SLDjn5Ps6YWfxxdVmq8vYh --execute SELECT u.id, u.email, s.tier, s.leadViewsThisMonth FROM users u LEFT JOIN subscriptions s ON u.id = s.userId WHERE u.email LIKE '%test.com' OR u.email LIKE '%@example.com' LIMIT 10",
+  "rows": [
+    {
+      "id": "2190004",
+      "email": "pro@test.com",
+      "tier": "pro",
+      "leadViewsThisMonth": "0"
+    },
+    {
+      "id": "2190003",
+      "email": "starter@test.com",
+      "tier": "starter",
+      "leadViewsThisMonth": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\temail\ttier\tleadViewsThisMonth\n2190004\tpro@test.com\tpro\t0\n2190003\tstarter@test.com\tstarter\t0\n",
+  "stderr": "",
+  "execution_time_ms": 1627
+}

@@ -43,6 +43,13 @@
       "when": 1765230736354,
       "tag": "0005_amused_microbe",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1765235281989,
+      "tag": "0006_illegal_silver_surfer",
+      "breakpoints": true
     }
   ]
 }
