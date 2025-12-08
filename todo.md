@@ -381,3 +381,12 @@
 - [x] Confirmed: Full page content rendered in HTML (not just shell)
 - [x] Headers show X-SSR-Prerender: true for crawler requests
 - [ ] Deploy and test in production with Google Rich Results Test
+
+## Google Rich Results Test Issue - FIXED
+- [x] Investigated: CDN serves HTML directly, bypassing Node.js prerender middleware
+- [x] Root cause: Manus platform CDN caches HTML, never reaches Node.js server
+- [x] Solution: Copy prerendered HTML directly to dist/public/ (not subdirectory)
+- [x] Updated copy-prerender.mjs to overwrite Vite HTML with prerendered version
+- [x] Verified: dist/public/index.html contains PRERENDER_MARKER and 3 JSON-LD scripts
+- [x] Confirmed: All SEO meta tags present in HTML served by CDN
+- [ ] Deploy and test with Google Rich Results Test

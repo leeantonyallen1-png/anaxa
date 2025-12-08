@@ -6,7 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const sourceDir = path.join(__dirname, '../client/public/prerendered');
-const targetRoot = path.join(__dirname, '../dist/public/prerendered');
+// Copy directly to dist/public so CDN serves prerendered HTML
+const targetRoot = path.join(__dirname, '../dist/public');
 
 console.log('[COPY-PRERENDER] Copying prerendered files to proper SSG structure...');
 console.log('[COPY-PRERENDER] Source:', sourceDir);
@@ -43,7 +44,8 @@ function copyRecursive(src, dest) {
 
 copyRecursive(sourceDir, targetRoot);
 
-console.log(`[COPY-PRERENDER] ✓ Copied prerendered files to dist/public/prerendered/`);
+console.log(`[COPY-PRERENDER] ✓ Copied prerendered files to dist/public/`);
+console.log(`[COPY-PRERENDER] ✓ Overwrote Vite-generated HTML with prerendered versions`);
 
 // Validate critical files exist and contain PRERENDER_MARKER
 console.log('\n[COPY-PRERENDER] Validating copied files...');
