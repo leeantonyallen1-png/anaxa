@@ -1,5 +1,4 @@
-// Check if we're in a browser environment
-const isBrowser = typeof window !== 'undefined';
+import { Helmet } from 'react-helmet-async';
 
 interface SEOProps {
   title?: string;
@@ -18,16 +17,8 @@ export default function SEO({
   ogType = 'website',
   canonicalUrl,
 }: SEOProps) {
-  // Skip rendering during SSR - SEO tags are injected by server
-  if (!isBrowser) {
-    return null;
-  }
-
-  // Lazy load Helmet only in browser
-  const { Helmet } = require('react-helmet-async');
-
-  const siteUrl = window.location.origin;
-  const fullCanonicalUrl = canonicalUrl || window.location.href;
+  const siteUrl = typeof window !== 'undefined' ? window.location.origin : '';
+  const fullCanonicalUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : siteUrl);
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 
   return (
