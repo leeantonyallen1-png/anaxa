@@ -6,8 +6,9 @@ import { Link, useLocation } from 'wouter';
 import { useAuth } from '@/hooks/useAuth';
 import { useEffect } from 'react';
 import SEO from '@/components/SEO';
-import LeadCard from '@/components/LeadCard';
-import { sampleLeads } from '@/data/sampleLeads';
+import { trpc } from '@/lib/trpc';
+import { Badge } from '@/components/ui/badge';
+import { Building2, MapPin, DollarSign, Mail, Phone, Calendar } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +21,15 @@ import {
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { user, loading, isAuthenticated, logout } = useAuth();
+  
+  // Get subscription
+  const { data: subscription } = trpc.subscription.getCurrent.useQuery();
+  
+  // Get projects
+  const { data: projectsData, isLoading: projectsLoading } = trpc.projects.list.useQuery({
+    limit: 10,
+    offset: 0,
+  });
 
   // Redirect to login if not authenticated
   useEffect(() => {
@@ -120,73 +130,182 @@ export default function Dashboard() {
           </p>
         </div>
 
-        {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardDescription>Hot Leads This Week</CardDescription>
-              <CardTitle className="text-3xl">12</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-muted-foreground">
-                +3 from last week
-              </p>
-            </CardContent>
-          </Card>
+        {/* Subscription Info */}
+        <Card className="mb-8">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle>Your Subscription</CardTitle>
+                <CardDescription>Current plan and access limits</CardDescription>
+              </div>
+              <Badge variant="default" className="capitalize">
+                {subscription?.tier || 'starter'} Plan
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Project Access</p>
+                <p className="text-3xl font-bold">
+                  {projectsData?.projects.length || 0} / {projectsData?.limit || 0}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Projects available in your tier
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Status</p>
+                <p className="text-3xl font-bold capitalize">{subscription?.status || 'active'}</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Subscription is active
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Total Projects</p>
+                <p className="text-3xl font-bold">{projectsData?.total || 0}</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Across WA mining, construction & energy
+                </p>
+              </div>
+            </div>
+            {subscription?.tier === 'starter' && (
+              <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p className="text-sm text-blue-900">
+                  <strong>Starter Plan:</strong> You can access up to 5 projects. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for access to 50+ projects with full contact details and advanced filtering.
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardDescription>Total Active Projects</CardDescription>
-              <CardTitle className="text-3xl">47</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-muted-foreground">
-                Across WA mining & construction
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <CardDescription>Avg. Score</CardDescription>
-              <CardTitle className="text-3xl">87</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xs text-muted-foreground">
-                High-quality leads matched to you
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Leads Section */}
+        {/* Projects Section */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold">Your Leads</h2>
-            <div className="flex gap-2">
-              <Button variant="outline">Filter</Button>
-              <Button variant="outline">Sort</Button>
+            <h2 className="text-2xl font-bold">Available Projects</h2>
+            <p className="text-sm text-muted-foreground">
+              Showing {projectsData?.projects.length || 0} projects
+            </p>
+          </div>
+
+          {projectsLoading ? (
+            <div className="text-center py-12">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+              <p className="text-muted-foreground">Loading projects...</p>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6">
-            {sampleLeads.map((lead, index) => (
-              <LeadCard key={index} lead={lead} />
-            ))}
-          </div>
-
-          {/* Empty State (if no leads) */}
-          {sampleLeads.length === 0 && (
+          ) : projectsData?.projects.length === 0 ? (
             <Card className="p-12 text-center">
               <CardContent>
-                <h3 className="text-xl font-semibold mb-2">No leads yet</h3>
+                <Building2 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+                <h3 className="text-xl font-semibold mb-2">No projects available</h3>
                 <p className="text-muted-foreground mb-6">
-                  We're currently scanning for projects that match your criteria.
-                  Check back soon!
+                  Check back later for new opportunities in WA mining, construction and energy sectors.
                 </p>
-                <Button>Configure Your Preferences</Button>
               </CardContent>
             </Card>
+          ) : (
+            <div className="grid grid-cols-1 gap-6">
+              {projectsData?.projects.map((project) => {
+                const formatCurrency = (value: number | null) => {
+                  if (!value) return 'N/A';
+                  return new Intl.NumberFormat('en-AU', {
+                    style: 'currency',
+                    currency: 'AUD',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0,
+                  }).format(value);
+                };
+
+                const formatDate = (date: Date | null) => {
+                  if (!date) return 'N/A';
+                  return new Date(date).toLocaleDateString('en-AU', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  });
+                };
+
+                return (
+                  <Card key={project.id} className="hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <CardTitle className="text-xl mb-2">{project.title}</CardTitle>
+                          <CardDescription className="text-base">
+                            {project.description}
+                          </CardDescription>
+                        </div>
+                        <Badge variant="outline" className="ml-4 capitalize">
+                          {project.status}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                        <div className="flex items-center gap-2">
+                          <Building2 className="w-4 h-4 text-muted-foreground" />
+                          <div>
+                            <p className="text-xs text-muted-foreground">Industry</p>
+                            <p className="text-sm font-medium capitalize">{project.industry}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-muted-foreground" />
+                          <div>
+                            <p className="text-xs text-muted-foreground">Location</p>
+                            <p className="text-sm font-medium">{project.location}, {project.state}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <DollarSign className="w-4 h-4 text-muted-foreground" />
+                          <div>
+                            <p className="text-xs text-muted-foreground">Est. Value</p>
+                            <p className="text-sm font-medium">{formatCurrency(project.estimatedValue)}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-muted-foreground" />
+                          <div>
+                            <p className="text-xs text-muted-foreground">Last Updated</p>
+                            <p className="text-sm font-medium">{formatDate(project.lastUpdated)}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {project.contractor && (
+                        <div className="border-t pt-4">
+                          <p className="text-sm font-medium mb-2">Contractor: {project.contractor}</p>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            {project.contactName && (
+                              <div className="flex items-center gap-2 text-sm">
+                                <User className="w-4 h-4 text-muted-foreground" />
+                                <span>{project.contactName}</span>
+                              </div>
+                            )}
+                            {project.contactEmail && (
+                              <div className="flex items-center gap-2 text-sm">
+                                <Mail className="w-4 h-4 text-muted-foreground" />
+                                <a href={`mailto:${project.contactEmail}`} className="hover:underline">
+                                  {project.contactEmail}
+                                </a>
+                              </div>
+                            )}
+                            {project.contactPhone && (
+                              <div className="flex items-center gap-2 text-sm">
+                                <Phone className="w-4 h-4 text-muted-foreground" />
+                                <a href={`tel:${project.contactPhone}`} className="hover:underline">
+                                  {project.contactPhone}
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           )}
         </div>
       </main>

@@ -390,3 +390,19 @@
 - [x] Verified: dist/public/index.html contains PRERENDER_MARKER and 3 JSON-LD scripts
 - [x] Confirmed: All SEO meta tags present in HTML served by CDN
 - [ ] Deploy and test with Google Rich Results Test
+
+## Backend Implementation - Starter Tier Dashboard
+- [x] Design database schema for users, subscriptions, projects
+- [x] Create Drizzle schema files for new tables
+- [x] Push schema to database with db:push
+- [x] Create subscription management tRPC procedures
+- [x] Seed database with 8 sample WA projects
+- [x] Update /dashboard page to use real backend data
+- [x] Show subscription tier and limits on dashboard
+- [x] Display project list with Starter tier data (5 project limit)
+- [x] Show full project details with contact information
+- [x] Write comprehensive vitest tests for backend procedures
+- [x] Test subscription.getCurrent procedure (authenticated & unauthenticated)
+- [x] Test projects.list with tier limits and filtering
+- [x] Test projects.getById procedure
+- [x] All 8 tests passing successfully

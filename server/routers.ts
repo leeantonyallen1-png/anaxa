@@ -4,7 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-import { users } from "../drizzle/schema";
+import { users, subscriptions, projects } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
@@ -139,12 +139,116 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  subscription: router({
+    // Get current user's subscription
+    getCurrent: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) {
+        return null;
+      }
+
+      const db = await getDb();
+      if (!db) {
+        throw new Error('Database not available');
+      }
+
+      const [subscription] = await db
+        .select()
+        .from(subscriptions)
+        .where(eq(subscriptions.userId, ctx.user.id))
+        .limit(1);
+
+      return subscription || null;
+    }),
+  }),
+
+  projects: router({
+    // List projects with pagination and filtering
+    list: publicProcedure
+      .input(
+        z.object({
+          limit: z.number().min(1).max(100).default(10),
+          offset: z.number().min(0).default(0),
+          industry: z.enum(["mining", "construction", "energy"]).optional(),
+          state: z.string().optional(),
+          status: z.enum(["planning", "approved", "construction", "operational"]).optional(),
+        })
+      )
+      .query(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        // Check user subscription to enforce limits
+        let projectLimit = 5; // Default for Starter tier
+        if (ctx.user) {
+          const [subscription] = await db
+            .select()
+            .from(subscriptions)
+            .where(eq(subscriptions.userId, ctx.user.id))
+            .limit(1);
+
+          if (subscription) {
+            projectLimit = subscription.projectLimit;
+          }
+        }
+
+        // Build query with filters
+        let query = db.select().from(projects);
+
+        // Apply filters if provided
+        // Note: Drizzle doesn't have a clean way to conditionally add where clauses,
+        // so we'll fetch all and filter in memory for now
+        const allProjects = await query;
+
+        let filteredProjects = allProjects;
+
+        if (input.industry) {
+          filteredProjects = filteredProjects.filter(p => p.industry === input.industry);
+        }
+        if (input.state) {
+          filteredProjects = filteredProjects.filter(p => p.state === input.state);
+        }
+        if (input.status) {
+          filteredProjects = filteredProjects.filter(p => p.status === input.status);
+        }
+
+        // Apply subscription limit
+        const limitedProjects = filteredProjects.slice(0, projectLimit);
+
+        // Apply pagination
+        const paginatedProjects = limitedProjects.slice(input.offset, input.offset + input.limit);
+
+        return {
+          projects: paginatedProjects,
+          total: limitedProjects.length,
+          limit: projectLimit,
+          hasMore: limitedProjects.length > input.offset + input.limit,
+        };
+      }),
+
+    // Get single project by ID
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        const [project] = await db
+          .select()
+          .from(projects)
+          .where(eq(projects.id, input.id))
+          .limit(1);
+
+        if (!project) {
+          throw new Error('Project not found');
+        }
+
+        return project;
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
