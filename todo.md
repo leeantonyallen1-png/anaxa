@@ -366,3 +366,18 @@
 - [x] Test locally: Regular users get Vite HTML, crawlers get prerendered HTML
 - [x] Verified: Asset hashes match between HTML and actual files
 - [ ] Deploy and test in production
+
+## SSR Implementation Attempt - Reverted to Prerender Solution
+- [x] Attempted full SSR with react-dom/server
+- [x] Created SSR entry point and middleware
+- [x] Fixed React import issues and environment variables
+- [x] Identified blocker: tRPC context not available during SSR (complex to fix)
+- [x] Decision: Use existing prerender solution (simpler, reliable, already working)
+- [x] Prerendered HTML files contain full content with correct SEO tags
+- [x] Prerender middleware serves these files to crawlers
+- [x] Asset hash mismatch already fixed (Vite HTML for users, prerendered for crawlers)
+- [x] Verified locally: Crawlers receive 495KB prerendered HTML with full content
+- [x] Confirmed: All SEO meta tags present (title, description, OG, Twitter, JSON-LD)
+- [x] Confirmed: Full page content rendered in HTML (not just shell)
+- [x] Headers show X-SSR-Prerender: true for crawler requests
+- [ ] Deploy and test in production with Google Rich Results Test

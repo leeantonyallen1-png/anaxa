@@ -86,10 +86,19 @@ declare global {
   }
 }
 
-const API_KEY = import.meta.env.VITE_FRONTEND_FORGE_API_KEY;
-const FORGE_BASE_URL =
-  import.meta.env.VITE_FRONTEND_FORGE_API_URL ||
-  "https://forge.butterfly-effect.dev";
+// SSR-safe environment variable access
+const getEnv = (key: string, fallback: string = "") => {
+  if (typeof import.meta.env !== 'undefined') {
+    return import.meta.env[key] || fallback;
+  }
+  if (typeof process !== 'undefined' && process.env) {
+    return process.env[key] || fallback;
+  }
+  return fallback;
+};
+
+const API_KEY = getEnv('VITE_FRONTEND_FORGE_API_KEY');
+const FORGE_BASE_URL = getEnv('VITE_FRONTEND_FORGE_API_URL', 'https://forge.butterfly-effect.dev');
 const MAPS_PROXY_URL = `${FORGE_BASE_URL}/v1/maps/proxy`;
 
 function loadMapScript() {
