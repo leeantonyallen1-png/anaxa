@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Building2, MapPin, DollarSign, Mail, Phone, Calendar, Flame, TrendingUp, ExternalLink, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { EmailTemplateDialog } from '@/components/EmailTemplateDialog';
+import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -277,17 +278,22 @@ export default function Dashboard() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <CardTitle className="text-xl">{project.title}</CardTitle>
-                            {project.aiScore === 'hot' ? (
-                              <Badge className="bg-red-500 hover:bg-red-600 gap-1">
-                                <Flame className="w-3 h-3" />
-                                Hot
-                              </Badge>
-                            ) : (
-                              <Badge variant="secondary" className="gap-1">
-                                <TrendingUp className="w-3 h-3" />
-                                Warm
-                              </Badge>
-                            )}
+                            <div className="flex items-center gap-2">
+                              {project.aiScore === 'hot' ? (
+                                <Badge className="bg-red-500 hover:bg-red-600 gap-1 text-base font-bold">
+                                  <Flame className="w-4 h-4" />
+                                  {project.aiScoreValue}
+                                </Badge>
+                              ) : (
+                                <Badge variant="secondary" className="gap-1 text-base font-bold">
+                                  <TrendingUp className="w-4 h-4" />
+                                  {project.aiScoreValue}
+                                </Badge>
+                              )}
+                              <span className="text-xs text-muted-foreground capitalize">
+                                {project.aiScore} Lead
+                              </span>
+                            </div>
                           </div>
                           <CardDescription className="text-base">
                             {project.description}
@@ -332,6 +338,16 @@ export default function Dashboard() {
 
                       {isExpanded && (
                         <>
+                          {/* AI Score Breakdown */}
+                          <div className="mb-4">
+                            <ScoreBreakdown
+                              scoreValue={project.aiScoreValue}
+                              scoreLabel={project.aiScore}
+                              breakdown={project.scoreBreakdown ? JSON.parse(project.scoreBreakdown) : { signal: 0, timing: 0, budget: 0, procurement: 0 }}
+                              isProTier={subscription?.tier === 'pro'}
+                            />
+                          </div>
+
                           {project.contractor && (
                             <div className="border-t pt-4 mb-4">
                               <p className="text-sm font-medium mb-2">Contractor: {project.contractor}</p>

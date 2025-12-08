@@ -451,3 +451,29 @@
 - [ ] Test email template generation
 - [ ] Test weekly digest delivery
 - [ ] Write vitest tests for new procedures
+
+## Enhanced AI Scoring System
+
+### Database Schema
+- [x] Add aiScoreValue (0-100) field to projects table
+- [x] Add scoreBreakdown JSON field for Pro tier (signal, timing, budget, procurement)
+- [x] Update seed data with realistic numerical scores
+
+### Starter Tier Display
+- [x] Show numerical score (e.g., "78") alongside Hot/Warm label
+- [x] Update badge styling to show score prominently
+- [x] Keep simple display - no breakdown for Starter users
+
+### Pro Tier Preparation
+- [x] Design score breakdown component (4 categories with values)
+- [x] Add tooltip/expandable section for breakdown details
+- [x] Show "Upgrade to Pro" message for Starter users who hover on score
+
+### Scoring Logic Documentation
+- [x] Document how scores are calculated based on AI Crawler criteria:
+  * Signal Strength (0-25): Recent contract awards, mobilisation, procurement activity
+  * Timing & Urgency (0-25): Active phases score higher than planning
+  * Budget Fit (0-25): Project size alignment
+  * Procurement Stage (0-25): Open tenders, shortlists, evaluation phases
+- [x] Hot = 70+, Warm = 50-69
+- [x] All 8 comprehensive tests passing

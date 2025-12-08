@@ -69,7 +69,9 @@ async function seed() {
       contactName: 'Sarah Mitchell',
       contactEmail: 'sarah.mitchell@riotinto.com',
       contactPhone: '+61 8 9327 9000',
-      aiScore: 'hot', // Active construction phase, recent contractor mobilisation
+      aiScore: 'hot',
+      aiScoreValue: 85,
+      scoreBreakdown: JSON.stringify({ signal: 23, timing: 24, budget: 20, procurement: 18 }),
       sourceUrl: 'https://www.riotinto.com/news/releases/2024-pilbara-expansion',
     },
     {
@@ -84,7 +86,9 @@ async function seed() {
       contactName: 'James Chen',
       contactEmail: 'j.chen@nsrltd.com',
       contactPhone: '+61 8 6188 2100',
-      aiScore: 'warm', // Recently approved, entering procurement phase
+      aiScore: 'warm',
+      aiScoreValue: 62,
+      scoreBreakdown: JSON.stringify({ signal: 14, timing: 18, budget: 16, procurement: 14 }),
       sourceUrl: 'https://www.asx.com.au/asxpdf/20241015/pdf/46dkl8qzm2vjqx.pdf',
     },
     {
@@ -99,7 +103,9 @@ async function seed() {
       contactName: 'David Wong',
       contactEmail: 'david.wong@multiplex.global',
       contactPhone: '+61 8 9215 0000',
-      aiScore: 'hot', // Active construction, subcontractor opportunities
+      aiScore: 'hot',
+      aiScoreValue: 78,
+      scoreBreakdown: JSON.stringify({ signal: 20, timing: 22, budget: 18, procurement: 18 }),
       sourceUrl: 'https://www.businessnews.com.au/article/perth-stadium-precinct-development',
     },
     {
@@ -114,7 +120,9 @@ async function seed() {
       contactName: 'Lisa Thompson',
       contactEmail: 'l.thompson@fremantleports.com.au',
       contactPhone: '+61 8 9430 3555',
-      aiScore: 'warm', // Planning phase, tender expected Q2 2025
+      aiScore: 'warm',
+      aiScoreValue: 58,
+      scoreBreakdown: JSON.stringify({ signal: 12, timing: 16, budget: 15, procurement: 15 }),
       sourceUrl: 'https://www.fremantleports.com.au/news/expansion-announcement',
     },
     {
@@ -129,7 +137,9 @@ async function seed() {
       contactName: 'Michael Roberts',
       contactEmail: 'm.roberts@woodside.com.au',
       contactPhone: '+61 8 9348 4000',
-      aiScore: 'hot', // Major construction phase, equipment procurement active
+      aiScore: 'hot',
+      aiScoreValue: 92,
+      scoreBreakdown: JSON.stringify({ signal: 25, timing: 25, budget: 22, procurement: 20 }),
       sourceUrl: 'https://www.woodside.com/news/2024-lng-facility-update',
     },
     {
@@ -144,7 +154,9 @@ async function seed() {
       contactName: 'Emma Davis',
       contactEmail: 'e.davis@griffincoal.com.au',
       contactPhone: '+61 8 9734 4444',
-      aiScore: 'warm', // Planning phase, environmental approvals in progress
+      aiScore: 'warm',
+      aiScoreValue: 54,
+      scoreBreakdown: JSON.stringify({ signal: 10, timing: 14, budget: 12, procurement: 18 }),
       sourceUrl: 'https://www.wa.gov.au/dmirs/collie-mine-closure-plan',
     },
     {
@@ -159,7 +171,9 @@ async function seed() {
       contactName: 'Tom Anderson',
       contactEmail: 't.anderson@brightenergy.com.au',
       contactPhone: '+61 8 9956 6000',
-      aiScore: 'hot', // Recently approved, contractor shortlist announced
+      aiScore: 'hot',
+      aiScoreValue: 74,
+      scoreBreakdown: JSON.stringify({ signal: 19, timing: 20, budget: 17, procurement: 18 }),
       sourceUrl: 'https://www.afr.com/companies/energy/geraldton-wind-farm-approved',
     },
     {
@@ -174,7 +188,9 @@ async function seed() {
       contactName: 'Rachel Green',
       contactEmail: 'r.green@cedarwoods.com.au',
       contactPhone: '+61 8 9480 1500',
-      aiScore: 'hot', // Active construction, civil works underway
+      aiScore: 'hot',
+      aiScoreValue: 81,
+      scoreBreakdown: JSON.stringify({ signal: 21, timing: 23, budget: 18, procurement: 19 }),
       sourceUrl: 'https://www.cedarwoods.com.au/projects/bunbury-waterfront',
     },
   ];
@@ -183,8 +199,8 @@ async function seed() {
     await connection.execute(
       `INSERT INTO projects (
         title, description, industry, location, state, status, estimatedValue,
-        contractor, contactName, contactEmail, contactPhone, aiScore, sourceUrl
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        contractor, contactName, contactEmail, contactPhone, aiScore, aiScoreValue, scoreBreakdown, sourceUrl
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         project.title,
         project.description,
@@ -198,6 +214,8 @@ async function seed() {
         project.contactEmail,
         project.contactPhone,
         project.aiScore,
+        project.aiScoreValue,
+        project.scoreBreakdown,
         project.sourceUrl,
       ]
     );

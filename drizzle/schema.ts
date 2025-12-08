@@ -63,7 +63,9 @@ export const projects = mysqlTable("projects", {
   contactName: varchar("contactName", { length: 255 }),
   contactEmail: varchar("contactEmail", { length: 320 }),
   contactPhone: varchar("contactPhone", { length: 50 }),
-  aiScore: mysqlEnum("aiScore", ["hot", "warm"]).notNull(), // AI-generated lead score
+  aiScore: mysqlEnum("aiScore", ["hot", "warm"]).notNull(), // AI-generated lead score label
+  aiScoreValue: int("aiScoreValue").notNull(), // Numerical score 0-100
+  scoreBreakdown: text("scoreBreakdown"), // JSON: {signal, timing, budget, procurement}
   sourceUrl: varchar("sourceUrl", { length: 500 }), // Original source link for verification
   startDate: timestamp("startDate"),
   completionDate: timestamp("completionDate"),
