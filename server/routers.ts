@@ -4,7 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
-import { users, subscriptions, projects } from "../drizzle/schema";
+import { users, subscriptions, projects, emailTemplates } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
@@ -159,6 +159,81 @@ export const appRouter = router({
 
       return subscription || null;
     }),
+
+    // Track lead view and enforce 10 leads/month limit for Starter tier
+    trackLeadView: publicProcedure
+      .input(z.object({ projectId: z.number() }))
+      .mutation(async ({ ctx }) => {
+        if (!ctx.user) {
+          throw new Error('Must be logged in to view leads');
+        }
+
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        // Get user subscription
+        const [subscription] = await db
+          .select()
+          .from(subscriptions)
+          .where(eq(subscriptions.userId, ctx.user.id))
+          .limit(1);
+
+        if (!subscription) {
+          throw new Error('No active subscription found');
+        }
+
+        // Check if monthly reset is needed (30 days since last reset)
+        const now = new Date();
+        const daysSinceReset = Math.floor(
+          (now.getTime() - subscription.lastLeadViewReset.getTime()) / (1000 * 60 * 60 * 24)
+        );
+
+        if (daysSinceReset >= 30) {
+          // Reset counter
+          await db
+            .update(subscriptions)
+            .set({
+              leadViewsThisMonth: 1,
+              lastLeadViewReset: now,
+            })
+            .where(eq(subscriptions.id, subscription.id));
+
+          return {
+            success: true,
+            viewsRemaining: subscription.tier === 'starter' ? 9 : 49,
+            limitReached: false,
+          };
+        }
+
+        // Check limit for Starter tier (10 leads/month)
+        const monthlyLimit = subscription.tier === 'starter' ? 10 : 50;
+        
+        if (subscription.leadViewsThisMonth >= monthlyLimit) {
+          return {
+            success: false,
+            viewsRemaining: 0,
+            limitReached: true,
+            message: `You've reached your ${monthlyLimit} leads/month limit. Upgrade to view more.`,
+          };
+        }
+
+        // Increment view counter
+        const newCount = subscription.leadViewsThisMonth + 1;
+        await db
+          .update(subscriptions)
+          .set({
+            leadViewsThisMonth: newCount,
+          })
+          .where(eq(subscriptions.id, subscription.id));
+
+        return {
+          success: true,
+          viewsRemaining: monthlyLimit - newCount,
+          limitReached: false,
+        };
+      }),
   }),
 
   projects: router({
@@ -247,6 +322,132 @@ export const appRouter = router({
         }
 
         return project;
+      }),
+  }),
+
+  emailTemplates: router({
+    // List all email templates
+    list: publicProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) {
+        throw new Error('Database not available');
+      }
+
+      const templates = await db.select().from(emailTemplates);
+      return templates;
+    }),
+
+    // Get template by ID
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        const [template] = await db
+          .select()
+          .from(emailTemplates)
+          .where(eq(emailTemplates.id, input.id))
+          .limit(1);
+
+        if (!template) {
+          throw new Error('Template not found');
+        }
+
+        return template;
+      }),
+
+    // Personalize template with project data
+    personalize: publicProcedure
+      .input(
+        z.object({
+          templateId: z.number(),
+          projectId: z.number(),
+          userData: z.object({
+            yourName: z.string(),
+            yourCompany: z.string(),
+            yourTitle: z.string().optional(),
+            yourEmail: z.string().optional(),
+            yourPhone: z.string().optional(),
+            yourService: z.string().optional(),
+            yearsExperience: z.string().optional(),
+            similarProject: z.string().optional(),
+          }),
+        })
+      )
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        // Get template
+        const [template] = await db
+          .select()
+          .from(emailTemplates)
+          .where(eq(emailTemplates.id, input.templateId))
+          .limit(1);
+
+        if (!template) {
+          throw new Error('Template not found');
+        }
+
+        // Get project
+        const [project] = await db
+          .select()
+          .from(projects)
+          .where(eq(projects.id, input.projectId))
+          .limit(1);
+
+        if (!project) {
+          throw new Error('Project not found');
+        }
+
+        // Format project value
+        const formatValue = (value: number | null) => {
+          if (!value) return 'TBD';
+          return new Intl.NumberFormat('en-AU', {
+            style: 'currency',
+            currency: 'AUD',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          }).format(value);
+        };
+
+        // Replace placeholders in subject and body
+        const replacements: Record<string, string> = {
+          '{{PROJECT_NAME}}': project.title,
+          '{{LOCATION}}': `${project.location}, ${project.state}`,
+          '{{CONTRACTOR}}': project.contractor || 'the project team',
+          '{{CONTACT_NAME}}': project.contactName || 'there',
+          '{{PROJECT_VALUE}}': formatValue(project.estimatedValue),
+          '{{PROJECT_PHASE}}': project.status,
+          '{{YOUR_NAME}}': input.userData.yourName,
+          '{{YOUR_COMPANY}}': input.userData.yourCompany,
+          '{{YOUR_TITLE}}': input.userData.yourTitle || '',
+          '{{YOUR_EMAIL}}': input.userData.yourEmail || '',
+          '{{YOUR_PHONE}}': input.userData.yourPhone || '',
+          '{{YOUR_SERVICE}}': input.userData.yourService || 'services',
+          '{{YEARS_EXPERIENCE}}': input.userData.yearsExperience || '10',
+          '{{SIMILAR_PROJECT}}': input.userData.similarProject || 'similar projects',
+        };
+
+        let personalizedSubject = template.subject;
+        let personalizedBody = template.body;
+
+        for (const [placeholder, value] of Object.entries(replacements)) {
+          personalizedSubject = personalizedSubject.replace(new RegExp(placeholder, 'g'), value);
+          personalizedBody = personalizedBody.replace(new RegExp(placeholder, 'g'), value);
+        }
+
+        return {
+          subject: personalizedSubject,
+          body: personalizedBody,
+          template: template,
+          project: project,
+        };
       }),
   }),
 });

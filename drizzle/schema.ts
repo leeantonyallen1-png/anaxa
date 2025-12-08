@@ -36,6 +36,8 @@ export const subscriptions = mysqlTable("subscriptions", {
   tier: mysqlEnum("tier", ["starter", "pro", "custom"]).notNull(),
   status: mysqlEnum("status", ["active", "cancelled", "expired"]).default("active").notNull(),
   projectLimit: int("projectLimit").notNull(), // Number of projects user can access
+  leadViewsThisMonth: int("leadViewsThisMonth").default(0).notNull(), // Track monthly lead views
+  lastLeadViewReset: timestamp("lastLeadViewReset").defaultNow().notNull(), // Last time counter reset
   startDate: timestamp("startDate").defaultNow().notNull(),
   endDate: timestamp("endDate"), // Null for active subscriptions
   createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -61,6 +63,8 @@ export const projects = mysqlTable("projects", {
   contactName: varchar("contactName", { length: 255 }),
   contactEmail: varchar("contactEmail", { length: 320 }),
   contactPhone: varchar("contactPhone", { length: 50 }),
+  aiScore: mysqlEnum("aiScore", ["hot", "warm"]).notNull(), // AI-generated lead score
+  sourceUrl: varchar("sourceUrl", { length: 500 }), // Original source link for verification
   startDate: timestamp("startDate"),
   completionDate: timestamp("completionDate"),
   lastUpdated: timestamp("lastUpdated").defaultNow().onUpdateNow().notNull(),
@@ -69,3 +73,20 @@ export const projects = mysqlTable("projects", {
 
 export type Project = typeof projects.$inferSelect;
 export type InsertProject = typeof projects.$inferInsert;
+
+/**
+ * Email templates for project outreach
+ */
+export const emailTemplates = mysqlTable("emailTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  category: mysqlEnum("category", ["introduction", "follow_up", "proposal", "general"]).notNull(),
+  subject: varchar("subject", { length: 500 }).notNull(),
+  body: text("body").notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EmailTemplate = typeof emailTemplates.$inferSelect;
+export type InsertEmailTemplate = typeof emailTemplates.$inferInsert;

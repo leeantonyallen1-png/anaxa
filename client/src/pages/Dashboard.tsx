@@ -4,11 +4,13 @@ import { APP_LOGO } from '@/const';
 import { Bell, ChevronDown, LogOut, Search, Settings, User } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { useAuth } from '@/hooks/useAuth';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import SEO from '@/components/SEO';
 import { trpc } from '@/lib/trpc';
 import { Badge } from '@/components/ui/badge';
-import { Building2, MapPin, DollarSign, Mail, Phone, Calendar } from 'lucide-react';
+import { Building2, MapPin, DollarSign, Mail, Phone, Calendar, Flame, TrendingUp, ExternalLink, Send } from 'lucide-react';
+import { toast } from 'sonner';
+import { EmailTemplateDialog } from '@/components/EmailTemplateDialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,14 +23,32 @@ import {
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { user, loading, isAuthenticated, logout } = useAuth();
+  const [expandedProjects, setExpandedProjects] = useState<Set<number>>(new Set());
+  const [emailDialogOpen, setEmailDialogOpen] = useState(false);
+  const [selectedProjectForEmail, setSelectedProjectForEmail] = useState<{ id: number; title: string } | null>(null);
   
   // Get subscription
-  const { data: subscription } = trpc.subscription.getCurrent.useQuery();
+  const { data: subscription, refetch: refetchSubscription } = trpc.subscription.getCurrent.useQuery();
   
   // Get projects
   const { data: projectsData, isLoading: projectsLoading } = trpc.projects.list.useQuery({
     limit: 10,
     offset: 0,
+  });
+
+  // Track lead view mutation
+  const trackLeadView = trpc.subscription.trackLeadView.useMutation({
+    onSuccess: (data) => {
+      if (data.limitReached) {
+        toast.error(data.message || 'Lead limit reached');
+      } else {
+        toast.success(`Lead viewed. ${data.viewsRemaining} views remaining this month.`);
+        refetchSubscription();
+      }
+    },
+    onError: (error) => {
+      toast.error(error.message || 'Failed to track lead view');
+    },
   });
 
   // Redirect to login if not authenticated
@@ -146,12 +166,12 @@ export default function Dashboard() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Project Access</p>
+                <p className="text-sm text-muted-foreground mb-1">Leads Viewed This Month</p>
                 <p className="text-3xl font-bold">
-                  {projectsData?.projects.length || 0} / {projectsData?.limit || 0}
+                  {subscription?.leadViewsThisMonth || 0} / {subscription?.tier === 'starter' ? 10 : 50}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Projects available in your tier
+                  {subscription?.tier === 'starter' ? '10 leads/month on Starter plan' : '50 leads/month on Pro plan'}
                 </p>
               </div>
               <div>
@@ -172,7 +192,7 @@ export default function Dashboard() {
             {subscription?.tier === 'starter' && (
               <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-900">
-                  <strong>Starter Plan:</strong> You can access up to 5 projects. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for access to 50+ projects with full contact details and advanced filtering.
+                  <strong>Starter Plan:</strong> View up to 10 project leads per month with basic AI scoring and email templates. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for 50 leads/month, advanced analytics, and export capabilities.
                 </p>
               </div>
             )}
@@ -225,17 +245,55 @@ export default function Dashboard() {
                   });
                 };
 
+                const isExpanded = expandedProjects.has(project.id);
+                const canViewMore = subscription && subscription.leadViewsThisMonth < (subscription.tier === 'starter' ? 10 : 50);
+
+                const handleViewDetails = async () => {
+                  if (!isExpanded && !canViewMore) {
+                    toast.error(`You've reached your ${subscription?.tier === 'starter' ? 10 : 50} leads/month limit. Upgrade to view more.`);
+                    return;
+                  }
+
+                  if (!isExpanded) {
+                    // Track the lead view
+                    await trackLeadView.mutateAsync({ projectId: project.id });
+                  }
+
+                  setExpandedProjects(prev => {
+                    const newSet = new Set(prev);
+                    if (newSet.has(project.id)) {
+                      newSet.delete(project.id);
+                    } else {
+                      newSet.add(project.id);
+                    }
+                    return newSet;
+                  });
+                };
+
                 return (
                   <Card key={project.id} className="hover:shadow-lg transition-shadow">
                     <CardHeader>
-                      <div className="flex items-start justify-between">
+                      <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <CardTitle className="text-xl mb-2">{project.title}</CardTitle>
+                          <div className="flex items-center gap-2 mb-2">
+                            <CardTitle className="text-xl">{project.title}</CardTitle>
+                            {project.aiScore === 'hot' ? (
+                              <Badge className="bg-red-500 hover:bg-red-600 gap-1">
+                                <Flame className="w-3 h-3" />
+                                Hot
+                              </Badge>
+                            ) : (
+                              <Badge variant="secondary" className="gap-1">
+                                <TrendingUp className="w-3 h-3" />
+                                Warm
+                              </Badge>
+                            )}
+                          </div>
                           <CardDescription className="text-base">
                             {project.description}
                           </CardDescription>
                         </div>
-                        <Badge variant="outline" className="ml-4 capitalize">
+                        <Badge variant="outline" className="capitalize whitespace-nowrap">
                           {project.status}
                         </Badge>
                       </div>
@@ -272,35 +330,83 @@ export default function Dashboard() {
                         </div>
                       </div>
 
-                      {project.contractor && (
-                        <div className="border-t pt-4">
-                          <p className="text-sm font-medium mb-2">Contractor: {project.contractor}</p>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {project.contactName && (
-                              <div className="flex items-center gap-2 text-sm">
-                                <User className="w-4 h-4 text-muted-foreground" />
-                                <span>{project.contactName}</span>
+                      {isExpanded && (
+                        <>
+                          {project.contractor && (
+                            <div className="border-t pt-4 mb-4">
+                              <p className="text-sm font-medium mb-2">Contractor: {project.contractor}</p>
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                {project.contactName && (
+                                  <div className="flex items-center gap-2 text-sm">
+                                    <User className="w-4 h-4 text-muted-foreground" />
+                                    <span>{project.contactName}</span>
+                                  </div>
+                                )}
+                                {project.contactEmail && (
+                                  <div className="flex items-center gap-2 text-sm">
+                                    <Mail className="w-4 h-4 text-muted-foreground" />
+                                    <a href={`mailto:${project.contactEmail}`} className="hover:underline">
+                                      {project.contactEmail}
+                                    </a>
+                                  </div>
+                                )}
+                                {project.contactPhone && (
+                                  <div className="flex items-center gap-2 text-sm">
+                                    <Phone className="w-4 h-4 text-muted-foreground" />
+                                    <a href={`tel:${project.contactPhone}`} className="hover:underline">
+                                      {project.contactPhone}
+                                    </a>
+                                  </div>
+                                )}
                               </div>
-                            )}
-                            {project.contactEmail && (
-                              <div className="flex items-center gap-2 text-sm">
-                                <Mail className="w-4 h-4 text-muted-foreground" />
-                                <a href={`mailto:${project.contactEmail}`} className="hover:underline">
-                                  {project.contactEmail}
-                                </a>
-                              </div>
-                            )}
-                            {project.contactPhone && (
-                              <div className="flex items-center gap-2 text-sm">
-                                <Phone className="w-4 h-4 text-muted-foreground" />
-                                <a href={`tel:${project.contactPhone}`} className="hover:underline">
-                                  {project.contactPhone}
-                                </a>
-                              </div>
-                            )}
-                          </div>
-                        </div>
+                            </div>
+                          )}
+                          {project.sourceUrl && (
+                            <div className="border-t pt-4 mb-4">
+                              <p className="text-sm font-medium mb-2">Source Verification</p>
+                              <a
+                                href={project.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
+                              >
+                                <ExternalLink className="w-4 h-4" />
+                                View original source
+                              </a>
+                            </div>
+                          )}
+                        </>
                       )}
+
+                      <div className="border-t pt-4 space-y-2">
+                        <Button
+                          onClick={handleViewDetails}
+                          variant={isExpanded ? "outline" : "default"}
+                          className="w-full"
+                          disabled={trackLeadView.isPending}
+                        >
+                          {trackLeadView.isPending ? (
+                            'Loading...'
+                          ) : isExpanded ? (
+                            'Hide Details'
+                          ) : (
+                            `View Full Details ${!canViewMore ? '(Limit Reached)' : ''}`
+                          )}
+                        </Button>
+                        {isExpanded && (
+                          <Button
+                            onClick={() => {
+                              setSelectedProjectForEmail({ id: project.id, title: project.title });
+                              setEmailDialogOpen(true);
+                            }}
+                            variant="outline"
+                            className="w-full"
+                          >
+                            <Send className="w-4 h-4 mr-2" />
+                            Use Email Template
+                          </Button>
+                        )}
+                      </div>
                     </CardContent>
                   </Card>
                 );
@@ -309,6 +415,16 @@ export default function Dashboard() {
           )}
         </div>
       </main>
+
+      {/* Email Template Dialog */}
+      {selectedProjectForEmail && (
+        <EmailTemplateDialog
+          open={emailDialogOpen}
+          onOpenChange={setEmailDialogOpen}
+          projectId={selectedProjectForEmail.id}
+          projectTitle={selectedProjectForEmail.title}
+        />
+      )}
     </div>
   );
 }

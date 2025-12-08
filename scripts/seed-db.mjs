@@ -69,6 +69,8 @@ async function seed() {
       contactName: 'Sarah Mitchell',
       contactEmail: 'sarah.mitchell@riotinto.com',
       contactPhone: '+61 8 9327 9000',
+      aiScore: 'hot', // Active construction phase, recent contractor mobilisation
+      sourceUrl: 'https://www.riotinto.com/news/releases/2024-pilbara-expansion',
     },
     {
       title: 'Kalgoorlie Gold Mine Development',
@@ -82,6 +84,8 @@ async function seed() {
       contactName: 'James Chen',
       contactEmail: 'j.chen@nsrltd.com',
       contactPhone: '+61 8 6188 2100',
+      aiScore: 'warm', // Recently approved, entering procurement phase
+      sourceUrl: 'https://www.asx.com.au/asxpdf/20241015/pdf/46dkl8qzm2vjqx.pdf',
     },
     {
       title: 'Perth Stadium Precinct Upgrade',
@@ -95,6 +99,8 @@ async function seed() {
       contactName: 'David Wong',
       contactEmail: 'david.wong@multiplex.global',
       contactPhone: '+61 8 9215 0000',
+      aiScore: 'hot', // Active construction, subcontractor opportunities
+      sourceUrl: 'https://www.businessnews.com.au/article/perth-stadium-precinct-development',
     },
     {
       title: 'Fremantle Port Expansion',
@@ -108,6 +114,8 @@ async function seed() {
       contactName: 'Lisa Thompson',
       contactEmail: 'l.thompson@fremantleports.com.au',
       contactPhone: '+61 8 9430 3555',
+      aiScore: 'warm', // Planning phase, tender expected Q2 2025
+      sourceUrl: 'https://www.fremantleports.com.au/news/expansion-announcement',
     },
     {
       title: 'Woodside LNG Processing Facility',
@@ -121,6 +129,8 @@ async function seed() {
       contactName: 'Michael Roberts',
       contactEmail: 'm.roberts@woodside.com.au',
       contactPhone: '+61 8 9348 4000',
+      aiScore: 'hot', // Major construction phase, equipment procurement active
+      sourceUrl: 'https://www.woodside.com/news/2024-lng-facility-update',
     },
     {
       title: 'Collie Coal Mine Rehabilitation',
@@ -134,6 +144,8 @@ async function seed() {
       contactName: 'Emma Davis',
       contactEmail: 'e.davis@griffincoal.com.au',
       contactPhone: '+61 8 9734 4444',
+      aiScore: 'warm', // Planning phase, environmental approvals in progress
+      sourceUrl: 'https://www.wa.gov.au/dmirs/collie-mine-closure-plan',
     },
     {
       title: 'Geraldton Wind Farm',
@@ -147,6 +159,8 @@ async function seed() {
       contactName: 'Tom Anderson',
       contactEmail: 't.anderson@brightenergy.com.au',
       contactPhone: '+61 8 9956 6000',
+      aiScore: 'hot', // Recently approved, contractor shortlist announced
+      sourceUrl: 'https://www.afr.com/companies/energy/geraldton-wind-farm-approved',
     },
     {
       title: 'Bunbury Waterfront Development',
@@ -160,6 +174,8 @@ async function seed() {
       contactName: 'Rachel Green',
       contactEmail: 'r.green@cedarwoods.com.au',
       contactPhone: '+61 8 9480 1500',
+      aiScore: 'hot', // Active construction, civil works underway
+      sourceUrl: 'https://www.cedarwoods.com.au/projects/bunbury-waterfront',
     },
   ];
 
@@ -167,8 +183,8 @@ async function seed() {
     await connection.execute(
       `INSERT INTO projects (
         title, description, industry, location, state, status, estimatedValue,
-        contractor, contactName, contactEmail, contactPhone
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        contractor, contactName, contactEmail, contactPhone, aiScore, sourceUrl
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         project.title,
         project.description,
@@ -181,6 +197,8 @@ async function seed() {
         project.contactName,
         project.contactEmail,
         project.contactPhone,
+        project.aiScore,
+        project.sourceUrl,
       ]
     );
   }

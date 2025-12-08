@@ -22,6 +22,20 @@
       "when": 1765228732575,
       "tag": "0002_numerous_jack_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1765229727886,
+      "tag": "0003_slim_chimera",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1765230106467,
+      "tag": "0004_many_amazoness",
+      "breakpoints": true
     }
   ]
 }

@@ -406,3 +406,48 @@
 - [x] Test projects.list with tier limits and filtering
 - [x] Test projects.getById procedure
 - [x] All 8 tests passing successfully
+
+## Starter Tier Implementation (Aligned with Pricing Plan)
+
+### Backend & Database
+- [x] Update subscriptions table to track monthly lead views
+- [x] Add leadViewsThisMonth field to track usage
+- [x] Add lastLeadViewReset timestamp for monthly reset
+
+- [x] Add AI scoring field to projects table (Hot/Warm)
+- [x] Seed projects with realistic AI scores based on criteria
+- [x] Create tRPC procedure to track lead views
+- [x] Implement 10 leads/month limit enforcement
+- [x] Add monthly reset functionality (30 days)
+
+### Dashboard Features
+- [x] Show usage counter: "X of 10 leads viewed this month"
+- [x] Display AI score badges (Hot/Warm) on project cards
+- [x] Implement "View Details" button that counts toward monthly limit
+- [x] Show upgrade prompt when limit reached
+- [x] Add project detail modal/page with full information
+- [x] Show source URL for verification
+
+### Email Templates Feature
+- [x] Create email templates table in database
+- [x] Add pre-written templates for different project types (6 templates)
+- [x] Build email template selector UI
+- [x] Implement template personalization (project name, contact, etc.)
+- [x] Add "Copy to Clipboard" functionality
+- [x] Show email preview before copying
+- [x] Add "Open in Email Client" button
+
+### Weekly Digest Feature
+- [ ] Create digest preferences in user settings
+- [ ] Add email notification system integration
+- [ ] Build digest email template with top projects
+- [ ] Implement digest scheduling (weekly on Monday 6am AWST)
+- [ ] Add digest preview in dashboard
+- [ ] Allow users to enable/disable digest
+
+### Testing
+- [ ] Test 10 leads/month limit enforcement
+- [ ] Test monthly reset functionality
+- [ ] Test email template generation
+- [ ] Test weekly digest delivery
+- [ ] Write vitest tests for new procedures
