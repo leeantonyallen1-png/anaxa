@@ -503,3 +503,19 @@
 - [x] Test contact reveal counts correctly
 - [x] Verify 10-contact limit enforcement
 - [x] Update vitest tests for new behavior (8 tests passing)
+
+## Bug Fixes & Content Expansion
+
+### Starter Tier Display Bug
+- [x] Check why Starter user shows "0 / 50" instead of "0 / 10"
+- [x] Verify seed data has correct tier assignment
+- [x] Fix subscription limit display logic - changed to check for 'pro' explicitly
+- [x] Test with fresh Starter signup - VERIFIED: Shows "0 / 10" correctly
+
+### Add More Projects
+- [x] Research and add 20+ realistic WA projects (now 29 total)
+- [x] Include mix of mining (BHP, Rio Tinto, FMG), construction, energy
+- [x] Vary AI scores (56-92) and project phases (planning to construction)
+- [x] Add realistic contact details and source URLs
+- [x] Ensure good distribution of Hot (70+) and Warm (50-69) leads
+- [x] Major projects: BHP South Flank, Fortescue Eliwana, Metronet, Chevron Wheatstone, etc.

@@ -142,7 +142,10 @@ export const appRouter = router({
   subscription: router({
     // Get current user's subscription
     getCurrent: publicProcedure.query(async ({ ctx }) => {
+      console.log('[getCurrent] ctx.user:', ctx.user ? { id: ctx.user.id, email: ctx.user.email } : null);
+      
       if (!ctx.user) {
+        console.log('[getCurrent] No user in context, returning null');
         return null;
       }
 
@@ -157,6 +160,7 @@ export const appRouter = router({
         .where(eq(subscriptions.userId, ctx.user.id))
         .limit(1);
 
+      console.log('[getCurrent] Found subscription:', subscription ? { id: subscription.id, tier: subscription.tier, userId: subscription.userId } : null);
       return subscription || null;
     }),
 
