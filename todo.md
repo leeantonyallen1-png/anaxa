@@ -635,3 +635,11 @@
 - [x] Test Starter login shows 10 lead limit
 - [x] Test Pro login shows 50 lead limit
 - [x] Test Professional login shows 200 lead limit
+
+## Two-Tier System (Starter + Professional Only)
+- [x] Remove 'pro' tier from database schema
+- [x] Update seed data to remove pro@test.com, keep only starter and professional
+- [x] Update dashboard to show Starter vs Professional (not Pro)
+- [x] Update all UI references from "Pro" to "Professional"
+- [x] Test Starter: 10 leads, Basic AI scoring
+- [x] Test Professional: 200 leads, Advanced AI scoring

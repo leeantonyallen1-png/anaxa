@@ -30,21 +30,15 @@ async function seed() {
     ['starter@test.com', hashedPassword, 'Starter User', 'email', 'user', 'local-starter']
   );
   
-  const [proUserResult] = await connection.execute(
-    'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
-    ['pro@test.com', hashedPassword, 'Pro User', 'email', 'user', 'local-pro']
-  );
-  
   const [professionalUserResult] = await connection.execute(
     'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
     ['professional@test.com', hashedPassword, 'Professional User', 'email', 'user', 'local-professional']
   );
 
   const starterUserId = starterUserResult.insertId;
-  const proUserId = proUserResult.insertId;
   const professionalUserId = professionalUserResult.insertId;
 
-  console.log(`[SEED] Created users: Starter (ID: ${starterUserId}), Pro (ID: ${proUserId}), Professional (ID: ${professionalUserId})`);
+  console.log(`[SEED] Created users: Starter (ID: ${starterUserId}), Professional (ID: ${professionalUserId})`);
 
   console.log('[SEED] Creating subscriptions...');
   
@@ -52,11 +46,6 @@ async function seed() {
   await connection.execute(
     'INSERT INTO subscriptions (userId, tier, status, projectLimit) VALUES (?, ?, ?, ?)',
     [starterUserId, 'starter', 'active', 10]  // 10 leads/month
-  );
-  
-  await connection.execute(
-    'INSERT INTO subscriptions (userId, tier, status, projectLimit) VALUES (?, ?, ?, ?)',
-    [proUserId, 'pro', 'active', 50]  // 50 leads/month
   );
   
   await connection.execute(
@@ -605,9 +594,8 @@ async function seed() {
 
   console.log('[SEED] ✓ Database seeded successfully!');
   console.log('\n[SEED] Test accounts:');
-  console.log('  Starter tier: starter@test.com / password123 (10 leads/month)');
-  console.log('  Pro tier: pro@test.com / password123 (50 leads/month)');
-  console.log('  Professional tier: professional@test.com / password123 (200 leads/month)');
+  console.log('  Starter tier: starter@test.com / password123 (10 leads/month, $9.99/month)');
+  console.log('  Professional tier: professional@test.com / password123 (200 leads/month, $79/month)');
 }
 
 seed().catch((error) => {

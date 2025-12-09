@@ -64,6 +64,13 @@
       "when": 1765246404551,
       "tag": "0008_steep_iron_lad",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1765246928532,
+      "tag": "0009_workable_gorgon",
+      "breakpoints": true
     }
   ]
 }

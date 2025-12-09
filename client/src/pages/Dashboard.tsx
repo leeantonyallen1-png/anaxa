@@ -150,7 +150,7 @@ export default function Dashboard() {
       {/* Main Content */}
       <main className="flex-1 container py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Welcome back, {subscription?.tier === 'professional' ? 'Professional' : subscription?.tier === 'pro' ? 'Pro' : 'Starter'} User!</h1>
+          <h1 className="text-3xl font-bold mb-2">Welcome back, {subscription?.tier === 'professional' ? 'Professional' : 'Starter'} User!</h1>
           <p className="text-muted-foreground">
             Here are your latest project intelligence leads
           </p>
@@ -195,10 +195,10 @@ export default function Dashboard() {
                 </p>
               </div>
             </div>
-            {subscription?.tier !== 'pro' && (
+            {subscription?.tier !== 'professional' && (
               <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-900">
-                  <strong>Starter Plan:</strong> Browse all projects and reveal up to 10 contacts per month. Includes basic AI scoring and email templates. <Link href="/pricing" className="underline font-medium">Upgrade to Pro</Link> for 50 contacts/month, detailed score breakdowns, and advanced analytics.
+                  <strong>Starter Plan:</strong> Browse all projects and reveal up to 10 contacts per month. Includes basic AI scoring and email templates. <Link href="/pricing" className="underline font-medium">Upgrade to Professional</Link> for 200 contacts/month, detailed score breakdowns, and advanced analytics.
                 </p>
               </div>
             )}
@@ -210,7 +210,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Available Projects</h2>
             <p className="text-sm text-muted-foreground">
-              Showing {projectsData?.projects.length || 0} of {projectsData?.total || 0} projects • {subscription?.leadViewsThisMonth || 0}/{subscription?.tier === 'pro' ? 50 : 10} contacts revealed
+              Showing {projectsData?.projects.length || 0} of {projectsData?.total || 0} projects • {subscription?.leadViewsThisMonth || 0}/{subscription?.projectLimit || 10} contacts revealed
             </p>
           </div>
 
@@ -379,7 +379,7 @@ export default function Dashboard() {
                               scoreValue={project.aiScoreValue}
                               scoreLabel={project.aiScore}
                               breakdown={project.scoreBreakdown ? JSON.parse(project.scoreBreakdown) : { signal: 0, timing: 0, budget: 0, procurement: 0 }}
-                              isProTier={subscription?.tier === 'pro' || subscription?.tier === 'professional'}
+                              isProTier={subscription?.tier === 'professional'}
                             />
                           </div>
 

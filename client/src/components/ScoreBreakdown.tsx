@@ -24,10 +24,10 @@ export function ScoreBreakdown({ scoreValue, scoreLabel, breakdown, isProTier }:
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="text-lg">AI Score Breakdown</CardTitle>
-            <Badge variant="outline" className="text-xs">Pro Feature</Badge>
+            <Badge variant="outline" className="text-xs">Professional Feature</Badge>
           </div>
           <CardDescription>
-            Upgrade to Pro or Professional to see detailed scoring breakdown
+            Upgrade to Professional to see detailed scoring breakdown
           </CardDescription>
         </CardHeader>
         <CardContent>
