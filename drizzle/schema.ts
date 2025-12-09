@@ -128,3 +128,70 @@ export const projectHistory = mysqlTable("projectHistory", {
 
 export type ProjectHistory = typeof projectHistory.$inferSelect;
 export type InsertProjectHistory = typeof projectHistory.$inferInsert;
+
+/**
+ * Tender sources - tracks different tender websites being scraped
+ */
+export const tenderSources = mysqlTable("tenderSources", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(), // e.g., "AusTender", "Tenders WA"
+  url: varchar("url", { length: 500 }).notNull(),
+  sourceType: mysqlEnum("sourceType", ["government", "industry", "commercial"]).notNull(),
+  status: mysqlEnum("status", ["active", "inactive", "error"]).default("active").notNull(),
+  lastScraped: timestamp("lastScraped"),
+  lastError: text("lastError"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TenderSource = typeof tenderSources.$inferSelect;
+export type InsertTenderSource = typeof tenderSources.$inferInsert;
+
+/**
+ * Scraped tenders - raw tender data from external sources
+ */
+export const scrapedTenders = mysqlTable("scrapedTenders", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceId: int("sourceId").notNull(), // FK to tenderSources
+  externalId: varchar("externalId", { length: 255 }).notNull(), // Tender ID from source (e.g., ATM_2025_5577)
+  title: varchar("title", { length: 500 }).notNull(),
+  description: text("description"),
+  agency: varchar("agency", { length: 255 }), // Government agency or company
+  category: varchar("category", { length: 255 }),
+  estimatedValue: int("estimatedValue"), // In AUD
+  closeDate: timestamp("closeDate"),
+  publishDate: timestamp("publishDate"),
+  status: mysqlEnum("status", ["open", "awarded", "closed", "cancelled"]).notNull(),
+  winningContractor: varchar("winningContractor", { length: 255 }),
+  contractorContact: varchar("contractorContact", { length: 255 }),
+  contractorEmail: varchar("contractorEmail", { length: 320 }),
+  awardDate: timestamp("awardDate"),
+  sourceUrl: varchar("sourceUrl", { length: 500 }).notNull(),
+  rawData: text("rawData"), // JSON: store complete raw data for debugging
+  processed: mysqlEnum("processed", ["no", "yes"]).default("no").notNull(), // Whether converted to project
+  projectId: int("projectId"), // FK to projects if converted
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ScrapedTender = typeof scrapedTenders.$inferSelect;
+export type InsertScrapedTender = typeof scrapedTenders.$inferInsert;
+
+/**
+ * Scraping logs - tracks scraping runs and errors
+ */
+export const scrapingLogs = mysqlTable("scrapingLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceId: int("sourceId").notNull(),
+  status: mysqlEnum("status", ["success", "partial", "failed"]).notNull(),
+  tendersFound: int("tendersFound").default(0).notNull(),
+  tendersNew: int("tendersNew").default(0).notNull(),
+  tendersUpdated: int("tendersUpdated").default(0).notNull(),
+  errors: text("errors"), // JSON array of error messages
+  duration: int("duration"), // Scraping duration in seconds
+  startedAt: timestamp("startedAt").notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type ScrapingLog = typeof scrapingLogs.$inferSelect;
+export type InsertScrapingLog = typeof scrapingLogs.$inferInsert;

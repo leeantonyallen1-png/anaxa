@@ -1,0 +1,15 @@
+{
+  "query": "SELECT COUNT(*) as total, status, sourceId FROM scrapedTenders GROUP BY status, sourceId",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user HWMKhVWm4R1gayY.61874608d086 --database SLDjn5Ps6YWfxxdVmq8vYh --execute SELECT COUNT(*) as total, status, sourceId FROM scrapedTenders GROUP BY status, sourceId",
+  "rows": [
+    {
+      "total": "99",
+      "status": "open",
+      "sourceId": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "total\tstatus\tsourceId\n99\topen\t1\n",
+  "stderr": "",
+  "execution_time_ms": 1671
+}

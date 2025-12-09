@@ -717,3 +717,34 @@
 - [x] Update project card to highlight awarded status with green badge
 - [x] Test awarded projects display and filtering (8 projects showing correctly)
 - [x] Update backend router to support awarded status in filters
+
+## Tender Scraping System
+- [ ] Research AusTender (tenders.gov.au) API/scraping approach
+- [ ] Research Tenders WA (tenders.wa.gov.au) structure
+- [ ] Research other state tender portals (NSW, QLD, VIC)
+- [ ] Create database schema for tracking scraped tenders and scraping history
+- [ ] Build base scraper infrastructure with error handling and rate limiting
+- [ ] Implement AusTender scraper for federal contracts
+- [ ] Implement Tenders WA scraper for state contracts
+- [ ] Implement major miner announcement scrapers (BHP, Rio Tinto, Fortescue)
+- [ ] Implement Infrastructure Australia project pipeline scraper
+- [ ] Create data normalization layer to standardize tender data
+- [ ] Build deduplication logic to avoid duplicate projects
+- [ ] Create daily scheduled job using cron to run all scrapers
+- [ ] Add scraping status dashboard for monitoring
+- [ ] Test complete scraping pipeline end-to-end
+- [ ] Verify new tenders appear in dashboard automatically
+
+
+## Tender Scraping System
+- [x] Research major Australian tender sources (AusTender, Tenders WA, etc.)
+- [x] Design database schema for tender tracking (sources, scraped tenders, logs)
+- [x] Build scraper infrastructure with error handling
+- [x] Implement AusTender RSS scraper (99 tenders scraped successfully)
+- [x] Test AusTender scraper and verify data in database
+- [ ] Implement Tenders WA scraper (requires session handling)
+- [ ] Implement major miners scrapers (BHP, Rio Tinto, Fortescue)
+- [ ] Implement infrastructure announcements scraper
+- [ ] Create master scraper script to run all scrapers
+- [ ] Set up daily cron job to run scrapers automatically
+- [ ] Create process to convert scraped tenders to projects
