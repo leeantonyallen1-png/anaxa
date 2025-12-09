@@ -46,6 +46,23 @@ class Crawler {
   }
 
   /**
+   * Log project history
+   */
+  async logHistory(db, projectId, changeType, oldValue, newValue, description) {
+    await db.execute(
+      `INSERT INTO projectHistory (projectId, changeType, oldValue, newValue, description)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        projectId,
+        changeType,
+        oldValue ? JSON.stringify(oldValue) : null,
+        newValue ? JSON.stringify(newValue) : null,
+        description,
+      ]
+    );
+  }
+
+  /**
    * Insert new project into database
    */
   async insertProject(db, project) {
@@ -159,6 +176,39 @@ class Crawler {
                 const updated = await this.updateProject(connection, existing, project);
                 if (updated) {
                   this.stats.updated++;
+                  
+                  // Log changes in history
+                  const changes = [];
+                  if (existing.status !== project.status) {
+                    changes.push(`Phase: ${existing.status} → ${project.status}`);
+                    await this.logHistory(
+                      connection,
+                      existing.id,
+                      'phase_change',
+                      { status: existing.status },
+                      { status: project.status },
+                      `Project phase changed from ${existing.status} to ${project.status}`
+                    );
+                  }
+                  if (existing.aiScoreValue !== project.aiScoreValue) {
+                    changes.push(`Score: ${existing.aiScoreValue} → ${project.aiScoreValue}`);
+                    await this.logHistory(
+                      connection,
+                      existing.id,
+                      'score_change',
+                      { score: existing.aiScoreValue, label: existing.aiScore },
+                      { score: project.aiScoreValue, label: project.aiScore },
+                      `AI score updated from ${existing.aiScoreValue} to ${project.aiScoreValue}`
+                    );
+                  }
+                  if (existing.estimatedValue !== project.estimatedValue) {
+                    changes.push(`Budget updated`);
+                  }
+                  
+                  if (changes.length > 0) {
+                    this.log(`  Changes: ${changes.join(', ')}`);
+                  }
+                  
                   // Update contacts
                   await this.insertContacts(connection, existing.id, project.contacts);
                 }
@@ -167,6 +217,16 @@ class Crawler {
                 const projectId = await this.insertProject(connection, project);
                 this.stats.inserted++;
                 this.log(`Inserted new project: ${project.title}`);
+                
+                // Log creation in history
+                await this.logHistory(
+                  connection,
+                  projectId,
+                  'created',
+                  null,
+                  { title: project.title, status: project.status, score: project.aiScoreValue },
+                  `Project discovered: ${project.title} (${project.status}, Score: ${project.aiScoreValue})`
+                );
                 
                 // Insert contacts
                 await this.insertContacts(connection, projectId, project.contacts);

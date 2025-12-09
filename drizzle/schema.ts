@@ -68,6 +68,7 @@ export const projects = mysqlTable("projects", {
   completionDate: timestamp("completionDate"),
   lastUpdated: timestamp("lastUpdated").defaultNow().onUpdateNow().notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
+  archived: mysqlEnum("archived", ["active", "archived"]).default("active").notNull(), // Archive completed projects
 });
 
 export type Project = typeof projects.$inferSelect;
@@ -106,3 +107,19 @@ export const projectContacts = mysqlTable("projectContacts", {
 
 export type ProjectContact = typeof projectContacts.$inferSelect;
 export type InsertProjectContact = typeof projectContacts.$inferInsert;
+
+/**
+ * Project history - tracks changes over time
+ */
+export const projectHistory = mysqlTable("projectHistory", {
+  id: int("id").autoincrement().primaryKey(),
+  projectId: int("projectId").notNull(),
+  changeType: mysqlEnum("changeType", ["created", "status_change", "score_change", "phase_change", "updated"]).notNull(),
+  oldValue: text("oldValue"), // JSON snapshot of old values
+  newValue: text("newValue"), // JSON snapshot of new values
+  description: text("description"), // Human-readable description of change
+  changedAt: timestamp("changedAt").defaultNow().notNull(),
+});
+
+export type ProjectHistory = typeof projectHistory.$inferSelect;
+export type InsertProjectHistory = typeof projectHistory.$inferInsert;

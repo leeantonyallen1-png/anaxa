@@ -12,6 +12,7 @@ import { Building2, MapPin, DollarSign, Mail, Phone, Calendar, Flame, TrendingUp
 import { toast } from 'sonner';
 import { EmailTemplateDialog } from '@/components/EmailTemplateDialog';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
+import { SearchFilters, type FilterValues } from '@/components/SearchFilters';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,14 +28,16 @@ export default function Dashboard() {
   const [expandedProjects, setExpandedProjects] = useState<Set<number>>(new Set());
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [selectedProjectForEmail, setSelectedProjectForEmail] = useState<{ id: number; title: string } | null>(null);
+  const [filters, setFilters] = useState<FilterValues>({});
   
   // Get subscription
   const { data: subscription, refetch: refetchSubscription } = trpc.subscription.getCurrent.useQuery();
   
-  // Get projects
+  // Get projects with filters
   const { data: projectsData, isLoading: projectsLoading } = trpc.projects.list.useQuery({
-    limit: 10,
+    limit: 100,
     offset: 0,
+    ...filters,
   });
 
   // Track lead view mutation
@@ -205,9 +208,15 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Available Projects</h2>
             <p className="text-sm text-muted-foreground">
-              Showing {projectsData?.projects.length || 0} projects • {subscription?.leadViewsThisMonth || 0}/{subscription?.tier === 'pro' ? 50 : 10} contacts revealed
+              Showing {projectsData?.projects.length || 0} of {projectsData?.total || 0} projects • {subscription?.leadViewsThisMonth || 0}/{subscription?.tier === 'pro' ? 50 : 10} contacts revealed
             </p>
           </div>
+
+          {/* Search and Filters */}
+          <SearchFilters
+            onFilterChange={setFilters}
+            initialFilters={filters}
+          />
 
           {projectsLoading ? (
             <div className="text-center py-12">

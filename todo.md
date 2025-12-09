@@ -599,3 +599,21 @@
 - [x] Create documentation for cron/PM2 scheduling
 - [x] Implement rate limiting to avoid blocking
 - [ ] Send notifications for new Hot leads (future enhancement)
+
+## Daily Automated Scheduling
+- [ ] Set up scheduled task to run crawler daily at 6am
+- [ ] Test scheduled execution works correctly
+- [ ] Verify crawler runs automatically without manual intervention
+
+## Search & Filter System
+- [x] Add archive status field to projects table
+- [x] Create projectHistory table for tracking changes
+- [x] Build search API with text search (name, contractor, description)
+- [x] Build filter API (industry, location, score, status, budget)
+- [x] Create search bar UI component
+- [x] Create filter controls UI (dropdowns, sliders)
+- [ ] Add project history view showing timeline of changes
+- [x] Update crawler to log changes to projectHistory table
+- [x] Test search with various queries
+- [x] Test filters with different combinations
+- [x] Verify history tracking works on project updates

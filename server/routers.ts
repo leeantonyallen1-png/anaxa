@@ -5,7 +5,7 @@ import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { getDb } from "./db";
 import { users, subscriptions, projects, emailTemplates } from "../drizzle/schema";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export const appRouter = router({
@@ -258,6 +258,12 @@ export const appRouter = router({
           industry: z.enum(["mining", "construction", "energy"]).optional(),
           state: z.string().optional(),
           status: z.enum(["planning", "approved", "construction", "operational"]).optional(),
+          search: z.string().optional(), // Text search
+          minScore: z.number().min(0).max(100).optional(), // AI score filter
+          maxScore: z.number().min(0).max(100).optional(),
+          minBudget: z.number().optional(), // Budget range filter
+          maxBudget: z.number().optional(),
+          archived: z.enum(["active", "archived", "all"]).default("active"), // Show archived projects
         })
       )
       .query(async ({ input, ctx }) => {
@@ -274,14 +280,54 @@ export const appRouter = router({
         const allProjects = await query;
 
         let filteredProjects = allProjects;
+        
+        // Archive filter
+        if (input.archived === "active") {
+          filteredProjects = filteredProjects.filter(p => p.archived === "active");
+        } else if (input.archived === "archived") {
+          filteredProjects = filteredProjects.filter(p => p.archived === "archived");
+        }
+        // "all" shows both active and archived
+        
+        // Industry filter
         if (input.industry) {
           filteredProjects = filteredProjects.filter(p => p.industry === input.industry);
         }
+        
+        // State filter
         if (input.state) {
           filteredProjects = filteredProjects.filter(p => p.state === input.state);
         }
+        
+        // Status filter
         if (input.status) {
           filteredProjects = filteredProjects.filter(p => p.status === input.status);
+        }
+        
+        // Text search (title, description, contractor)
+        if (input.search) {
+          const searchLower = input.search.toLowerCase();
+          filteredProjects = filteredProjects.filter(p => 
+            p.title.toLowerCase().includes(searchLower) ||
+            (p.description && p.description.toLowerCase().includes(searchLower)) ||
+            (p.contractor && p.contractor.toLowerCase().includes(searchLower))
+          );
+        }
+        
+        // AI Score range filter
+        if (input.minScore !== undefined) {
+          filteredProjects = filteredProjects.filter(p => p.aiScoreValue >= input.minScore!);
+        }
+        if (input.maxScore !== undefined) {
+          filteredProjects = filteredProjects.filter(p => p.aiScoreValue <= input.maxScore!);
+        }
+        
+        // Budget range filter
+        if (input.minBudget !== undefined) {
+          filteredProjects = filteredProjects.filter(p => p.estimatedValue && p.estimatedValue >= input.minBudget!);
+        }
+        if (input.maxBudget !== undefined) {
+          filteredProjects = filteredProjects.filter(p => p.estimatedValue && p.estimatedValue <= input.maxBudget!);
         }
 
         // Apply pagination only (no subscription-based project limit)
@@ -329,6 +375,25 @@ export const appRouter = router({
         }
 
         return project;
+      }),
+
+    // Get project history
+    getHistory: publicProcedure
+      .input(z.object({ projectId: z.number() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) {
+          throw new Error('Database not available');
+        }
+
+        const { projectHistory } = await import('../drizzle/schema');
+        const history = await db
+          .select()
+          .from(projectHistory)
+          .where(eq(projectHistory.projectId, input.projectId))
+          .orderBy(desc(projectHistory.changedAt));
+
+        return history;
       }),
   }),
 
