@@ -663,3 +663,15 @@
 - [x] Mark Business/Enterprise as "Contact Sales" buttons
 - [x] Ensure Starter and Professional remain fully functional
 - [x] Test signup flow for Starter and Professional only
+
+## Signup Flow Implementation
+- [x] Create /signup page with tier selection UI
+- [x] Add email/password registration form
+- [x] Implement trial period selection (2 weeks Starter, 14 days Professional)
+- [x] Build backend tRPC procedure for user registration
+- [x] Add trial activation logic with automatic expiration dates
+- [x] Connect pricing page "Start Free Trial" buttons to signup with tier pre-selected
+- [x] Add form validation and error handling
+- [x] Test complete signup flow for both tiers
+- [x] Verify trial periods are correctly set in database
+- [x] Write vitest tests for signup flow

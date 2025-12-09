@@ -81,12 +81,13 @@ export const appRouter = router({
       .input(
         z.object({
           email: z.string().email(),
-          password: z.string().min(6),
-          name: z.string().optional(),
+          password: z.string().min(8),
+          name: z.string().min(1),
+          tier: z.enum(['starter', 'professional']),
         })
       )
       .mutation(async ({ input, ctx }) => {
-        const { email, password, name } = input;
+        const { email, password, name, tier } = input;
 
         const db = await getDb();
         if (!db) {
@@ -109,7 +110,7 @@ export const appRouter = router({
           .values({
             email,
             password: hashedPassword,
-            name: name || null,
+            name,
             loginMethod: 'email',
           });
 
@@ -119,6 +120,25 @@ export const appRouter = router({
         if (!newUser) {
           throw new Error('Failed to create user');
         }
+
+        // Calculate trial end date based on tier
+        const trialDays = tier === 'starter' ? 14 : 14; // 2 weeks for both tiers
+        const trialEndDate = new Date();
+        trialEndDate.setDate(trialEndDate.getDate() + trialDays);
+
+        // Set project limit based on tier
+        const projectLimit = tier === 'starter' ? 10 : 200;
+
+        // Create subscription with trial period
+        await db.insert(subscriptions).values({
+          userId: newUser.id,
+          tier,
+          status: 'trial',
+          projectLimit,
+          trialEndDate,
+          leadViewsThisMonth: 0,
+          lastLeadViewReset: new Date(),
+        });
 
         // Create JWT session token
         const { sdk } = await import('./_core/sdk');

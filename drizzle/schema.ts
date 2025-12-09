@@ -34,10 +34,11 @@ export const subscriptions = mysqlTable("subscriptions", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
   tier: mysqlEnum("tier", ["starter", "professional", "business", "enterprise"]).notNull(),
-  status: mysqlEnum("status", ["active", "cancelled", "expired"]).default("active").notNull(),
+  status: mysqlEnum("status", ["trial", "active", "cancelled", "expired"]).default("trial").notNull(),
   projectLimit: int("projectLimit").notNull(), // Number of projects user can access
   leadViewsThisMonth: int("leadViewsThisMonth").default(0).notNull(), // Track monthly lead views
   lastLeadViewReset: timestamp("lastLeadViewReset").defaultNow().notNull(), // Last time counter reset
+  trialEndDate: timestamp("trialEndDate"), // End date for trial period
   startDate: timestamp("startDate").defaultNow().notNull(),
   endDate: timestamp("endDate"), // Null for active subscriptions
   createdAt: timestamp("createdAt").defaultNow().notNull(),

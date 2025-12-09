@@ -1,0 +1,2 @@
+ALTER TABLE `subscriptions` MODIFY COLUMN `status` enum('trial','active','cancelled','expired') NOT NULL DEFAULT 'trial';--> statement-breakpoint
+ALTER TABLE `subscriptions` ADD `trialEndDate` timestamp;
