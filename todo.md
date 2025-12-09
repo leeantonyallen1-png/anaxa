@@ -620,3 +620,7 @@
 - [x] Test search with various queries
 - [x] Test filters with different combinations
 - [x] Verify history tracking works on project updates
+
+## Bug Fixes
+- [x] Fix React hooks error - move useQuery outside map loop
+- [x] Test dashboard loads without errors

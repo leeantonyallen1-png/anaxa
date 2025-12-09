@@ -30,6 +30,7 @@ export default function Dashboard() {
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [selectedProjectForEmail, setSelectedProjectForEmail] = useState<{ id: number; title: string } | null>(null);
   const [filters, setFilters] = useState<FilterValues>({});
+  const [historyCache, setHistoryCache] = useState<Record<number, any[]>>({});
   
   // Get subscription
   const { data: subscription, refetch: refetchSubscription } = trpc.subscription.getCurrent.useQuery();
@@ -259,11 +260,8 @@ export default function Dashboard() {
                 const isExpanded = expandedProjects.has(project.id);
                 const canViewMore = subscription && subscription.leadViewsThisMonth < (subscription.tier === 'starter' ? 10 : 50);
                 
-                // Fetch history when expanded
-                const { data: projectHistory } = trpc.projects.getHistory.useQuery(
-                  { projectId: project.id },
-                  { enabled: isExpanded }
-                );
+                // Get cached history
+                const projectHistory = historyCache[project.id] || [];
 
                 const handleViewDetails = async () => {
                 if (!isExpanded && !canViewMore) {
@@ -275,7 +273,16 @@ export default function Dashboard() {
                     // Track the lead view
                     await trackLeadView.mutateAsync({ projectId: project.id });
                     
-                    // History will be fetched by the query when expanded
+                    // Fetch history when expanding
+                    if (!historyCache[project.id]) {
+                      try {
+                        const caller = trpc.useContext();
+                        const history = await caller.client.projects.getHistory.query({ projectId: project.id });
+                        setHistoryCache(prev => ({ ...prev, [project.id]: history }));
+                      } catch (error) {
+                        console.error('Failed to fetch history:', error);
+                      }
+                    }
                   }
 
                   setExpandedProjects(prev => {
