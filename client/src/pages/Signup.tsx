@@ -123,7 +123,6 @@ export default function Signup() {
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
               <img src={APP_LOGO} alt={APP_TITLE} className="h-8 w-8" />
-              <span className="font-semibold text-lg">{APP_TITLE}</span>
             </div>
           </Link>
           <div className="flex items-center gap-4">

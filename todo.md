@@ -681,3 +681,6 @@
 - [x] Remove "Start your X free trial of [Tier]" text from form header
 - [x] Update button text to be consistent across both tiers
 - [x] Test signup page displays correctly
+
+## Signup Header Update
+- [x] Remove "Anaxa" text from signup page header, keep only logo
