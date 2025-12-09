@@ -58,9 +58,13 @@ export const projects = mysqlTable("projects", {
   industry: mysqlEnum("industry", ["mining", "construction", "energy"]).notNull(),
   location: varchar("location", { length: 255 }).notNull(),
   state: varchar("state", { length: 50 }).notNull(), // WA, NSW, etc.
-  status: mysqlEnum("status", ["planning", "approved", "construction", "operational"]).notNull(),
+  status: mysqlEnum("status", ["planning", "approved", "awarded", "construction", "operational"]).notNull(),
   estimatedValue: int("estimatedValue"), // In AUD
   contractor: varchar("contractor", { length: 255 }),
+  winningContractor: varchar("winningContractor", { length: 255 }), // Contractor who won the project
+  contractorContact: varchar("contractorContact", { length: 255 }), // Contact person at winning contractor
+  contractorEmail: varchar("contractorEmail", { length: 320 }), // Email for winning contractor
+  awardDate: timestamp("awardDate"), // Date when contract was awarded
   aiScore: mysqlEnum("aiScore", ["hot", "warm"]).notNull(), // AI-generated lead score label
   aiScoreValue: int("aiScoreValue").notNull(), // Numerical score 0-100
   scoreBreakdown: text("scoreBreakdown"), // JSON: {signal, timing, budget, procurement}

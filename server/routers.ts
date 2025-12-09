@@ -277,7 +277,7 @@ export const appRouter = router({
           offset: z.number().min(0).default(0),
           industry: z.enum(["mining", "construction", "energy"]).optional(),
           state: z.string().optional(),
-          status: z.enum(["planning", "approved", "construction", "operational"]).optional(),
+          status: z.enum(["planning", "approved", "awarded", "construction", "operational"]).optional(),
           search: z.string().optional(), // Text search
           minScore: z.number().min(0).max(100).optional(), // AI score filter
           maxScore: z.number().min(0).max(100).optional(),

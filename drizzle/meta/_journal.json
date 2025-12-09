@@ -85,6 +85,13 @@
       "when": 1765254696733,
       "tag": "0011_fluffy_shaman",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1765266666157,
+      "tag": "0012_bent_praxagora",
+      "breakpoints": true
     }
   ]
 }

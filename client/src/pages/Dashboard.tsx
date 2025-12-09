@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import SEO from '@/components/SEO';
 import { trpc } from '@/lib/trpc';
 import { Badge } from '@/components/ui/badge';
-import { Building2, MapPin, DollarSign, Mail, Phone, Calendar, Flame, TrendingUp, ExternalLink, Send } from 'lucide-react';
+import { Building2, MapPin, DollarSign, Mail, Phone, Calendar, Flame, TrendingUp, ExternalLink, Send, Award } from 'lucide-react';
 import { toast } from 'sonner';
 import { EmailTemplateDialog } from '@/components/EmailTemplateDialog';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
@@ -326,8 +326,13 @@ export default function Dashboard() {
                             {project.description}
                           </CardDescription>
                         </div>
-                        <Badge variant="outline" className="capitalize whitespace-nowrap">
-                          {project.status}
+                        <Badge 
+                          variant={project.status === 'awarded' ? 'default' : 'outline'} 
+                          className={`capitalize whitespace-nowrap ${
+                            project.status === 'awarded' ? 'bg-green-600 hover:bg-green-700' : ''
+                          }`}
+                        >
+                          {project.status === 'awarded' ? '✓ Awarded' : project.status}
                         </Badge>
                       </div>
                     </CardHeader>
@@ -362,6 +367,33 @@ export default function Dashboard() {
                           </div>
                         </div>
                       </div>
+
+                      {/* Winning Contractor Info for Awarded Projects */}
+                      {project.status === 'awarded' && project.winningContractor && (
+                        <div className="mt-4 p-3 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <Award className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5" />
+                            <div className="flex-1">
+                              <p className="text-sm font-semibold text-green-900 dark:text-green-100 mb-1">
+                                Contract Awarded to: {project.winningContractor}
+                              </p>
+                              {project.contractorContact && (
+                                <p className="text-xs text-green-700 dark:text-green-300">
+                                  Contact: {project.contractorContact}
+                                  {project.contractorEmail && (
+                                    <> • <a href={`mailto:${project.contractorEmail}`} className="underline hover:text-green-900 dark:hover:text-green-100">{project.contractorEmail}</a></>
+                                  )}
+                                </p>
+                              )}
+                              {project.awardDate && (
+                                <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                                  Awarded: {formatDate(project.awardDate)}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       {isExpanded && (
                         <>

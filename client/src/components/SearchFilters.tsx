@@ -16,7 +16,7 @@ import { useState } from 'react';
 export interface FilterValues {
   search?: string;
   industry?: 'mining' | 'construction' | 'energy';
-  status?: 'planning' | 'approved' | 'construction' | 'operational';
+  status?: 'planning' | 'approved' | 'awarded' | 'construction' | 'operational';
   minScore?: number;
   maxScore?: number;
   minBudget?: number;
@@ -142,6 +142,7 @@ export function SearchFilters({ onFilterChange, initialFilters = {} }: SearchFil
                     <SelectItem value="all">All Statuses</SelectItem>
                     <SelectItem value="planning">Planning</SelectItem>
                     <SelectItem value="approved">Approved</SelectItem>
+                    <SelectItem value="awarded">✓ Awarded</SelectItem>
                     <SelectItem value="construction">Construction</SelectItem>
                     <SelectItem value="operational">Operational</SelectItem>
                   </SelectContent>

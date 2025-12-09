@@ -703,3 +703,17 @@
 - [x] Check if sourceUrl data exists in database (was missing)
 - [x] Re-run seed-db script to populate sourceUrl field for all 29 projects
 - [x] Test that source links open correctly (verified with Fremantle Port Expansion)
+
+## Awarded Projects Feature
+- [x] Add "awarded" status to project status enum in database schema
+- [x] Add winningContractor field to projects table (contractor name who won)
+- [x] Add contractorContact field for contractor contact information
+- [x] Add contractorEmail field for contractor email
+- [x] Add awardDate field to track when contract was awarded
+- [x] Update seed data to include 8 awarded projects with winning contractors
+- [x] Update Dashboard UI to show green "✓ Awarded" badge prominently
+- [x] Display winning contractor name and contact in green info box with trophy icon
+- [x] Add filter option for "✓ Awarded" in dashboard status filters
+- [x] Update project card to highlight awarded status with green badge
+- [x] Test awarded projects display and filtering (8 projects showing correctly)
+- [x] Update backend router to support awarded status in filters
