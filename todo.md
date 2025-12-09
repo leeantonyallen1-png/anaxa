@@ -684,3 +684,12 @@
 
 ## Signup Header Update
 - [x] Remove "Anaxa" text from signup page header, keep only logo
+
+## Multiple Stakeholders Per Project
+- [x] Analyze current stakeholder data structure and generation logic
+- [x] Update backend to generate 3-5 stakeholders per project with different roles
+- [x] Modify frontend UI to display multiple stakeholders in card format
+- [x] Add role/title diversity (Project Manager, Procurement Manager, Engineering Manager, etc.)
+- [x] Update contact reveal logic to handle multiple stakeholders
+- [x] Test stakeholder display and reveal functionality
+- [x] Run seed-contacts script to populate database with 117 contacts across 29 projects
