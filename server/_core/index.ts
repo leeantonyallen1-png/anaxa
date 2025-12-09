@@ -91,6 +91,10 @@ async function startServer() {
     });
   });
   
+  // Automation status endpoint
+  const automationStatusRouter = await import("../routes/automation-status");
+  app.use("/api", automationStatusRouter.default);
+  
   // Diagnostic endpoint to view recent request logs
   app.get("/api/request-logs", (req, res) => {
     res.json({
