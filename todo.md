@@ -748,3 +748,17 @@
 - [ ] Create master scraper script to run all scrapers
 - [ ] Set up daily cron job to run scrapers automatically
 - [ ] Create process to convert scraped tenders to projects
+
+
+## Tender-to-Project Conversion (COMPLETED)
+- [x] Analyze scraped AusTender data to identify relevant WA projects
+- [x] Build duplicate detection logic (match by organization/project name)
+- [x] Create conversion script that transforms tenders into projects
+- [x] Update existing project status when tender activity detected
+- [x] Link tender URLs as sourceUrl for verification
+- [x] Generate 3-5 realistic contacts per new project
+- [x] Test conversion with scraped data
+- [x] Verify no duplicate projects created
+- [x] Verify project statuses updated correctly
+- [x] Verify contacts generated with proper roles
+- [x] Write comprehensive vitest tests (8 tests, all passing)
