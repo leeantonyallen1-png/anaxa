@@ -553,3 +553,49 @@
 - [x] Add LinkedIn icon/button for each contact
 - [x] Update EmailTemplateDialog to use first contact email
 - [x] Fix all TypeScript errors
+
+## AI Crawler Automation
+
+### Scraper Architecture
+- [x] Design modular scraper system with pluggable sources
+- [x] Create base scraper class with common extraction methods
+- [x] Implement error handling and retry logic
+- [x] Add logging for scraping activities
+
+### Data Sources
+- [x] ASX Announcements scraper (BHP, Rio Tinto, Woodside, FMG, etc.) - 8 companies
+- [ ] DMIRS (WA Dept of Mines) project approvals
+- [ ] Tenders WA government contracts
+- [ ] Company website scrapers (optional)
+
+### Project Extraction
+- [x] Extract project title, description, value, location
+- [x] Identify contractor and project phase
+- [x] Parse dates (start, completion, last updated)
+- [x] Extract source URL for verification
+
+### Contact Extraction
+- [x] Extract contact names and titles from announcements
+- [x] Generate email addresses based on company domains
+- [x] Match contacts to LinkedIn profiles (realistic URLs)
+- [x] Associate 3-5 contacts per project
+
+### AI Scoring Algorithm
+- [x] Signal Strength (0-25): Recent announcements, mobilization activity
+- [x] Timing & Urgency (0-25): Active phases score higher
+- [x] Budget Fit (0-25): Project size alignment
+- [x] Procurement Stage (0-25): Tender activity, shortlists
+- [x] Calculate total score (0-100) and Hot/Warm label
+
+### Database Update Logic
+- [x] Check if project exists (match by title + contractor)
+- [x] Update existing projects: change phase, update dates, recalculate score
+- [x] Insert new projects with all extracted data
+- [x] Update contacts for existing projects
+- [x] Track scraping history and changes
+
+### Automation & Scheduling
+- [x] Add CLI command to manually trigger scraping (pnpm crawler)
+- [x] Create documentation for cron/PM2 scheduling
+- [x] Implement rate limiting to avoid blocking
+- [ ] Send notifications for new Hot leads (future enhancement)
