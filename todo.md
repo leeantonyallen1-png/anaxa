@@ -667,3 +667,14 @@
 - [x] Add smooth fade-out transition
 - [x] Re-enable CoverOverlay in App.tsx
 - [x] Test timing and animation
+
+## Live Site Sync Issues
+- [ ] Check why live site differs from sandbox
+- [ ] Verify logo asset paths work in production
+- [ ] Check if site needs republishing
+- [ ] Test live site matches sandbox behavior
+
+## Asset Path Fix
+- [x] Change vite config assetsDir from "api/assets" to "assets"
+- [x] Test that assets load correctly after rebuild
+- [ ] Verify live site works after republish
