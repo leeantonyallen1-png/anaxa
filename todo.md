@@ -612,7 +612,10 @@
 - [x] Build filter API (industry, location, score, status, budget)
 - [x] Create search bar UI component
 - [x] Create filter controls UI (dropdowns, sliders)
-- [ ] Add project history view showing timeline of changes
+- [x] Create ProjectTimeline UI component with visual design
+- [x] Integrate timeline into project cards
+- [x] Fetch and display history data for each project
+- [x] Test timeline with projects that have change history
 - [x] Update crawler to log changes to projectHistory table
 - [x] Test search with various queries
 - [x] Test filters with different combinations

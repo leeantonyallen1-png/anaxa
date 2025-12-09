@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { EmailTemplateDialog } from '@/components/EmailTemplateDialog';
 import { ScoreBreakdown } from '@/components/ScoreBreakdown';
 import { SearchFilters, type FilterValues } from '@/components/SearchFilters';
+import { ProjectTimeline } from '@/components/ProjectTimeline';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -257,6 +258,12 @@ export default function Dashboard() {
 
                 const isExpanded = expandedProjects.has(project.id);
                 const canViewMore = subscription && subscription.leadViewsThisMonth < (subscription.tier === 'starter' ? 10 : 50);
+                
+                // Fetch history when expanded
+                const { data: projectHistory } = trpc.projects.getHistory.useQuery(
+                  { projectId: project.id },
+                  { enabled: isExpanded }
+                );
 
                 const handleViewDetails = async () => {
                 if (!isExpanded && !canViewMore) {
@@ -267,6 +274,8 @@ export default function Dashboard() {
                   if (!isExpanded) {
                     // Track the lead view
                     await trackLeadView.mutateAsync({ projectId: project.id });
+                    
+                    // History will be fetched by the query when expanded
                   }
 
                   setExpandedProjects(prev => {
@@ -347,6 +356,16 @@ export default function Dashboard() {
 
                       {isExpanded && (
                         <>
+                          {/* Project Timeline */}
+                          {projectHistory && projectHistory.length > 0 && (
+                            <div className="mb-4">
+                              <ProjectTimeline
+                                history={projectHistory}
+                                createdAt={project.createdAt}
+                              />
+                            </div>
+                          )}
+                          
                           {/* AI Score Breakdown */}
                           <div className="mb-4">
                             <ScoreBreakdown
