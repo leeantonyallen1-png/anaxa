@@ -3,41 +3,54 @@ import { APP_LOGO_DARK } from "@/const";
 
 export default function CoverOverlay() {
   const [isVisible, setIsVisible] = useState(true);
+  const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
-    if (!isVisible) return;
+    // Start fade out after 2.5 seconds
+    const fadeTimer = setTimeout(() => {
+      setOpacity(0);
+    }, 2500);
 
-    const handleInteraction = () => {
+    // Remove component completely after fade completes
+    const removeTimer = setTimeout(() => {
       setIsVisible(false);
-    };
-
-    // Listen for click, scroll, or keypress
-    window.addEventListener("click", handleInteraction);
-    window.addEventListener("scroll", handleInteraction);
-    window.addEventListener("keydown", handleInteraction);
+    }, 3500); // 2.5s delay + 1s fade duration
 
     return () => {
-      window.removeEventListener("click", handleInteraction);
-      window.removeEventListener("scroll", handleInteraction);
-      window.removeEventListener("keydown", handleInteraction);
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
     };
-  }, [isVisible]);
+  }, []);
 
   if (!isVisible) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A44] transition-opacity duration-700 ease-out"
-      style={{ opacity: isVisible ? 1 : 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A44] transition-opacity duration-1000 ease-out pointer-events-none"
+      style={{ opacity }}
     >
       <div className="flex flex-col items-center gap-6">
         <img
           src={APP_LOGO_DARK}
           alt="ANAXA Logo"
-          className="w-96 h-auto object-contain animate-pulse"
+          className="w-96 h-auto object-contain"
+          style={{
+            animation: "fadeInScale 1s ease-out"
+          }}
         />
-        <p className="text-white/70 text-sm mt-4">Click, scroll, or press any key to continue</p>
       </div>
+      <style>{`
+        @keyframes fadeInScale {
+          0% {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+      `}</style>
     </div>
   );
 }

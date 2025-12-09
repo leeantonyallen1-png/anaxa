@@ -661,3 +661,9 @@
 - [x] Check if CoverOverlay is blocking content
 - [x] Fix any CSS or rendering issues
 - [x] Test website displays correctly on live URL
+
+## Cover Splash Rebuild
+- [x] Update CoverOverlay to auto-fade after 3 seconds
+- [x] Add smooth fade-out transition
+- [x] Re-enable CoverOverlay in App.tsx
+- [x] Test timing and animation
