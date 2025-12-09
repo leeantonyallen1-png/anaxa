@@ -34,23 +34,34 @@ async function seed() {
     'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
     ['pro@test.com', hashedPassword, 'Pro User', 'email', 'user', 'local-pro']
   );
+  
+  const [professionalUserResult] = await connection.execute(
+    'INSERT INTO users (email, password, name, loginMethod, role, openId) VALUES (?, ?, ?, ?, ?, ?)',
+    ['professional@test.com', hashedPassword, 'Professional User', 'email', 'user', 'local-professional']
+  );
 
   const starterUserId = starterUserResult.insertId;
   const proUserId = proUserResult.insertId;
+  const professionalUserId = professionalUserResult.insertId;
 
-  console.log(`[SEED] Created users: Starter (ID: ${starterUserId}), Pro (ID: ${proUserId})`);
+  console.log(`[SEED] Created users: Starter (ID: ${starterUserId}), Pro (ID: ${proUserId}), Professional (ID: ${professionalUserId})`);
 
   console.log('[SEED] Creating subscriptions...');
   
-  // Create subscriptions
+  // Create subscriptions with correct lead view limits
   await connection.execute(
     'INSERT INTO subscriptions (userId, tier, status, projectLimit) VALUES (?, ?, ?, ?)',
-    [starterUserId, 'starter', 'active', 5]
+    [starterUserId, 'starter', 'active', 10]  // 10 leads/month
   );
   
   await connection.execute(
     'INSERT INTO subscriptions (userId, tier, status, projectLimit) VALUES (?, ?, ?, ?)',
-    [proUserId, 'pro', 'active', 50]
+    [proUserId, 'pro', 'active', 50]  // 50 leads/month
+  );
+  
+  await connection.execute(
+    'INSERT INTO subscriptions (userId, tier, status, projectLimit) VALUES (?, ?, ?, ?)',
+    [professionalUserId, 'professional', 'active', 200]  // 200 leads/month
   );
 
   console.log('[SEED] Creating sample projects...');
@@ -553,11 +564,11 @@ async function seed() {
   ];
 
   for (const project of sampleProjects) {
-    await connection.execute(
+    const [projectResult] = await connection.execute(
       `INSERT INTO projects (
         title, description, industry, location, state, status, estimatedValue,
-        contractor, contactName, contactEmail, contactPhone, aiScore, aiScoreValue, scoreBreakdown, sourceUrl
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        contractor, aiScore, aiScoreValue, scoreBreakdown, sourceUrl
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         project.title,
         project.description,
@@ -567,13 +578,23 @@ async function seed() {
         project.status,
         project.estimatedValue,
         project.contractor,
-        project.contactName,
-        project.contactEmail,
-        project.contactPhone,
         project.aiScore,
         project.aiScoreValue,
         project.scoreBreakdown,
         project.sourceUrl,
+      ]
+    );
+    
+    // Insert contact for this project
+    const projectId = projectResult.insertId;
+    await connection.execute(
+      `INSERT INTO projectContacts (projectId, name, title, email, linkedinUrl) VALUES (?, ?, ?, ?, ?)`,
+      [
+        projectId,
+        project.contactName,
+        'Project Manager',  // Default title
+        project.contactEmail,
+        null  // No LinkedIn URL in seed data
       ]
     );
   }
@@ -584,8 +605,9 @@ async function seed() {
 
   console.log('[SEED] ✓ Database seeded successfully!');
   console.log('\n[SEED] Test accounts:');
-  console.log('  Starter tier: starter@test.com / password123 (5 projects limit)');
-  console.log('  Pro tier: pro@test.com / password123 (50 projects limit)');
+  console.log('  Starter tier: starter@test.com / password123 (10 leads/month)');
+  console.log('  Pro tier: pro@test.com / password123 (50 leads/month)');
+  console.log('  Professional tier: professional@test.com / password123 (200 leads/month)');
 }
 
 seed().catch((error) => {

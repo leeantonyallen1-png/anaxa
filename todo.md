@@ -624,3 +624,14 @@
 ## Bug Fixes
 - [x] Fix React hooks error - move useQuery outside map loop
 - [x] Test dashboard loads without errors
+
+## Three-Tier Subscription System
+- [x] Update subscription schema to support 'professional' tier
+- [x] Update seed data with correct limits (Starter: 10, Pro: 50, Professional: 200)
+- [x] Update dashboard subscription card to show correct tier name and limits
+- [ ] Add Professional-only features: custom segments (saved filters) - Future enhancement
+- [ ] Add Professional-only features: enhanced contact intelligence - Future enhancement
+- [x] Ensure Advanced AI scoring breakdown visible for Pro and Professional
+- [x] Test Starter login shows 10 lead limit
+- [x] Test Pro login shows 50 lead limit
+- [x] Test Professional login shows 200 lead limit

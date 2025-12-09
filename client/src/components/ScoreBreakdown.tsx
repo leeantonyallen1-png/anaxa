@@ -27,7 +27,7 @@ export function ScoreBreakdown({ scoreValue, scoreLabel, breakdown, isProTier }:
             <Badge variant="outline" className="text-xs">Pro Feature</Badge>
           </div>
           <CardDescription>
-            Upgrade to Pro to see detailed scoring breakdown
+            Upgrade to Pro or Professional to see detailed scoring breakdown
           </CardDescription>
         </CardHeader>
         <CardContent>

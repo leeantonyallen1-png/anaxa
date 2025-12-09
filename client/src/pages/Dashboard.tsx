@@ -150,7 +150,7 @@ export default function Dashboard() {
       {/* Main Content */}
       <main className="flex-1 container py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Welcome back, {user.name || 'there'}!</h1>
+          <h1 className="text-3xl font-bold mb-2">Welcome back, {subscription?.tier === 'professional' ? 'Professional' : subscription?.tier === 'pro' ? 'Pro' : 'Starter'} User!</h1>
           <p className="text-muted-foreground">
             Here are your latest project intelligence leads
           </p>
@@ -174,10 +174,10 @@ export default function Dashboard() {
               <div>
                 <p className="text-sm text-muted-foreground mb-1">Contacts Revealed This Month</p>
               <p className="text-3xl font-bold">
-                {subscription?.leadViewsThisMonth || 0} / {subscription?.tier === 'pro' ? 50 : 10}
+                {subscription?.leadViewsThisMonth || 0} / {subscription?.projectLimit || 10}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                {subscription?.tier === 'pro' ? 'Browse unlimited • Reveal 50 contacts/month' : 'Browse unlimited • Reveal 10 contacts/month'}
+                Browse unlimited • Reveal {subscription?.projectLimit || 10} contacts/month
               </p>
               </div>
               <div>
@@ -258,14 +258,14 @@ export default function Dashboard() {
                 };
 
                 const isExpanded = expandedProjects.has(project.id);
-                const canViewMore = subscription && subscription.leadViewsThisMonth < (subscription.tier === 'starter' ? 10 : 50);
+                const canViewMore = subscription && subscription.leadViewsThisMonth < subscription.projectLimit;
                 
                 // Get cached history
                 const projectHistory = historyCache[project.id] || [];
 
                 const handleViewDetails = async () => {
                 if (!isExpanded && !canViewMore) {
-                  toast.error(`You've reached your ${subscription?.tier === 'pro' ? 50 : 10} contacts/month limit. Upgrade to reveal more contacts.`);
+                  toast.error(`You've reached your ${subscription?.projectLimit || 10} contacts/month limit. Upgrade to reveal more contacts.`);
                     return;
                   }
 
@@ -379,7 +379,7 @@ export default function Dashboard() {
                               scoreValue={project.aiScoreValue}
                               scoreLabel={project.aiScore}
                               breakdown={project.scoreBreakdown ? JSON.parse(project.scoreBreakdown) : { signal: 0, timing: 0, budget: 0, procurement: 0 }}
-                              isProTier={subscription?.tier === 'pro'}
+                              isProTier={subscription?.tier === 'pro' || subscription?.tier === 'professional'}
                             />
                           </div>
 
