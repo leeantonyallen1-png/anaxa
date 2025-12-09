@@ -786,3 +786,12 @@
 - [x] Test login with starter@test.com account (✅ Successfully logged in)
 - [x] Test login with professional@test.com account (✅ Verified in database)
 - [x] Verify error is resolved (✅ Login working perfectly)
+
+
+## Fix HTML Entity Encoding in Project Descriptions (COMPLETED)
+- [x] Diagnose why descriptions show &lt;p&gt;&lt; instead of clean text (AusTender RSS feed returns HTML-encoded descriptions)
+- [x] Add HTML entity decoding to tender conversion script (cleanDescription function with double-decoding)
+- [x] Strip HTML tags from descriptions (regex-based tag removal)
+- [x] Update existing Campbell Barracks and Palmer Barracks projects (✅ 2 projects fixed)
+- [x] Test conversion with new tenders (10/10 vitest tests passing)
+- [x] Verify descriptions display correctly in UI (✅ Verified in browser - clean text showing)

@@ -5,6 +5,32 @@ import { like, or } from 'drizzle-orm';
 
 const DB_URL = process.env.DATABASE_URL;
 
+// Helper to decode HTML entities and strip tags
+function cleanDescription(html: string | null): string {
+  if (!html) return '';
+  
+  let text = html;
+  
+  // Decode HTML entities (run twice to handle double-encoding)
+  for (let i = 0; i < 2; i++) {
+    text = text
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&'); // Do &amp; last to avoid double-decoding
+  }
+  
+  // Strip HTML tags
+  text = text.replace(/<[^>]*>/g, '');
+  
+  // Clean up whitespace
+  text = text.trim().replace(/\s+/g, ' ');
+  
+  return text;
+}
+
 // Keywords to identify WA mining/construction/energy projects
 const WA_KEYWORDS = ['western australia', 'wa ', 'perth', 'pilbara', 'kalgoorlie', 'bunbury', 'geraldton', 'port hedland', 'karratha', 'albany', 'broome', 'fremantle', 'mandurah', 'rockingham', 'joondalup'];
 const INDUSTRY_KEYWORDS = ['mining', 'construction', 'energy', 'infrastructure', 'oil', 'gas', 'lng', 'iron ore', 'gold', 'lithium', 'nickel', 'copper', 'coal', 'wind farm', 'solar', 'power', 'electricity', 'water', 'rail', 'road', 'port', 'airport', 'hospital', 'school', 'building', 'facility', 'plant', 'refinery', 'pipeline', 'transmission', 'substation'];
@@ -213,7 +239,7 @@ async function convertTendersToProjects(): Promise<ConversionResult> {
     
     const [insertResult] = await db.insert(projects).values({
       title: tender.title,
-      description: tender.description || `Government tender for ${tender.title}`,
+      description: cleanDescription(tender.description) || `Government tender for ${tender.title}`,
       location,
       state: 'WA',
       status: 'awarded', // Active tender = awarded stage (procurement complete)
