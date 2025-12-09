@@ -697,3 +697,9 @@
 ## Fix Dashboard Hook Error
 - [x] Fix invalid hook call in handleViewDetails - move trpc.useContext() to component level
 - [x] Test that project expansion works without errors
+
+## Fix Source URL Links
+- [x] Investigate why "View original source" links are not working
+- [x] Check if sourceUrl data exists in database (was missing)
+- [x] Re-run seed-db script to populate sourceUrl field for all 29 projects
+- [x] Test that source links open correctly (verified with Fremantle Port Expansion)

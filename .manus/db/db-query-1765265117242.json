@@ -1,0 +1,35 @@
+{
+  "query": "SELECT id, title, sourceUrl FROM projects LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user HWMKhVWm4R1gayY.61874608d086 --database SLDjn5Ps6YWfxxdVmq8vYh --execute SELECT id, title, sourceUrl FROM projects LIMIT 5;",
+  "rows": [
+    {
+      "id": "180030",
+      "title": "Pilbara Iron Ore Expansion",
+      "sourceUrl": "https://www.riotinto.com/news/releases/2024-pilbara-expansion"
+    },
+    {
+      "id": "180031",
+      "title": "Kalgoorlie Gold Mine Development",
+      "sourceUrl": "https://www.asx.com.au/asxpdf/20241015/pdf/46dkl8qzm2vjqx.pdf"
+    },
+    {
+      "id": "180032",
+      "title": "Perth Stadium Precinct Upgrade",
+      "sourceUrl": "https://www.businessnews.com.au/article/perth-stadium-precinct-development"
+    },
+    {
+      "id": "180033",
+      "title": "Fremantle Port Expansion",
+      "sourceUrl": "https://www.fremantleports.com.au/news/expansion-announcement"
+    },
+    {
+      "id": "180034",
+      "title": "Woodside LNG Processing Facility",
+      "sourceUrl": "https://www.woodside.com/news/2024-lng-facility-update"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\ttitle\tsourceUrl\n180030\tPilbara Iron Ore Expansion\thttps://www.riotinto.com/news/releases/2024-pilbara-expansion\n180031\tKalgoorlie Gold Mine Development\thttps://www.asx.com.au/asxpdf/20241015/pdf/46dkl8qzm2vjqx.pdf\n180032\tPerth Stadium Precinct Upgrade\thttps://www.businessnews.com.au/article/perth-stadium-precinct-development\n180033\tFremantle Port Expansion\thttps://www.fremantleports.com.au/news/expansion-announcement\n180034\tWoodside LNG Processing Facility\thttps://www.woodside.com/news/2024-lng-facility-update\n",
+  "stderr": "",
+  "execution_time_ms": 2201
+}
