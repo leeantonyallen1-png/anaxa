@@ -42,6 +42,9 @@ export default function Dashboard() {
     ...filters,
   });
 
+  // Get tRPC utils for manual queries
+  const utils = trpc.useUtils();
+
   // Track lead view mutation
   const trackLeadView = trpc.subscription.trackLeadView.useMutation({
     onSuccess: (data) => {
@@ -276,8 +279,7 @@ export default function Dashboard() {
                     // Fetch history when expanding
                     if (!historyCache[project.id]) {
                       try {
-                        const caller = trpc.useContext();
-                        const history = await caller.client.projects.getHistory.query({ projectId: project.id });
+                        const history = await utils.client.projects.getHistory.query({ projectId: project.id });
                         setHistoryCache(prev => ({ ...prev, [project.id]: history }));
                       } catch (error) {
                         console.error('Failed to fetch history:', error);

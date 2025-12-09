@@ -693,3 +693,7 @@
 - [x] Update contact reveal logic to handle multiple stakeholders
 - [x] Test stakeholder display and reveal functionality
 - [x] Run seed-contacts script to populate database with 117 contacts across 29 projects
+
+## Fix Dashboard Hook Error
+- [x] Fix invalid hook call in handleViewDetails - move trpc.useContext() to component level
+- [x] Test that project expansion works without errors
