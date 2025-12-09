@@ -655,3 +655,11 @@
 - [x] Add webhook handlers for trial_end, payment_success, payment_failed, subscription_cancelled
 - [x] Test pricing page displays correctly
 - [x] Test subscription management flows
+
+## Restore All Pricing Tiers
+- [x] Review what pricing tiers existed before (Business, Enterprise?)
+- [x] Add missing tiers back to database schema
+- [x] Update pricing page to show all tiers
+- [x] Mark Business/Enterprise as "Contact Sales" buttons
+- [x] Ensure Starter and Professional remain fully functional
+- [x] Test signup flow for Starter and Professional only

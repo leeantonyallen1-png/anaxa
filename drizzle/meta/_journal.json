@@ -71,6 +71,13 @@
       "when": 1765246928532,
       "tag": "0009_workable_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1765253747051,
+      "tag": "0010_normal_exodus",
+      "breakpoints": true
     }
   ]
 }

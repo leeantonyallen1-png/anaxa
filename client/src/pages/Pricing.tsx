@@ -48,7 +48,7 @@ export default function Pricing() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto mb-16">
               {/* Starter - Free Trial then $9.99 */}
               <Card>
                 <CardHeader>
@@ -133,6 +133,91 @@ export default function Pricing() {
                   </Button>
                 </CardContent>
               </Card>
+
+              {/* Business - $799 */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Business</CardTitle>
+                  <CardDescription>For small sales teams</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold">$799</span>
+                    <span className="text-muted-foreground">/month</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Unlimited leads</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">CRM integration</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Up to 5 users</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Team collaboration</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Dedicated account manager</span>
+                    </li>
+                  </ul>
+                  <Button 
+                    variant="outline" 
+                    className="w-full"
+                    onClick={() => toast.info("Contact sales@anaxa.au for Business plan")}
+                  >
+                    Contact Sales
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* Enterprise - Custom */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Enterprise</CardTitle>
+                  <CardDescription>For large organizations</CardDescription>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold">Custom</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">5+ users</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Full API access</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">Custom integrations</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">White-label options</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
+                      <span className="text-sm">SLA guarantees</span>
+                    </li>
+                  </ul>
+                  <Button 
+                    variant="outline" 
+                    className="w-full"
+                    onClick={() => toast.info("Contact sales@anaxa.au for Enterprise plan")}
+                  >
+                    Contact Sales
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Feature Comparison Table */}
@@ -147,6 +232,8 @@ export default function Pricing() {
                           <th className="text-left p-4 font-semibold">Feature</th>
                           <th className="text-center p-4 font-semibold">Starter</th>
                           <th className="text-center p-4 font-semibold bg-primary/5">Professional</th>
+                          <th className="text-center p-4 font-semibold">Business</th>
+                          <th className="text-center p-4 font-semibold">Enterprise</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -154,11 +241,15 @@ export default function Pricing() {
                           <td className="p-4">Leads per month</td>
                           <td className="text-center p-4">10</td>
                           <td className="text-center p-4 bg-primary/5 font-semibold">200</td>
+                          <td className="text-center p-4 font-semibold">Unlimited</td>
+                          <td className="text-center p-4 font-semibold">Unlimited</td>
                         </tr>
                         <tr className="border-b">
                           <td className="p-4">AI Scoring</td>
                           <td className="text-center p-4">Basic</td>
                           <td className="text-center p-4 bg-primary/5 font-semibold">Advanced</td>
+                          <td className="text-center p-4 font-semibold">Advanced</td>
+                          <td className="text-center p-4 font-semibold">Advanced</td>
                         </tr>
                         <tr className="border-b">
                           <td className="p-4">Contact Intelligence</td>
@@ -166,41 +257,47 @@ export default function Pricing() {
                           <td className="text-center p-4 bg-primary/5">
                             <Check className="w-5 h-5 text-primary mx-auto" />
                           </td>
-                        </tr>
-                        <tr className="border-b">
-                          <td className="p-4">Custom Segments</td>
-                          <td className="text-center p-4">—</td>
-                          <td className="text-center p-4 bg-primary/5">
-                            <Check className="w-5 h-5 text-primary mx-auto" />
-                          </td>
-                        </tr>
-                        <tr className="border-b">
-                          <td className="p-4">Email Templates</td>
                           <td className="text-center p-4">
                             <Check className="w-5 h-5 text-primary mx-auto" />
                           </td>
-                          <td className="text-center p-4 bg-primary/5">
+                          <td className="text-center p-4">
                             <Check className="w-5 h-5 text-primary mx-auto" />
                           </td>
                         </tr>
                         <tr className="border-b">
-                          <td className="p-4">Project History</td>
+                          <td className="p-4">CRM Integration</td>
                           <td className="text-center p-4">—</td>
-                          <td className="text-center p-4 bg-primary/5">
+                          <td className="text-center p-4 bg-primary/5">—</td>
+                          <td className="text-center p-4">
+                            <Check className="w-5 h-5 text-primary mx-auto" />
+                          </td>
+                          <td className="text-center p-4">
                             <Check className="w-5 h-5 text-primary mx-auto" />
                           </td>
                         </tr>
                         <tr className="border-b">
-                          <td className="p-4">Export to CSV</td>
+                          <td className="p-4">Team Users</td>
+                          <td className="text-center p-4">1</td>
+                          <td className="text-center p-4 bg-primary/5 font-semibold">1</td>
+                          <td className="text-center p-4 font-semibold">Up to 5</td>
+                          <td className="text-center p-4 font-semibold">5+</td>
+                        </tr>
+                        <tr className="border-b">
+                          <td className="p-4">API Access</td>
                           <td className="text-center p-4">—</td>
-                          <td className="text-center p-4 bg-primary/5">
+                          <td className="text-center p-4 bg-primary/5">—</td>
+                          <td className="text-center p-4">—</td>
+                          <td className="text-center p-4">
                             <Check className="w-5 h-5 text-primary mx-auto" />
                           </td>
                         </tr>
+
                         <tr>
                           <td className="p-4">Support</td>
                           <td className="text-center p-4">Email</td>
                           <td className="text-center p-4 bg-primary/5 font-semibold">Priority</td>
+                          <td className="text-center p-4 font-semibold">Dedicated Manager</td>
+                          <td className="text-center p-4 font-semibold">24/7 + SLA</td>
                         </tr>
                       </tbody>
                     </table>

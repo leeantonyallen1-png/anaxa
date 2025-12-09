@@ -33,7 +33,7 @@ export type InsertUser = typeof users.$inferInsert;
 export const subscriptions = mysqlTable("subscriptions", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
-  tier: mysqlEnum("tier", ["starter", "professional", "custom"]).notNull(),
+  tier: mysqlEnum("tier", ["starter", "professional", "business", "enterprise"]).notNull(),
   status: mysqlEnum("status", ["active", "cancelled", "expired"]).default("active").notNull(),
   projectLimit: int("projectLimit").notNull(), // Number of projects user can access
   leadViewsThisMonth: int("leadViewsThisMonth").default(0).notNull(), // Track monthly lead views
