@@ -655,3 +655,9 @@
 - [x] Add webhook handlers for trial_end, payment_success, payment_failed, subscription_cancelled
 - [x] Test pricing page displays correctly
 - [x] Test subscription management flows
+
+## Website Display Issues
+- [x] Investigate why website shows broken layout
+- [x] Check if CoverOverlay is blocking content
+- [x] Fix any CSS or rendering issues
+- [x] Test website displays correctly on live URL
