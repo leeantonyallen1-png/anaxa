@@ -643,3 +643,15 @@
 - [x] Update all UI references from "Pro" to "Professional"
 - [x] Test Starter: 10 leads, Basic AI scoring
 - [x] Test Professional: 200 leads, Advanced AI scoring
+
+## Pricing Page & Subscription Management
+- [x] Create /pricing page with Starter vs Professional comparison
+- [x] Add feature comparison table showing all tier differences
+- [x] Add "Start Free Trial" buttons (14 days Professional, 2 weeks Starter)
+- [x] Create subscription management page (/settings/subscription)
+- [x] Add upgrade/downgrade UI with plan comparison
+- [x] Add cancel subscription functionality
+- [x] Create webhook endpoint structure for payment events
+- [x] Add webhook handlers for trial_end, payment_success, payment_failed, subscription_cancelled
+- [x] Test pricing page displays correctly
+- [x] Test subscription management flows

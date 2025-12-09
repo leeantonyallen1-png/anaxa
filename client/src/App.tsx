@@ -19,6 +19,7 @@ import Product from "./pages/Product";
 import InteractiveDemo from "./pages/InteractiveDemo";
 import FAQ from "./pages/FAQ";
 import AICrawlerInfo from "./pages/AICrawlerInfo";
+import SubscriptionSettings from "./pages/SubscriptionSettings";
 import HotOpportunitiesWAMining from "./pages/articles/HotOpportunitiesWAMining";
 import ROICaseStudy from "./pages/articles/ROICaseStudy";
 import LeadGenMistakes from "./pages/articles/LeadGenMistakes";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/settings/subscription" component={SubscriptionSettings} />
       <Route path={"/product"} component={Product} />
       <Route path={"/pricing"} component={Pricing} />
       <Route path={"/demo"} component={Demo} />
