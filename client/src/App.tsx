@@ -26,7 +26,6 @@ import LeadGenMistakes from "./pages/articles/LeadGenMistakes";
 import ProcurementCycles from "./pages/articles/ProcurementCycles";
 import CoverOverlay from "./components/CoverOverlay";
 
-
 function Router() {
   return (
     <Switch>
