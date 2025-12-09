@@ -675,3 +675,9 @@
 - [x] Test complete signup flow for both tiers
 - [x] Verify trial periods are correctly set in database
 - [x] Write vitest tests for signup flow
+
+## Signup Page Wording Updates
+- [x] Change Starter tier "2 weeks free trial" to "14 days free trial"
+- [x] Remove "Start your X free trial of [Tier]" text from form header
+- [x] Update button text to be consistent across both tiers
+- [x] Test signup page displays correctly

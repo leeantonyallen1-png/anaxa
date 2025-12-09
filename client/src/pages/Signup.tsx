@@ -85,7 +85,7 @@ export default function Signup() {
       name: 'Starter',
       price: '$9.99',
       period: 'month',
-      trial: '2 weeks',
+      trial: '14 days',
       features: [
         '10 contact reveals per month',
         'Browse unlimited projects',
@@ -173,7 +173,7 @@ export default function Signup() {
                       <CardContent>
                         <div className="mb-3">
                           <div className="inline-block bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium">
-                            {tierDetails.starter.trial} free trial
+                            14 days free trial
                           </div>
                         </div>
                         <ul className="space-y-2">
@@ -209,7 +209,7 @@ export default function Signup() {
                       <CardContent>
                         <div className="mb-3">
                           <div className="inline-block bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium">
-                            {tierDetails.professional.trial} free trial
+                            14 days free trial
                           </div>
                         </div>
                         <ul className="space-y-2">
@@ -233,7 +233,7 @@ export default function Signup() {
                 <CardHeader>
                   <CardTitle>Create Your Account</CardTitle>
                   <CardDescription>
-                    Start your {tierDetails[selectedTier].trial} free trial of {tierDetails[selectedTier].name}
+                    Get started with your free trial
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -318,7 +318,7 @@ export default function Signup() {
                             Creating Account...
                           </>
                         ) : (
-                          `Start ${tierDetails[selectedTier].trial} Free Trial`
+                          'Start 14-Day Free Trial'
                         )}
                       </Button>
                     </div>
