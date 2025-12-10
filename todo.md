@@ -795,3 +795,11 @@
 - [x] Update existing Campbell Barracks and Palmer Barracks projects (✅ 2 projects fixed)
 - [x] Test conversion with new tenders (10/10 vitest tests passing)
 - [x] Verify descriptions display correctly in UI (✅ Verified in browser - clean text showing)
+
+
+## Fix Login Query Parameter Binding Error (COMPLETED)
+- [x] Diagnose why parameters are being passed as single string instead of array (mysql2 using named placeholders by default)
+- [x] Check getDb() function and drizzle configuration (Found issue in connection config)
+- [x] Fix parameter binding in database queries (Added namedPlaceholders: false to mysql2 config)
+- [x] Test login with starter@test.com (✅ Successfully logged in)
+- [x] Verify error is resolved (✅ No more parameter binding errors)
