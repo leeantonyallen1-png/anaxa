@@ -837,3 +837,8 @@
 - [x] Test email functionality (✅ Both emails sent successfully)
 - [x] Add console logging for debugging form submission
 - [x] Update to use Resend test domain until anaxa.au is verified
+
+## Password Visibility Toggle
+- [x] Add eye icon toggle to password fields on Login page
+- [x] Add eye icon toggle to password fields on Signup page
+- [x] Test password visibility toggle functionality

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PasswordInput } from '@/components/ui/password-input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Check, AlertCircle, Loader2 } from 'lucide-react';
@@ -276,13 +277,13 @@ export default function Signup() {
 
                     <div className="space-y-2">
                       <Label htmlFor="password">Password</Label>
-                      <Input
+                      <PasswordInput
                         id="password"
-                        type="password"
                         placeholder="At least 8 characters"
                         value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className={errors.password ? 'border-destructive' : ''}
+                        onChange={(e) => handleInputChange('password', e.target.value)}
+                        required
+                        disabled={signupMutation.isPending}
                       />
                       {errors.password && (
                         <p className="text-sm text-destructive">{errors.password}</p>
@@ -291,13 +292,11 @@ export default function Signup() {
 
                     <div className="space-y-2">
                       <Label htmlFor="confirmPassword">Confirm Password</Label>
-                      <Input
+                      <PasswordInput
                         id="confirmPassword"
-                        type="password"
                         placeholder="Re-enter your password"
                         value={formData.confirmPassword}
                         onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        className={errors.confirmPassword ? 'border-destructive' : ''}
                       />
                       {errors.confirmPassword && (
                         <p className="text-sm text-destructive">{errors.confirmPassword}</p>
