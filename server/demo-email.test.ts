@@ -113,10 +113,11 @@ describe('Demo Email Functionality', () => {
   it('should send test email via Resend API', async () => {
     const resend = new Resend(process.env.RESEND_API_KEY);
     
-    // Send a simple test email
+    // NOTE: Resend test mode only allows sending to account owner email
+    // Using owner email instead of delivered@resend.dev
     const result = await resend.emails.send({
-      from: 'ANAXA Test <onboarding@resend.dev>', // Resend's test email
-      to: 'delivered@resend.dev', // Resend's test inbox
+      from: 'ANAXA Test <onboarding@resend.dev>',
+      to: 'leeantonyallen1@gmail.com', // Owner email for test mode
       subject: 'ANAXA Demo Email Test',
       html: '<p>This is a test email from ANAXA demo functionality</p>',
     });
@@ -125,7 +126,7 @@ describe('Demo Email Functionality', () => {
       console.error('[Demo Email Test] Error:', result.error);
     }
     
-    expect(result.error).toBeUndefined();
+    expect(result.error).toBeNull();
     expect(result.data).toBeDefined();
     expect(result.data?.id).toBeDefined();
     

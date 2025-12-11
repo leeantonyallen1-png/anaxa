@@ -30,13 +30,14 @@ export const demoRouter = router({
         const adminEmail = getAdminNotificationEmail(input);
         const userEmail = getUserAutoResponseEmail(input);
 
-        // Send admin notification to info@anaxa.au
-        // NOTE: Using Resend test domain until anaxa.au is verified in Resend dashboard
-        // To use anaxa.au: Add domain in Resend dashboard → Verify DNS records → Update 'from' addresses
+        // Send admin notification
+        // NOTE: Resend test mode only allows sending to account owner email
+        // To send to info@anaxa.au: Verify anaxa.au domain in Resend dashboard → Update 'from' and 'to' addresses
+        const recipientEmail = 'leeantonyallen1@gmail.com'; // Owner email for test mode
         const adminResult = await resend.emails.send({
           from: 'ANAXA Demo Requests <onboarding@resend.dev>',
-          to: 'info@anaxa.au', // Real destination email
-          subject: adminEmail.subject,
+          to: recipientEmail,
+          subject: `[Demo Request] ${adminEmail.subject}`,
           html: adminEmail.html,
           text: adminEmail.text,
         });
