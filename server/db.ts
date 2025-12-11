@@ -7,15 +7,23 @@ import { ENV } from './_core/env';
 let _db: ReturnType<typeof drizzle> | null = null;
 let _connection: mysql.Connection | null = null;
 
+/**
+ * Create a properly configured mysql2 connection for drizzle
+ * IMPORTANT: Always use this helper to ensure namedPlaceholders: false
+ */
+export async function createMysqlConnection(url?: string) {
+  return await mysql.createConnection({
+    uri: url || process.env.DATABASE_URL!,
+    namedPlaceholders: false, // Critical: drizzle requires positional placeholders
+  });
+}
+
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
-      // Create mysql2 connection first with proper config
-      _connection = await mysql.createConnection({
-        uri: process.env.DATABASE_URL,
-        namedPlaceholders: false, // Use positional placeholders for drizzle
-      });
+      // Create mysql2 connection using helper
+      _connection = await createMysqlConnection();
       _db = drizzle(_connection);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);

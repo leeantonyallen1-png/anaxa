@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { drizzle } from 'drizzle-orm/mysql2';
-import mysql from 'mysql2/promise';
 import { scrapingLogs, tenderSources } from '../../drizzle/schema';
 import { desc } from 'drizzle-orm';
+import { createMysqlConnection } from '../db';
 
 const router = Router();
 const DB_URL = process.env.DATABASE_URL;
@@ -13,7 +13,7 @@ const DB_URL = process.env.DATABASE_URL;
  */
 router.get('/automation-status', async (req, res) => {
   try {
-    const connection = await mysql.createConnection(DB_URL!);
+    const connection = await createMysqlConnection(DB_URL);
     const db = drizzle(connection);
     
     // Get last 10 scraping runs
