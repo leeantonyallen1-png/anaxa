@@ -811,3 +811,29 @@
 - [x] Ensure fix persists across server restarts (Created createMysqlConnection() helper function)
 - [x] Restart server with proper config (✅ Server restarted successfully)
 - [x] Test login functionality (✅ Login working perfectly - no more parameter binding errors)
+
+
+## Book a Demo Email Notifications
+- [ ] Find current Book a Demo form implementation
+- [ ] Set up Resend email service integration
+- [ ] Create email template for admin notification to info@anaxa.au
+- [ ] Create auto-response email template for user
+- [ ] Implement backend API endpoint to handle form submission
+- [ ] Send admin notification email with form details
+- [ ] Send user auto-response confirmation email
+- [ ] Test email delivery to info@anaxa.au
+- [ ] Test user auto-response email
+- [ ] Write vitest tests for email functionality
+
+
+## Book a Demo Email Notifications (COMPLETED)
+- [x] Find Book a Demo form in client code (Demo.tsx)
+- [x] Set up Resend email service integration (✅ API key configured)
+- [x] Create admin notification email template (✅ Professional HTML + text)
+- [x] Create user auto-response email template (✅ Branded with ANAXA logo)
+- [x] Implement TRPC procedure for demo submission (demo.submitRequest)
+- [x] Send admin notification to info@anaxa.au (✅ Working)
+- [x] Send auto-response to user (✅ Working)
+- [x] Test email functionality (✅ Both emails sent successfully)
+- [x] Add console logging for debugging form submission
+- [x] Update to use Resend test domain until anaxa.au is verified

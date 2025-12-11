@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { trpc } from '@/lib/trpc';
 
 export default function Demo() {
   const [formData, setFormData] = useState({
@@ -21,21 +22,37 @@ export default function Demo() {
     challenge: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitDemoRequest = trpc.demo.submitRequest.useMutation();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Demo request submitted! We\'ll be in touch within 24 hours.');
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      role: '',
-      reps: '',
-      crm: '',
-      product: '',
-      challenge: '',
-    });
+    console.log('[Demo Form] Submit clicked', formData);
+    setIsSubmitting(true);
+
+    try {
+      console.log('[Demo Form] Calling mutation...');
+      const result = await submitDemoRequest.mutateAsync(formData);
+      console.log('[Demo Form] Mutation result:', result);
+      toast.success('Demo request submitted! Check your email for confirmation. We\'ll be in touch within 24 hours.');
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        role: '',
+        reps: '',
+        crm: '',
+        product: '',
+        challenge: '',
+      });
+    } catch (error) {
+      console.error('[Demo Form] Error:', error);
+      toast.error(error instanceof Error ? error.message : 'Failed to submit demo request. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -153,8 +170,8 @@ export default function Demo() {
                   />
                 </div>
 
-                <Button type="submit" className="w-full" size="lg">
-                  Request Demo
+                <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+                  {isSubmitting ? 'Submitting...' : 'Request Demo'}
                 </Button>
               </form>
 
